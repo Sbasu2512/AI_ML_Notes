@@ -21,36 +21,36 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Compare data requirements, objectives, assumptions, strengths, and limitations.
   - [x] Explain how multi-task learning differs from training independent models and from transfer learning.
 
-- [ ] **2. Undirected graphical models**
+- [x] **2. Undirected graphical models**
 
-  - [ ] **2.1 Graphical-model foundations**
-  - [ ] Random variables as nodes and undirected edges as dependency relationships.
-  - [ ] Graph structure and probabilistic factorization.
-  - [ ] Joint probability distribution represented through an undirected graph.
-  - [ ] Conditional independence statements and separation in an undirected graph.
-  - [ ] Markov properties: local, pairwise, and global concepts.
-  - [ ] Cliques, maximal cliques, and potential functions.
-  - [ ] Partition function and normalization.
-  - [ ] Factorization of a joint distribution into local factors.
-  - [ ] Interpret the graph and derive a factorized probability expression for small examples.
+  - [x] **2.1 Graphical-model foundations**
+  - [x] Random variables as nodes and undirected edges as dependency relationships.
+  - [x] Graph structure and probabilistic factorization.
+  - [x] Joint probability distribution represented through an undirected graph.
+  - [x] Conditional independence statements and separation in an undirected graph.
+  - [x] Markov properties: local, pairwise, and global concepts.
+  - [x] Cliques, maximal cliques, and potential functions.
+  - [x] Partition function and normalization.
+  - [x] Factorization of a joint distribution into local factors.
+  - [x] Interpret the graph and derive a factorized probability expression for small examples.
 
-  - [ ] **2.2 Conditional Random Fields (CRFs)**
-  - [ ] Motivation for conditional rather than generative sequence modelling.
-  - [ ] Conditional distribution P(Y|X) and structured prediction.
-  - [ ] Linear-chain CRF structure and feature functions.
-  - [ ] Potential functions, parameterization, and partition function.
-  - [ ] Log-likelihood objective and regularization.
-  - [ ] Inference: forward-backward intuition and sequence decoding using Viterbi.
-  - [ ] Parameter learning and gradient intuition.
-  - [ ] Compare CRFs with Hidden Markov Models (HMMs) and independent classifiers.
-  - [ ] Applications such as sequence labelling, named-entity recognition, and part-of-speech tagging.
+  - [x] **2.2 Conditional Random Fields (CRFs)**
+  - [x] Motivation for conditional rather than generative sequence modelling.
+  - [x] Conditional distribution P(Y|X) and structured prediction.
+  - [x] Linear-chain CRF structure and feature functions.
+  - [x] Potential functions, parameterization, and partition function.
+  - [x] Log-likelihood objective and regularization.
+  - [x] Inference: forward-backward intuition and sequence decoding using Viterbi.
+  - [x] Parameter learning and gradient intuition.
+  - [x] Compare CRFs with Hidden Markov Models (HMMs) and independent classifiers.
+  - [x] Applications such as sequence labelling, named-entity recognition, and part-of-speech tagging.
 
-  - [ ] **2.3 Applications of graphical models to NLP**
-  - [ ] Token, label, and context representation.
-  - [ ] Sequence labelling problem formulation.
-  - [ ] Feature design and contextual dependencies.
-  - [ ] Example: assign labels to a short sentence and explain the role of transition and observation features.
-  - [ ] Strengths, limitations, and computational considerations.
+  - [x] **2.3 Applications of graphical models to NLP**
+  - [x] Token, label, and context representation.
+  - [x] Sequence labelling problem formulation.
+  - [x] Feature design and contextual dependencies.
+  - [x] Example: assign labels to a short sentence and explain the role of transition and observation features.
+  - [x] Strengths, limitations, and computational considerations.
 
 - [ ] **3. Deep networks for sequence prediction**
 
