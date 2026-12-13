@@ -1,0 +1,159 @@
+
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# --------------------------------------------------
+# Configuration
+# --------------------------------------------------
+
+INPUT_MD="${1:-}"
+TEMPLATE="templates/notes-a4.typ"
+
+# --------------------------------------------------
+# Validate input
+# --------------------------------------------------
+
+if [[ -z "$INPUT_MD" ]]; then
+    echo "Usage: $0 notes/<semester>/<subject>/<topic>.md"
+    exit 1
+fi
+
+if [[ ! -f "$INPUT_MD" ]]; then
+    echo "ERROR: Input Markdown file not found: $INPUT_MD"
+    exit 1
+fi
+
+if [[ "$INPUT_MD" != *.md ]]; then
+    echo "ERROR: Input file must have a .md extension."
+    exit 1
+fi
+
+if [[ "$INPUT_MD" != notes/* ]]; then
+    echo "ERROR: Input must be inside the notes/ directory."
+    exit 1
+fi
+
+if [[ ! -f "$TEMPLATE" ]]; then
+    echo "ERROR: Typst template not found: $TEMPLATE"
+    exit 1
+fi
+
+# --------------------------------------------------
+# Validate dependencies
+# --------------------------------------------------
+
+for cmd in python3 pandoc mmdc typst; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "ERROR: Required dependency missing: $cmd"
+        exit 1
+    fi
+done
+
+# --------------------------------------------------
+# Resolve paths
+# --------------------------------------------------
+
+BASENAME="$(basename "$INPUT_MD" .md)"
+REL_PATH="${INPUT_MD#notes/}"
+REL_DIR="$(dirname "$REL_PATH")"
+
+OUT_DIR="pdfs/$REL_DIR"
+OUTPUT_PDF="$OUT_DIR/$BASENAME.pdf"
+
+mkdir -p "$OUT_DIR"
+
+# --------------------------------------------------
+# Temporary workspace
+# --------------------------------------------------
+
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+echo "Building PDF: $INPUT_MD"
+
+# --------------------------------------------------
+# Render Mermaid diagrams
+# --------------------------------------------------
+
+python3 - "$INPUT_MD" "$WORK_DIR" <<'PY'
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+src = Path(sys.argv[1])
+work = Path(sys.argv[2])
+
+text = src.read_text(encoding="utf-8")
+counter = 0
+
+def render_mermaid(match):
+    global counter
+    counter += 1
+
+    diagram = work / f"diagram_{counter}.mmd"
+    image = work / f"diagram_{counter}.svg"
+
+    diagram.write_text(
+        match.group(1).strip() + "\n",
+        encoding="utf-8"
+    )
+
+    print(f"Rendering Mermaid diagram {counter}...")
+
+    subprocess.run(
+        [
+            "mmdc",
+            "-i", str(diagram),
+            "-o", str(image),
+            "-b", "transparent",
+        ],
+        check=True,
+    )
+
+    return f"![Diagram {counter}]({image})"
+
+
+processed, count = re.subn(
+    r"```mermaid[ \t]*\r?\n(.*?)```",
+    render_mermaid,
+    text,
+    flags=re.DOTALL | re.IGNORECASE,
+)
+
+output = work / "processed.md"
+output.write_text(processed, encoding="utf-8")
+
+print(f"Rendered {count} Mermaid diagram(s).")
+PY
+
+# --------------------------------------------------
+# Compile Markdown to A4 PDF
+# --------------------------------------------------
+
+echo "Compiling PDF using Pandoc + Typst..."
+
+INPUT_DIR="$(cd "$(dirname "$INPUT_MD")" && pwd)"
+
+pandoc "$WORK_DIR/processed.md" \
+    --from=markdown+tex_math_dollars \
+    --to=typst \
+    --pdf-engine=typst \
+    --template="$TEMPLATE" \
+    --resource-path="$INPUT_DIR:$WORK_DIR" \
+    -o "$OUTPUT_PDF"
+
+# --------------------------------------------------
+# Verify output
+# --------------------------------------------------
+
+if [[ ! -s "$OUTPUT_PDF" ]]; then
+    echo "ERROR: PDF generation failed or produced an empty file."
+    exit 1
+fi
+
+echo ""
+echo "=========================================="
+echo "PDF generated successfully!"
+echo "Output: $OUTPUT_PDF"
+echo "=========================================="

@@ -1,0 +1,178 @@
+
+name: Build Notes PDF
+
+on:
+  push:
+    paths:
+      - "notes/**/*.md"
+      - "templates/notes-a4.typ"
+      - "scripts/build-pdf.sh"
+      - ".github/workflows/build-notes-pdf.yml"
+
+permissions:
+  contents: write
+
+# Prevent simultaneous PDF commits on the same branch.
+concurrency:
+  group: notes-pdf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ------------------------------------------------
+      # 1. Checkout repository
+      # ------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ------------------------------------------------
+      # 2. Setup Typst
+      # ------------------------------------------------
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v3
+
+      # ------------------------------------------------
+      # 3. Setup Node.js
+      # ------------------------------------------------
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+    
+     #----------------------------------------------------
+     # 3.5 Install fonts   
+     #----------------------------------------------------  
+
+      - name: Install fonts
+        run: |
+          sudo apt-get install -y \
+            fonts-dejavu-core
+
+      # ------------------------------------------------
+      # 4. Install dependencies
+      # ------------------------------------------------
+
+      - name: Install Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+
+      - name: Install Mermaid CLI
+        run: |
+          npm install -g @mermaid-js/mermaid-cli@11.12.0
+
+      # ------------------------------------------------
+      # 5. Verify dependencies
+      # ------------------------------------------------
+
+      - name: Verify toolchain
+        run: |
+          pandoc --version
+          typst --version
+          mmdc --version
+          python3 --version
+
+      # ------------------------------------------------
+      # 6. Identify changed files
+      # ------------------------------------------------
+
+      - name: Detect changed notes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            BASE="$(git hash-object -t tree /dev/null)"
+          else
+            BASE="$BEFORE"
+          fi
+
+          # Check whether build configuration changed.
+          git diff --name-only -z \
+            "$BASE" "$AFTER" -- \
+            templates/notes-a4.typ \
+            scripts/build-pdf.sh \
+            > /tmp/config-changes.txt
+
+          if [[ -s /tmp/config-changes.txt ]]; then
+            echo "Build configuration changed."
+            echo "Rebuilding all Markdown notes."
+
+            git ls-files -z notes/ \
+              > /tmp/notes-to-build.txt
+
+          else
+            echo "Detecting changed Markdown files."
+
+            git diff --name-only -z \
+              "$BASE" "$AFTER" -- notes/ \
+              > /tmp/notes-to-build.txt
+          fi
+
+          echo "Files selected for processing:"
+
+          while IFS= read -r -d '' file; do
+            [[ "$file" == *.md ]] && echo "$file"
+          done < /tmp/notes-to-build.txt
+
+      # ------------------------------------------------
+      # 7. Generate PDFs / Remove stale PDFs
+      # ------------------------------------------------
+
+      - name: Generate PDFs
+        run: |
+          set -euo pipefail
+
+          chmod +x scripts/build-pdf.sh
+
+          while IFS= read -r -d '' file; do
+            [[ "$file" == *.md ]] || continue
+
+            if [[ -f "$file" ]]; then
+              echo "Building: $file"
+
+              ./scripts/build-pdf.sh "$file"
+
+            else
+              relative="${file#notes/}"
+              pdf="pdfs/${relative%.md}.pdf"
+
+              if [[ -f "$pdf" ]]; then
+                echo "Removing stale PDF: $pdf"
+                rm -f "$pdf"
+              fi
+            fi
+
+          done < /tmp/notes-to-build.txt
+
+      # ------------------------------------------------
+      # 8. Commit generated PDFs
+      # ------------------------------------------------
+
+      - name: Commit generated PDFs
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A pdfs/
+
+          if git diff --cached --quiet; then
+            echo "No PDF changes to commit."
+          else
+            git commit -m "chore: build notes PDFs"
+            git push
+          fi
