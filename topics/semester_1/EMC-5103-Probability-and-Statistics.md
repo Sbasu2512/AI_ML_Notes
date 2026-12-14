@@ -6,16 +6,16 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 - [ ] **Part A – Probability theory**
 
-- [ ] **1. Events and probability foundations**
-  - [ ] Random experiments, sample spaces, outcomes, and events.
-  - [ ] Event operations: union, intersection, complement, mutually exclusive events.
-  - [ ] Probability axioms and basic consequences.
-  - [ ] Conditional probability and interpretation.
-  - [ ] Multiplication rule and chain rule.
-  - [ ] Law of total probability using partitions of the sample space.
-  - [ ] Bayes’ rule: derivation, interpretation, prior, likelihood, evidence, posterior.
-  - [ ] Independence of events; pairwise versus mutual independence.
-  - [ ] Worked problems using medical testing, reliability, and classification examples.
+- [x] **1. Events and probability foundations**
+  - [x] Random experiments, sample spaces, outcomes, and events.
+  - [x] Event operations: union, intersection, complement, mutually exclusive events.
+  - [x] Probability axioms and basic consequences.
+  - [x] Conditional probability and interpretation.
+  - [x] Multiplication rule and chain rule.
+  - [x] Law of total probability using partitions of the sample space.
+  - [x] Bayes’ rule: derivation, interpretation, prior, likelihood, evidence, posterior.
+  - [x] Independence of events; pairwise versus mutual independence.
+  - [x] Worked problems using medical testing, reliability, and classification examples.
 
 - [ ] **2. Random variables**
   - [ ] Definition of a random variable and mapping from outcomes to real numbers.
