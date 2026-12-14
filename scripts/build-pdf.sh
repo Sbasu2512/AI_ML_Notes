@@ -104,6 +104,7 @@ def render_mermaid(match):
     subprocess.run(
         [
             "mmdc",
+            "-p", "config/puppeteer-config.json",
             "-i", str(diagram),
             "-o", str(image),
             "-b", "transparent",
