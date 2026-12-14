@@ -170,29 +170,29 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] OOV/rare-token issues and subword representations as supporting context.
   - [x] Explain how text representations support translation, conversation modelling, and information retrieval.
 
-- [ ] **6. Models for continuous variables**
+- [x] **6. Models for continuous variables**
 
-  - [ ] **6.1 Continuous-variable modelling**
-  - [ ] Continuous targets and probability densities.
-  - [ ] Regression and conditional distribution modelling.
-  - [ ] Likelihood-based objectives and prediction uncertainty.
-  - [ ] Distinguish point prediction from probabilistic prediction.
-  - [ ] Connect continuous-variable modelling to time-series forecasting.
+  - [x] **6.1 Continuous-variable modelling**
+  - [x] Continuous targets and probability densities.
+  - [x] Regression and conditional distribution modelling.
+  - [x] Likelihood-based objectives and prediction uncertainty.
+  - [x] Distinguish point prediction from probabilistic prediction.
+  - [x] Connect continuous-variable modelling to time-series forecasting.
 
-  - [ ] **6.2 Time-series forecasting**
-  - [ ] Time-indexed observations, trend, seasonality, cycles, and noise.
-  - [ ] Lagged variables and forecasting horizon.
-  - [ ] Autocorrelation and temporal dependence.
-  - [ ] Train/validation/test splitting without temporal leakage.
-  - [ ] Baseline forecasting methods.
-  - [ ] Classical forecasting overview (such as moving averages and autoregressive ideas) as supporting context.
-  - [ ] ML approaches using lag features and supervised learning.
-  - [ ] Neural sequence approaches and their relation to RNN/LSTM/attention models.
-  - [ ] Forecast evaluation: MAE, MSE, RMSE, MAPE and their limitations.
-  - [ ] Rolling-origin/time-series cross-validation.
-  - [ ] Forecast intervals and uncertainty as supplementary context.
-  - [ ] Worked example: construct lagged features, make a forecast, and calculate error metrics.
-  - [ ] Common issues: non-stationarity, concept drift, leakage, sparse history, and changing seasonality.
+  - [x] **6.2 Time-series forecasting**
+  - [x] Time-indexed observations, trend, seasonality, cycles, and noise.
+  - [x] Lagged variables and forecasting horizon.
+  - [x] Autocorrelation and temporal dependence.
+  - [x] Train/validation/test splitting without temporal leakage.
+  - [x] Baseline forecasting methods.
+  - [x] Classical forecasting overview (such as moving averages and autoregressive ideas) as supporting context.
+  - [x] ML approaches using lag features and supervised learning.
+  - [x] Neural sequence approaches and their relation to RNN/LSTM/attention models.
+  - [x] Forecast evaluation: MAE, MSE, RMSE, MAPE and their limitations.
+  - [x] Rolling-origin/time-series cross-validation.
+  - [x] Forecast intervals and uncertainty as supplementary context.
+  - [x] Worked example: construct lagged features, make a forecast, and calculate error metrics.
+  - [x] Common issues: non-stationarity, concept drift, leakage, sparse history, and changing seasonality.
 
 - [ ] **7. Modern clustering techniques**
 
