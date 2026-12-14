@@ -34,9 +34,7 @@
   footer: context {
     align(center)[
       #text(size: 8pt, fill: luma(110))[
-        #counter(page).display("1")
-        /
-        #counter(page).final().at(0).display("1")
+        #counter(page).display("1 / 1", both: true)
       ]
     ]
   },
@@ -109,7 +107,11 @@
 // 4. BLOCKQUOTES / CALLOUTS
 // --------------------------------------------------
 
-#show quote.where(block: true): it => block(
+// Pandoc's Typst writer emits #blockquote[...], #horizontalrule and
+// #endnote(...); because this template replaces Pandoc's default
+// template, those helpers must be defined here.
+
+#let blockquote(body) = block(
   fill: luma(246),
   stroke: (
     left: 3pt + rgb("#3978B9"),
@@ -121,8 +123,27 @@
   below: 0.7em,
 )[
   #set text(size: 9.5pt)
-  #it.body
+  #body
 ]
+
+#let horizontalrule = line(
+  length: 100%,
+  stroke: 0.5pt + luma(200),
+)
+
+#let endnote(num, contents) = [
+  #stack(dir: ltr, spacing: 3pt, super[#num], contents)
+]
+
+// Definition lists (Pandoc emits #terms)
+#show terms: it => {
+  it.children
+    .map(child => [
+      #strong[#child.term]
+      #block(inset: (left: 1.5em, top: -0.4em))[#child.description]
+    ])
+    .join()
+}
 
 // --------------------------------------------------
 // 5. CODE BLOCKS
