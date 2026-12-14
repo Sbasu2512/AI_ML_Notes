@@ -7,6 +7,7 @@ on:
       - "notes/**/*.md"
       - "templates/notes-a4.typ"
       - "scripts/build-pdf.sh"
+      - "config/puppeteer-config.json"
       - ".github/workflows/build-notes-pdf.yml"
 
 permissions:
