@@ -77,14 +77,14 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Mean Square Error (MSE): decomposition into variance and squared bias.
   - [x] Efficiency and relative efficiency.
 
-- [ ] **8. Rao–Cramér (Cramér–Rao) inequality**
-  - [ ] Likelihood and score function foundations.
-  - [ ] Fisher information and its interpretation.
-  - [ ] Cramér–Rao lower bound (CRLB): statement and regularity conditions.
-  - [ ] Derive or explain the inequality at an appropriate mathematical level.
-  - [ ] Attainment of the bound and efficient estimators.
-  - [ ] Worked examples calculating Fisher information and a variance lower bound.
-  - [ ] Clarify that the bound applies under specified regularity conditions.
+- [x] **8. Rao–Cramér (Cramér–Rao) inequality**
+  - [x] Likelihood and score function foundations.
+  - [x] Fisher information and its interpretation.
+  - [x] Cramér–Rao lower bound (CRLB): statement and regularity conditions.
+  - [x] Derive or explain the inequality at an appropriate mathematical level.
+  - [x] Attainment of the bound and efficient estimators.
+  - [x] Worked examples calculating Fisher information and a variance lower bound.
+  - [x] Clarify that the bound applies under specified regularity conditions.
 
 - [ ] **9. Maximum Likelihood Estimation (MLE)**
   - [ ] Likelihood function versus probability of observed data.
