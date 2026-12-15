@@ -45,15 +45,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Transformation of multiple random variables and Jacobian method as supplementary depth.
   - [ ] Worked examples such as scaling, shifting, squaring, and sums of independent variables.
 
-- [ ] **5. Multiple random variables**
-  - [ ] Joint PMF/PDF and joint CDF.
-  - [ ] Marginal distributions by summation/integration.
-  - [ ] Conditional distributions and conditional density.
-  - [ ] Independence of random variables and factorization of joint distributions.
-  - [ ] Conditional expectation and conditional variance as useful supporting ideas.
-  - [ ] Covariance, correlation, and interpretation.
-  - [ ] Sums of random variables and convolution intuition.
-  - [ ] Joint-distribution numerical problems.
+- [x] **5. Multiple random variables**
+  - [x] Joint PMF/PDF and joint CDF.
+  - [x] Marginal distributions by summation/integration.
+  - [x] Conditional distributions and conditional density.
+  - [x] Independence of random variables and factorization of joint distributions.
+  - [x] Conditional expectation and conditional variance as useful supporting ideas.
+  - [x] Covariance, correlation, and interpretation.
+  - [x] Sums of random variables and convolution intuition.
+  - [x] Joint-distribution numerical problems.
 
 - [ ] **6. Inequalities and convergence**
   - [ ] Markov inequality: statement, assumptions, and proof intuition.
