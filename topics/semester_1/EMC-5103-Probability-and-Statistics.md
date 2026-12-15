@@ -17,15 +17,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Independence of events; pairwise versus mutual independence.
   - [ ] Worked problems using medical testing, reliability, and classification examples.
 
-- [ ] **2. Random variables**
-  - [ ] Definition of a random variable and mapping from outcomes to real numbers.
-  - [ ] Discrete and continuous random variables.
-  - [ ] Probability mass function (PMF): properties and calculations.
-  - [ ] Probability density function (PDF): non-negativity, integration, probability over intervals.
-  - [ ] Cumulative distribution function (CDF): properties, jumps, continuity, and relation to PMF/PDF.
-  - [ ] Quantiles and median.
-  - [ ] Common distributions as supporting examples: Bernoulli, binomial, geometric, Poisson, uniform, exponential, normal.
-  - [ ] Clearly distinguish required general concepts from distribution examples used to explain them.
+- [x] **2. Random variables**
+  - [x] Definition of a random variable and mapping from outcomes to real numbers.
+  - [x] Discrete and continuous random variables.
+  - [x] Probability mass function (PMF): properties and calculations.
+  - [x] Probability density function (PDF): non-negativity, integration, probability over intervals.
+  - [x] Cumulative distribution function (CDF): properties, jumps, continuity, and relation to PMF/PDF.
+  - [x] Quantiles and median.
+  - [x] Common distributions as supporting examples: Bernoulli, binomial, geometric, Poisson, uniform, exponential, normal.
+  - [x] Clearly distinguish required general concepts from distribution examples used to explain them.
 
 - [ ] **3. Expectation, variance, and moments**
   - [ ] Expected value for discrete and continuous variables.
