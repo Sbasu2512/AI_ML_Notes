@@ -67,15 +67,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 - [ ] **Part B – Statistical inference**
 
-- [ ] **7. Point estimation**
-  - [ ] Population, sample, parameter, statistic, estimator, and estimate.
-  - [ ] Sampling distributions and estimator properties.
-  - [ ] Bias and unbiasedness.
-  - [ ] Consistency and sufficiency as supporting estimator concepts.
-  - [ ] Minimum Variance Unbiased Estimator (MVUE): definition and interpretation.
-  - [ ] Comparing estimators through bias and variance.
-  - [ ] Mean Square Error (MSE): decomposition into variance and squared bias.
-  - [ ] Efficiency and relative efficiency.
+- [x] **7. Point estimation**
+  - [x] Population, sample, parameter, statistic, estimator, and estimate.
+  - [x] Sampling distributions and estimator properties.
+  - [x] Bias and unbiasedness.
+  - [x] Consistency and sufficiency as supporting estimator concepts.
+  - [x] Minimum Variance Unbiased Estimator (MVUE): definition and interpretation.
+  - [x] Comparing estimators through bias and variance.
+  - [x] Mean Square Error (MSE): decomposition into variance and squared bias.
+  - [x] Efficiency and relative efficiency.
 
 - [ ] **8. Rao–Cramér (Cramér–Rao) inequality**
   - [ ] Likelihood and score function foundations.
