@@ -27,15 +27,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Common distributions as supporting examples: Bernoulli, binomial, geometric, Poisson, uniform, exponential, normal.
   - [ ] Clearly distinguish required general concepts from distribution examples used to explain them.
 
-- [ ] **3. Expectation, variance, and moments**
-  - [ ] Expected value for discrete and continuous variables.
-  - [ ] Linearity of expectation.
-  - [ ] Variance, standard deviation, and computational formulas.
-  - [ ] Raw and central moments.
-  - [ ] Covariance and correlation as supporting concepts for multiple variables.
-  - [ ] Expectation and variance of transformed random variables.
-  - [ ] Indicator random variables and their usefulness in derivations.
-  - [ ] Numerical exercises involving PMFs, PDFs, and CDFs.
+- [x] **3. Expectation, variance, and moments**
+  - [x] Expected value for discrete and continuous variables.
+  - [x] Linearity of expectation.
+  - [x] Variance, standard deviation, and computational formulas.
+  - [x] Raw and central moments.
+  - [x] Covariance and correlation as supporting concepts for multiple variables.
+  - [x] Expectation and variance of transformed random variables.
+  - [x] Indicator random variables and their usefulness in derivations.
+  - [x] Numerical exercises involving PMFs, PDFs, and CDFs.
 
 - [ ] **4. Functions of random variables**
   - [ ] Distribution of a transformed variable.
