@@ -86,15 +86,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Worked examples calculating Fisher information and a variance lower bound.
   - [x] Clarify that the bound applies under specified regularity conditions.
 
-- [ ] **9. Maximum Likelihood Estimation (MLE)**
-  - [ ] Likelihood function versus probability of observed data.
-  - [ ] Log-likelihood and why it simplifies optimization.
-  - [ ] Deriving MLEs by differentiation and checking maxima.
-  - [ ] Boundary cases and multiple parameters.
-  - [ ] Invariance property of MLE.
-  - [ ] Bias, consistency, asymptotic normality, and efficiency as supporting properties.
-  - [ ] MLE examples for Bernoulli, binomial, Poisson, and normal models.
-  - [ ] Interpret estimates in an applied data-science setting.
+- [x] **9. Maximum Likelihood Estimation (MLE)**
+  - [x] Likelihood function versus probability of observed data.
+  - [x] Log-likelihood and why it simplifies optimization.
+  - [x] Deriving MLEs by differentiation and checking maxima.
+  - [x] Boundary cases and multiple parameters.
+  - [x] Invariance property of MLE.
+  - [x] Bias, consistency, asymptotic normality, and efficiency as supporting properties.
+  - [x] MLE examples for Bernoulli, binomial, Poisson, and normal models.
+  - [x] Interpret estimates in an applied data-science setting.
 
 - [ ] **10. Confidence intervals**
   - [ ] Point estimate versus interval estimate.
