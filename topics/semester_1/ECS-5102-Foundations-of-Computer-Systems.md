@@ -48,11 +48,11 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Numerical problems on pipeline speedup and stall penalties.
   - [x] Parallel processing overview and distinction from pipelining.
 
-- [ ] **6. RISC and CISC paradigms**
-  - [ ] Reduced Instruction Set Computer (RISC) and Complex Instruction Set Computer (CISC).
-  - [ ] Instruction complexity, instruction length, addressing modes, register use, control design.
-  - [ ] Historical motivations and modern convergence.
-  - [ ] Compare design trade-offs; avoid simplistic claims that one is always faster.
+- [x] **6. RISC and CISC paradigms**
+  - [x] Reduced Instruction Set Computer (RISC) and Complex Instruction Set Computer (CISC).
+  - [x] Instruction complexity, instruction length, addressing modes, register use, control design.
+  - [x] Historical motivations and modern convergence.
+  - [x] Compare design trade-offs; avoid simplistic claims that one is always faster.
 
 - [ ] **7. I/O transfer techniques**
   - [ ] Programmed I/O, interrupt-driven I/O, and Direct Memory Access (DMA).
