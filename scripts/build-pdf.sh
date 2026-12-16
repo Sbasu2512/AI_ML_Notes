@@ -85,7 +85,6 @@ src = Path(sys.argv[1])
 work = Path(sys.argv[2])
 
 text = src.read_text(encoding="utf-8")
-text = text.replace(r"\odot", "⊙")
 counter = 0
 
 def render_mermaid(match):
@@ -113,7 +112,7 @@ def render_mermaid(match):
         check=True,
     )
 
-    return f"![Diagram {counter}]({image.as_posix()})"
+    return f"![Diagram {counter}]({image.name})"
 
 
 processed, count = re.subn(
@@ -137,13 +136,28 @@ echo "Compiling PDF using Pandoc + Typst..."
 
 INPUT_DIR="$(cd "$(dirname "$INPUT_MD")" && pwd)"
 
+TYPST_SOURCE="$WORK_DIR/document.typ"
+
 pandoc "$WORK_DIR/processed.md" \
     --from=markdown+tex_math_dollars \
     --to=typst \
-    --pdf-engine=typst \
     --template="$TEMPLATE" \
-    --resource-path=".:$INPUT_DIR" \
-    -o "$OUTPUT_PDF"
+    --resource-path="$WORK_DIR:$INPUT_DIR" \
+    -o "$TYPST_SOURCE"
+
+python3 - "$TYPST_SOURCE" <<'PY'
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1])
+text = source.read_text(encoding="utf-8")
+source.write_text(
+    text.replace("dot.circle", "circle.dot"),
+    encoding="utf-8",
+)
+PY
+
+typst compile --root . "$TYPST_SOURCE" "$OUTPUT_PDF"
 
 # --------------------------------------------------
 # Verify output
