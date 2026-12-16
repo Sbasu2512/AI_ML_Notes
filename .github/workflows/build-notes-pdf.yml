@@ -8,6 +8,7 @@ on:
       - "templates/notes-a4.typ"
       - "scripts/build-pdf.sh"
       - "config/puppeteer-config.json"
+      - "config/mermaid-config.json"
       - ".github/workflows/build-notes-pdf.yml"
 
   # Allows a full rebuild to be started manually from the Actions tab.
@@ -119,6 +120,7 @@ jobs:
               templates/notes-a4.typ \
               scripts/build-pdf.sh \
               config/puppeteer-config.json \
+              config/mermaid-config.json \
               > /tmp/config-changes.txt
 
             if [[ -s /tmp/config-changes.txt ]]; then
