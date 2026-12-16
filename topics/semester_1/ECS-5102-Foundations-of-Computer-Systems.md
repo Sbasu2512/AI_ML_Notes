@@ -31,12 +31,12 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Bus architectures: single-bus and multiple-bus organizations; trade-offs and timing implications.
   - [x] Interrupt handling: interrupt request, recognition, context preservation, service routine, return, priority, and masking.
 
-- [ ] **4. Control-unit design**
-  - [ ] Control signals and their role in coordinating datapath operations.
-  - [ ] Hardwired control: decoding, state machines, control-signal generation, advantages and limitations.
-  - [ ] Microprogrammed control: control memory, microinstructions, microprogram sequencing.
-  - [ ] Compare hardwired and microprogrammed control units.
-  - [ ] Trace control signals for a simple instruction.
+- [x] **4. Control-unit design**
+  - [x] Control signals and their role in coordinating datapath operations.
+  - [x] Hardwired control: decoding, state machines, control-signal generation, advantages and limitations.
+  - [x] Microprogrammed control: control memory, microinstructions, microprogram sequencing.
+  - [x] Compare hardwired and microprogrammed control units.
+  - [x] Trace control signals for a simple instruction.
 
 - [x] **5. Pipelining and parallel processing**
   - [x] Instruction-level parallelism and pipeline stages.
