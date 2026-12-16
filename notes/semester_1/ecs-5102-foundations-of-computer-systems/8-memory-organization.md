@@ -294,7 +294,7 @@ for name, w in (("direct", 1), ("2-way", 2), ("fully", 4)):
     r = simulate(trace, 4, w)
     print(f"{name:7s}", " ".join(r), "misses", r.count("M"))
 print(breakdown(32, 32 * 1024, 64, 4))
-N = 64                                   # 64 x 64 array of 4-byte ints
+N = 64                         # 64 x 64 array of 4-byte ints
 rows = [(i * N + j) * 4 for i in range(N) for j in range(N)]
 cols = [(i * N + j) * 4 for j in range(N) for i in range(N)]
 for nm, t in (("row-major", rows), ("col-major", cols)):
