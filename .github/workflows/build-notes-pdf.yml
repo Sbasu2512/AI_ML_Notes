@@ -10,6 +10,9 @@ on:
       - "config/puppeteer-config.json"
       - ".github/workflows/build-notes-pdf.yml"
 
+  # Allows a full rebuild to be started manually from the Actions tab.
+  workflow_dispatch:
+
 permissions:
   contents: write
 
@@ -96,10 +99,15 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
 
-          if [[ "$BEFORE" =~ ^0+$ ]] || \
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "Manual run requested; rebuilding all Markdown notes."
+            git ls-files -z notes/ > /tmp/notes-to-build.txt
+
+          elif [[ "$BEFORE" =~ ^0+$ ]] || \
              ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "Previous commit unavailable; rebuilding all Markdown notes."
             git ls-files -z notes/ \
