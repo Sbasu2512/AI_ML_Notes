@@ -92,7 +92,7 @@ def render_mermaid(match):
     counter += 1
 
     diagram = work / f"diagram_{counter}.mmd"
-    image = work / f"diagram_{counter}.svg"
+    image = work / f"diagram_{counter}.png"
 
     diagram.write_text(
         match.group(1).strip() + "\n",
@@ -109,6 +109,7 @@ def render_mermaid(match):
             "-i", str(diagram),
             "-o", str(image),
             "-b", "transparent",
+            "-s", "3",
         ],
         check=True,
     )
