@@ -99,33 +99,34 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "$BEFORE" =~ ^0+$ ]]; then
-            BASE="$(git hash-object -t tree /dev/null)"
-          else
-            BASE="$BEFORE"
-          fi
-
-          # Check whether build configuration changed.
-          git diff --name-only -z \
-            "$BASE" "$AFTER" -- \
-            templates/notes-a4.typ \
-            scripts/build-pdf.sh \
-            config/puppeteer-config.json \
-            > /tmp/config-changes.txt
-
-          if [[ -s /tmp/config-changes.txt ]]; then
-            echo "Build configuration changed."
-            echo "Rebuilding all Markdown notes."
-
+          if [[ "$BEFORE" =~ ^0+$ ]] || \
+             ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "Previous commit unavailable; rebuilding all Markdown notes."
             git ls-files -z notes/ \
               > /tmp/notes-to-build.txt
-
           else
-            echo "Detecting changed Markdown files."
-
+            # Check whether build configuration changed.
             git diff --name-only -z \
-              "$BASE" "$AFTER" -- notes/ \
-              > /tmp/notes-to-build.txt
+              "$BEFORE" "$AFTER" -- \
+              templates/notes-a4.typ \
+              scripts/build-pdf.sh \
+              config/puppeteer-config.json \
+              > /tmp/config-changes.txt
+
+            if [[ -s /tmp/config-changes.txt ]]; then
+              echo "Build configuration changed."
+              echo "Rebuilding all Markdown notes."
+
+              git ls-files -z notes/ \
+                > /tmp/notes-to-build.txt
+
+            else
+              echo "Detecting changed Markdown files."
+
+              git diff --name-only -z \
+                "$BEFORE" "$AFTER" -- notes/ \
+                > /tmp/notes-to-build.txt
+            fi
           fi
 
           echo "Files selected for processing:"
