@@ -54,11 +54,11 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Historical motivations and modern convergence.
   - [ ] Compare design trade-offs; avoid simplistic claims that one is always faster.
 
-- [ ] **7. I/O transfer techniques**
-  - [ ] Programmed I/O, interrupt-driven I/O, and Direct Memory Access (DMA).
-  - [ ] Device controllers, status registers, buffering, and data transfer.
-  - [ ] CPU overhead and throughput comparisons.
-  - [ ] Explain the lifecycle of an I/O operation.
+- [x] **7. I/O transfer techniques**
+  - [x] Programmed I/O, interrupt-driven I/O, and Direct Memory Access (DMA).
+  - [x] Device controllers, status registers, buffering, and data transfer.
+  - [x] CPU overhead and throughput comparisons.
+  - [x] Explain the lifecycle of an I/O operation.
 
 - [ ] **8. Memory organization**
   - [ ] Memory hierarchy: registers, cache, main memory, secondary storage.
