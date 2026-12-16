@@ -81,12 +81,12 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Parent/child processes and process trees.
   - [x] Threads: user-level and kernel-level concepts, benefits, and challenges.
 
-- [ ] **10. Process scheduling**
-  - [ ] Scheduling goals and criteria: CPU utilization, throughput, turnaround, waiting, response time, fairness.
-  - [ ] Preemptive versus non-preemptive scheduling.
-  - [ ] Scheduling algorithms as supporting context: FCFS, SJF/SRTF, priority, round robin, multilevel queues.
-  - [ ] Gantt-chart construction and numerical calculation of waiting/turnaround times.
-  - [ ] Scheduling trade-offs and starvation.
+- [x] **10. Process scheduling**
+  - [x] Scheduling goals and criteria: CPU utilization, throughput, turnaround, waiting, response time, fairness.
+  - [x] Preemptive versus non-preemptive scheduling.
+  - [x] Scheduling algorithms as supporting context: FCFS, SJF/SRTF, priority, round robin, multilevel queues.
+  - [x] Gantt-chart construction and numerical calculation of waiting/turnaround times.
+  - [x] Scheduling trade-offs and starvation.
 
 - [ ] **11. Concurrent processes and synchronization**
   - [ ] Concurrency, interleaving, race conditions, shared resources.
