@@ -171,6 +171,11 @@ for base, char in CIRCLED.items():
             r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", char, text
         )
 
+# Fallback for older Pandoc: renamed Typst symbols.
+RENAMED = {"angle.l": "chevron.l", "angle.r": "chevron.r"}
+for old, new in RENAMED.items():
+    text = re.sub(r"(?<![\w.])" + re.escape(old) + r"(?![\w.])", new, text)
+
 # Size PNG diagrams: natural size (px / scale * 0.75 pt), capped
 # at the text width.
 SCALE = 3
