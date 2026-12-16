@@ -112,7 +112,7 @@ def render_mermaid(match):
         check=True,
     )
 
-    return f"![Diagram {counter}]({image})"
+    return f"![Diagram {counter}]({image.as_posix()})"
 
 
 processed, count = re.subn(
@@ -141,7 +141,7 @@ pandoc "$WORK_DIR/processed.md" \
     --to=typst \
     --pdf-engine=typst \
     --template="$TEMPLATE" \
-    --resource-path="$INPUT_DIR:$WORK_DIR" \
+    --resource-path="$WORK_DIR:$INPUT_DIR" \
     -o "$OUTPUT_PDF"
 
 # --------------------------------------------------
