@@ -14,13 +14,13 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Addressing modes: immediate, direct, indirect, register, register-indirect, indexed, relative, and base/displacement.
   - [ ] Instruction set concepts and instruction formats.
 
-- [ ] **2. A simple machine and machine-language programming**
-  - [ ] Components of a simple stored-program machine: memory, registers, ALU, control unit, and buses.
-  - [ ] Instruction fetch, decode, execute, and write-back overview.
-  - [ ] Instruction mnemonics, operands, syntax, and instruction formats.
-  - [ ] Machine-language representation and instruction encoding.
-  - [ ] Assembly-language programs with worked examples.
-  - [ ] Translate a small high-level operation into assembly-like steps and trace register/memory changes.
+- [x] **2. A simple machine and machine-language programming**
+  - [x] Components of a simple stored-program machine: memory, registers, ALU, control unit, and buses.
+  - [x] Instruction fetch, decode, execute, and write-back overview.
+  - [x] Instruction mnemonics, operands, syntax, and instruction formats.
+  - [x] Machine-language representation and instruction encoding.
+  - [x] Assembly-language programs with worked examples.
+  - [x] Translate a small high-level operation into assembly-like steps and trace register/memory changes.
 
 - [x] **3. Processing-unit design**
   - [x] CPU registers and their roles: program counter, instruction register, general-purpose registers, status/flag registers, memory address/data registers.
