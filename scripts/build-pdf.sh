@@ -146,6 +146,51 @@ pandoc "$WORK_DIR/processed.md" \
     --resource-path="$WORK_DIR:$INPUT_DIR" \
     -o "$TYPST_SOURCE"
 
+python3 - "$TYPST_SOURCE" <<'PY'
+import re
+import struct
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1])
+text = source.read_text(encoding="utf-8")
+
+# Pandoc 3.1 (texmath) emits Typst names such as dot.circle that
+# current Typst no longer accepts. Use the Unicode operators, which
+# are valid in every Typst version.
+CIRCLED = {
+    "dot": "\u2299",    # \odot
+    "plus": "\u2295",   # \oplus
+    "times": "\u2297",  # \otimes
+    "minus": "\u2296",  # \ominus
+}
+for base, char in CIRCLED.items():
+    for suffix in ("circle", "o"):
+        name = f"{base}.{suffix}"
+        text = re.sub(
+            r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", char, text
+        )
+
+# Size PNG diagrams: natural size (px / scale * 0.75 pt), capped
+# at the text width.
+SCALE = 3
+MAX_PT = 470
+
+
+def size_image(match):
+    name = match.group(1)
+    with open(source.parent / name, "rb") as fh:
+        head = fh.read(24)
+    px = struct.unpack(">I", head[16:20])[0]
+    pt = px / SCALE * 0.75
+    width = "100%" if pt >= MAX_PT else f"{pt:.1f}pt"
+    return f'image("{name}", width: {width}'
+
+
+text = re.sub(r'image\("(diagram_\d+\.png)"', size_image, text)
+source.write_text(text, encoding="utf-8")
+PY
+
 typst compile --root . "$TYPST_SOURCE" "$OUTPUT_PDF"
 
 # --------------------------------------------------
