@@ -105,6 +105,7 @@ def render_mermaid(match):
         [
             "mmdc",
             "-p", "config/puppeteer-config.json",
+            "-c", "config/mermaid-config.json",
             "-i", str(diagram),
             "-o", str(image),
             "-b", "transparent",
