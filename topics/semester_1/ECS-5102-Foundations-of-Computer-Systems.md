@@ -6,13 +6,13 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 - [ ] **Part A – Computer architecture**
 
-- [ ] **1. Performance measures and machine fundamentals**
-  - [ ] Computer-system components and the instruction-execution viewpoint.
-  - [ ] Performance measures: execution time, throughput, latency, clock rate, clock cycles, CPI, instruction count.
-  - [ ] CPU performance equation and interpretation of each factor.
-  - [ ] Memory locations, addresses, bytes, words, and memory read/write operations.
-  - [ ] Addressing modes: immediate, direct, indirect, register, register-indirect, indexed, relative, and base/displacement.
-  - [ ] Instruction set concepts and instruction formats.
+- [x] **1. Performance measures and machine fundamentals**
+  - [x] Computer-system components and the instruction-execution viewpoint.
+  - [x] Performance measures: execution time, throughput, latency, clock rate, clock cycles, CPI, instruction count.
+  - [x] CPU performance equation and interpretation of each factor.
+  - [x] Memory locations, addresses, bytes, words, and memory read/write operations.
+  - [x] Addressing modes: immediate, direct, indirect, register, register-indirect, indexed, relative, and base/displacement.
+  - [x] Instruction set concepts and instruction formats.
 
 - [ ] **2. A simple machine and machine-language programming**
   - [ ] Components of a simple stored-program machine: memory, registers, ALU, control unit, and buses.
