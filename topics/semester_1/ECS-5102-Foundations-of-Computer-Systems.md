@@ -73,13 +73,13 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 - [ ] **Part B – Operating systems**
 
 - [ ] **9. Processes and process management**
-  - [ ] Program versus process.
-  - [ ] Process states and state-transition diagram.
-  - [ ] Process Control Block (PCB): process identifiers, state, registers, scheduling and memory information.
-  - [ ] Context switching and its overhead.
-  - [ ] `fork()` and `exec()` system calls: conceptual behavior, process creation, replacement of process image.
-  - [ ] Parent/child processes and process trees.
-  - [ ] Threads: user-level and kernel-level concepts, benefits, and challenges.
+  - [x] Program versus process.
+  - [x] Process states and state-transition diagram.
+  - [x] Process Control Block (PCB): process identifiers, state, registers, scheduling and memory information.
+  - [x] Context switching and its overhead.
+  - [x] `fork()` and `exec()` system calls: conceptual behavior, process creation, replacement of process image.
+  - [x] Parent/child processes and process trees.
+  - [x] Threads: user-level and kernel-level concepts, benefits, and challenges.
 
 - [ ] **10. Process scheduling**
   - [ ] Scheduling goals and criteria: CPU utilization, throughput, turnaround, waiting, response time, fairness.
