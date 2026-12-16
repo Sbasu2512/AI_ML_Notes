@@ -60,15 +60,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] CPU overhead and throughput comparisons.
   - [ ] Explain the lifecycle of an I/O operation.
 
-- [ ] **8. Memory organization**
-  - [ ] Memory hierarchy: registers, cache, main memory, secondary storage.
-  - [ ] Locality of reference: temporal and spatial.
-  - [ ] Cache concepts: cache lines/blocks, hits, misses, hit ratio, miss penalty.
-  - [ ] Direct-mapped, fully associative, and set-associative cache mapping.
-  - [ ] Write-through versus write-back; write allocation policies.
-  - [ ] Cache performance calculations and address breakdown exercises.
-  - [ ] Virtual memory: virtual and physical address spaces, pages, frames, page tables, address translation, TLB, page faults.
-  - [ ] Distinguish cache misses from page faults.
+- [x] **8. Memory organization**
+  - [x] Memory hierarchy: registers, cache, main memory, secondary storage.
+  - [x] Locality of reference: temporal and spatial.
+  - [x] Cache concepts: cache lines/blocks, hits, misses, hit ratio, miss penalty.
+  - [x] Direct-mapped, fully associative, and set-associative cache mapping.
+  - [x] Write-through versus write-back; write allocation policies.
+  - [x] Cache performance calculations and address breakdown exercises.
+  - [x] Virtual memory: virtual and physical address spaces, pages, frames, page tables, address translation, TLB, page faults.
+  - [x] Distinguish cache misses from page faults.
 
 - [ ] **Part B – Operating systems**
 
