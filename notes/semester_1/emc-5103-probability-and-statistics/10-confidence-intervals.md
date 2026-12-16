@@ -332,3 +332,4 @@ Critical values: $z_{0.05}=1.645$, $z_{0.025}=1.960$, $z_{0.005}=2.576$; $t_{0.0
 3. Interpretation: $95\%$ refers to the **procedure** (repeated sampling), not to the realised interval; it does not describe the spread of individual observations.
 4. $z$ with $s$ for small $n$ undercovers ($91.8\%$ at $n=10$).
 5. Use standard error, not standard deviation, in the margin: $\sigma/\sqrt n$.
+
