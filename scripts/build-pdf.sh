@@ -66,7 +66,7 @@ mkdir -p "$OUT_DIR"
 # Temporary workspace
 # --------------------------------------------------
 
-WORK_DIR="$(mktemp -d)"
+WORK_DIR="$(mktemp -d .build-pdf.XXXXXX)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 echo "Building PDF: $INPUT_MD"
@@ -141,7 +141,7 @@ pandoc "$WORK_DIR/processed.md" \
     --to=typst \
     --pdf-engine=typst \
     --template="$TEMPLATE" \
-    --resource-path="$WORK_DIR:$INPUT_DIR" \
+    --resource-path=".:$INPUT_DIR" \
     -o "$OUTPUT_PDF"
 
 # --------------------------------------------------
