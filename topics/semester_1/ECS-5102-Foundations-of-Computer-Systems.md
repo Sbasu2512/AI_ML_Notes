@@ -72,7 +72,7 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 - [ ] **Part B – Operating systems**
 
-- [ ] **9. Processes and process management**
+- [x] **9. Processes and process management**
   - [x] Program versus process.
   - [x] Process states and state-transition diagram.
   - [x] Process Control Block (PCB): process identifiers, state, registers, scheduling and memory information.
