@@ -47,14 +47,14 @@ jobs:
       # ------------------------------------------------
 
       - name: Setup Typst
-        uses: typst-community/setup-typst@v3
+        uses: typst-community/setup-typst@v5
 
       # ------------------------------------------------
       # 3. Setup Node.js
       # ------------------------------------------------
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "22"
     
