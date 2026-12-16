@@ -3,7 +3,7 @@
 *EAI 6103 – Advanced Machine Learning*
 
 > **Intuition:** A generative model learns what "realistic" looks like well enough to produce new examples of it. A **sequence-to-sequence** model writes a sentence one word at a time, always asking "what is the most sensible next word given what I have written and what I was asked to respond to?". A **VAE** learns a compact "recipe space" (the latent space) and a decoder that cooks an example from any recipe. A **GAN** trains a forger against a detective until the detective can no longer tell fakes from real data. A **pointer-generator** is a writer who may also copy rare names directly from the source text, and a **Transformer** is a writer who reads the entire page at once instead of word by word.
-
+ 
 **Notation.** $\mathbf{x}$ is data, $\mathbf{z}$ a latent vector, $\theta,\phi$ network parameters, $p_{\text{data}}$ the true data distribution, $p_g$ the generator's distribution, $n$ the sequence length, $d$ a model dimension. Parts marked *(Supplementary)* are supporting context beyond the listed syllabus bullets. Module 3 (sequence prediction) is assumed.
 
 ```mermaid
