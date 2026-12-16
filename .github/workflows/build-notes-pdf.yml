@@ -110,6 +110,7 @@ jobs:
             "$BASE" "$AFTER" -- \
             templates/notes-a4.typ \
             scripts/build-pdf.sh \
+            config/puppeteer-config.json \
             > /tmp/config-changes.txt
 
           if [[ -s /tmp/config-changes.txt ]]; then
