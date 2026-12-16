@@ -740,7 +740,7 @@ RI looks high even for a mediocre clustering because most pairs are "apart in bo
 | Initialization | k-means++: $P(x)\propto D(x)^2$; use restarts |
 | Choosing $K$ | elbow on $J$, silhouette |
 | Weaknesses | needs $K$, convex/equal-size clusters, outliers, scale, local optima |
-| Relations | k-medoids (robust, any distance); GMM with $\sigma^2\to0$ is k-means |
+| Relations | k-medoids (robust, any distance); equal-weight GMMs with shared spherical covariance approach k-means in the small-variance limit |
 
 **Hierarchical**
 

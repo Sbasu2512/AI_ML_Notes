@@ -15,7 +15,7 @@ flowchart TD
     S --> T["4.5 Transformer<br/>attention replaces recurrence"]
 ```
 
-*Figure 1. Map of the module. Sequence models (4.1, 4.4, 4.5) give exact probabilities of each output token, VAEs optimize a bound on the likelihood, and GANs avoid likelihoods altogether.*
+*Figure 1. Map of the module. Autoregressive sequence models (4.1, 4.4 and decoder-based Transformers in 4.5) assign normalized probabilities to output tokens and therefore define a sequence likelihood. Encoder-only Transformers provide representations or masked-token conditionals, not a left-to-right joint sequence likelihood. VAEs optimize a bound on the likelihood, and GANs avoid likelihoods altogether.*
 
 ---
 
@@ -818,11 +818,13 @@ For the JSD take $m=\tfrac12(p_{\text{data}}+p_g)=(0.6,0.4)$. $\mathrm{KL}(p_{\t
 
 ### Comparisons and decision rules
 
-| | Seq2seq / Transformer | VAE | GAN |
+| | Autoregressive seq2seq / Transformer | VAE | GAN |
 |:--|:--|:--|:--|
-| Likelihood | Exact, token by token | Lower bound (ELBO) | None |
+| Likelihood | Exact token-by-token sequence likelihood | Lower bound (ELBO) | None |
 | Training | Stable | Stable | Hard |
 | Typical data | Text, discrete sequences | Images, representations | Images, continuous data |
+
+The exact-likelihood entry applies to autoregressive and encoder–decoder Transformers; encoder-only Transformers do not define a left-to-right joint sequence likelihood.
 
 - Text output with exact probabilities needed: autoregressive model; use beam search for translation, sampling for open-ended generation.
 - Rare names or numbers must be reproduced: add copying (pointer-generator).
