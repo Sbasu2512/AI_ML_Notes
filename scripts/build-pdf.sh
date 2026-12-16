@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -146,18 +145,6 @@ pandoc "$WORK_DIR/processed.md" \
     --template="$TEMPLATE" \
     --resource-path="$WORK_DIR:$INPUT_DIR" \
     -o "$TYPST_SOURCE"
-
-python3 - "$TYPST_SOURCE" <<'PY'
-import sys
-from pathlib import Path
-
-source = Path(sys.argv[1])
-text = source.read_text(encoding="utf-8")
-source.write_text(
-    text.replace("dot.circle", "circle.dot"),
-    encoding="utf-8",
-)
-PY
 
 typst compile --root . "$TYPST_SOURCE" "$OUTPUT_PDF"
 
