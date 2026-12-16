@@ -107,18 +107,18 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Interpretation: avoid saying that a fixed realized interval has a probability equal to its confidence level of containing the fixed parameter.
   - [ ] Worked numerical examples.
 
-- [ ] **11. Testing of hypotheses**
-  - [ ] Statistical hypotheses and formulation.
-  - [ ] Null hypothesis (H0) and alternative hypothesis (H1).
-  - [ ] One-sided and two-sided tests.
-  - [ ] Test statistic and reference/null distribution.
-  - [ ] Type I and Type II errors; error probabilities.
-  - [ ] Significance level and p-value distinction.
-  - [ ] Power function, power, and sample-size implications.
-  - [ ] Critical region and decision rule.
-  - [ ] Neyman–Pearson Lemma: likelihood-ratio framework, statement, and use for most powerful tests in the relevant setting.
-  - [ ] Worked hypothesis-testing examples, including interpretation of conclusions.
-  - [ ] Discuss practical versus statistical significance as supplementary context.
+- [x] **11. Testing of hypotheses**
+  - [x] Statistical hypotheses and formulation.
+  - [x] Null hypothesis (H0) and alternative hypothesis (H1).
+  - [x] One-sided and two-sided tests.
+  - [x] Test statistic and reference/null distribution.
+  - [x] Type I and Type II errors; error probabilities.
+  - [x] Significance level and p-value distinction.
+  - [x] Power function, power, and sample-size implications.
+  - [x] Critical region and decision rule.
+  - [x] Neyman–Pearson Lemma: likelihood-ratio framework, statement, and use for most powerful tests in the relevant setting.
+  - [x] Worked hypothesis-testing examples, including interpretation of conclusions.
+  - [x] Discuss practical versus statistical significance as supplementary context.
 
 - [x] **12. Statistical reasoning for AI and data science**
   - [x] Probability as a model of uncertainty in data and predictions.
