@@ -22,14 +22,14 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Assembly-language programs with worked examples.
   - [ ] Translate a small high-level operation into assembly-like steps and trace register/memory changes.
 
-- [ ] **3. Processing-unit design**
-  - [ ] CPU registers and their roles: program counter, instruction register, general-purpose registers, status/flag registers, memory address/data registers.
-  - [ ] Datapath components: ALU, registers, multiplexers, buses, and internal data paths.
-  - [ ] CPU instruction cycle and control flow.
-  - [ ] Instructions and micro-operations.
-  - [ ] Register-transfer notation and sequencing of micro-operations.
-  - [ ] Bus architectures: single-bus and multiple-bus organizations; trade-offs and timing implications.
-  - [ ] Interrupt handling: interrupt request, recognition, context preservation, service routine, return, priority, and masking.
+- [x] **3. Processing-unit design**
+  - [x] CPU registers and their roles: program counter, instruction register, general-purpose registers, status/flag registers, memory address/data registers.
+  - [x] Datapath components: ALU, registers, multiplexers, buses, and internal data paths.
+  - [x] CPU instruction cycle and control flow.
+  - [x] Instructions and micro-operations.
+  - [x] Register-transfer notation and sequencing of micro-operations.
+  - [x] Bus architectures: single-bus and multiple-bus organizations; trade-offs and timing implications.
+  - [x] Interrupt handling: interrupt request, recognition, context preservation, service routine, return, priority, and masking.
 
 - [ ] **4. Control-unit design**
   - [ ] Control signals and their role in coordinating datapath operations.
