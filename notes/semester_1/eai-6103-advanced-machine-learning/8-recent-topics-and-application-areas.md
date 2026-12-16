@@ -664,4 +664,4 @@ bal.acc 0.897 MCC 0.563
 | Metrics | P@k, R@k, AP/MAP, RR/MRR, DCG$=\sum\frac{\text{rel}_i}{\log_2(i+1)}$, nDCG $=$ DCG/IDCG |
 | Connections | embeddings (Module 5), Transformers, retrieval-augmented generation, clustering for indexes |
 
-**Decision rules:** report entity-level $F_1$ for tagging; never use accuracy for imbalanced data; split by family/patient/time and fit preprocessing on training data only; use BM25 as the baseline before any neural ranker; use a cascade for large collections; judge generated text with several metrics plus human or factuality checks, not BLEU or ROUGE alone.
+**Decision rules:** report entity-level $F_1$ for tagging; do not rely on accuracy alone for imbalanced data, and pair it with metrics such as precision, recall, PR-AUC or MCC; split by family/patient/time and fit preprocessing on training data only; use BM25 as the baseline before any neural ranker; use a cascade for large collections; judge generated text with several metrics plus human or factuality checks, not BLEU or ROUGE alone.

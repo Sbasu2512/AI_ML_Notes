@@ -128,7 +128,11 @@ Uncertainty has two sources:
 - **Aleatoric** (data) uncertainty: irreducible randomness in $y$ given $\mathbf{x}$; captured by $\sigma(\mathbf{x})$.
 - **Epistemic** (model) uncertainty: ignorance about $\theta$ because data are limited; shrinks with more data (Bayesian methods, ensembles). *(Supplementary)*
 
-From a Gaussian predictive distribution the central $100(1-\alpha)\%$ **prediction interval** is $\mu\pm z_{1-\alpha/2}\,\sigma$, with $z_{0.975}=1.96$ and $z_{0.90}=1.2816$ for an $80\%$ interval.
+When the Gaussian predictive parameters are known, the central $100(1-\alpha)\%$ **prediction interval** is $\mu\pm z_{1-\alpha/2}\,\sigma$, with $z_{0.975}=1.96$ and $z_{0.90}=1.2816$ for an $80\%$ interval. In a fitted linear regression with Gaussian errors and estimated residual standard deviation $s$, a finite-sample interval for a new response at feature vector $\mathbf{x}_0$ is
+
+$$\hat y_0\pm t_{n-p,\,1-\alpha/2}\,s\sqrt{1+\mathbf{x}_0^\top(X^\top X)^{-1}\mathbf{x}_0},$$
+
+where $n$ is the number of training rows, $p$ is the number of fitted coefficients (including the intercept), and $t_{n-p,\,1-\alpha/2}$ is the Student-$t$ quantile. The extra factor accounts for both residual noise and uncertainty in the fitted mean; this formula assumes a full-rank design and independent Gaussian errors.
 
 A probabilistic forecast must be judged on two properties: **calibration** (a nominal $95\%$ interval should contain the truth about $95\%$ of the time, called its *coverage*) and **sharpness** (narrower intervals are better *given* calibration). NLL and CRPS are *proper scoring rules* that reward both together.
 
@@ -352,7 +356,7 @@ Let $e_t=y_t-\hat y_t$ be the forecast error on $n$ test points.
 | **MAE** | $\frac1n\sum_t\lvert e_t\rvert$ | same as $y$ | scale-dependent; cannot compare series; optimal = median |
 | **MSE** | $\frac1n\sum_te_t^2$ | $y^2$ | very sensitive to outliers; units awkward |
 | **RMSE** | $\sqrt{\mathrm{MSE}}$ | same as $y$ | still outlier-sensitive, scale-dependent |
-| **MAPE** | $\frac{100}{n}\sum_t\big\lvert e_t/y_t\big\rvert\ \%$ | % | undefined if $y_t=0$; explodes for small $y_t$; penalizes over-forecasts more than under-forecasts |
+| **MAPE** | $\frac{100}{n}\sum_t\frac{\lvert e_t\rvert}{\lvert y_t\rvert}\ \%$ | % | undefined if $y_t=0$; tiny actuals dominate, so minimizing MAPE can yield a biased point forecast |
 | **sMAPE** | $\frac{100}{n}\sum_t\frac{2\lvert e_t\rvert}{\lvert y_t\rvert+\lvert\hat y_t\rvert}$ | % | still unstable near zero; asymmetric in practice |
 | **MASE** | $\mathrm{MAE}\big/\frac{1}{N-m}\sum_{t>m}\lvert y_t-y_{t-m}\rvert$ | none | scale-free; $<1$ means better than (seasonal) naive on training data |
 
@@ -483,7 +487,11 @@ $$\hat\beta=(-1.6034,\ 0.6034,\ 0.6034).$$
 
 For example one-step MAPE $=\frac{100}{2}\big(\frac{2.328}{19}+\frac{0.931}{21}\big)=\frac{100}{2}(0.1225+0.0443)=8.34\%$.
 
-**Step 6: interval for $y_9$:** $21.328\pm1.96(1.671)=[18.05,\,24.60]$, which contains the actual value $19$.
+**Step 6: prediction interval for $y_9$.** With $n=6$ training rows and $p=3$ coefficients, the residual degrees of freedom are $3$. For $\mathbf{x}_0=(1,20,18)$, the leverage is $h_0=\mathbf{x}_0^\top(X^\top X)^{-1}\mathbf{x}_0=1.3534$. Using $t_{0.975,3}=3.182$ and $s=1.6713$ gives
+
+$$\hat y_9\pm t_{0.975,3}s\sqrt{1+h_0}=21.3276\pm8.1594=[13.17,\,29.49].$$
+
+This finite-sample interval accounts for uncertainty in both the future observation and the fitted regression coefficients; it contains the actual value $19$.
 
 **Interpretation.** Both forecasts over-predict because the fitted lag weights sum to $1.207>1$, extrapolating the training uptrend, while the true series flattened. Recursive forecasting is worse than one-step because the second forecast inherits the first error. On these two points the naive baseline is not beaten (MASE with training naive scale $\frac17\sum\lvert\Delta y\rvert=1.714$: AR(2) $0.95$ versus naive $0.875$); with only 6 training rows and 2 test points this comparison is statistically meaningless, but it illustrates why baselines must always be reported.
 
@@ -557,7 +565,7 @@ Edge cases: the first $p$ points have no full lag window and are dropped; with $
 
 > **Watch Out:** Treating a density value as a probability. $p(y)=3.99$ is possible and legal; only integrals of $p$ are probabilities, and a good model can have a *negative* NLL. Likewise, "MSE is the loss" is an assumption (Gaussian noise of constant variance), not a law: heavy-tailed data call for MAE, Huber or Student-$t$ losses.
 
-> **Watch Out:** Computing MAPE when actual values can be $0$ or tiny, or reading a MAPE comparison across series with different scales. MAPE is undefined at $0$, inflates for small $y_t$ and favours under-forecasts. Use MAE/RMSE for one series or MASE for comparisons, and always compare against the naive/seasonal-naive baseline.
+> **Watch Out:** Computing MAPE when actual values can be $0$ or tiny, or reading a MAPE comparison across series with different scales. MAPE is undefined at $0$ and its $1/\lvert y_t\rvert$ weighting lets small actuals dominate; it is symmetric for over- and under-forecasts at a fixed positive actual, but minimizing average MAPE can select a point forecast different from the mean- or median-optimal forecast. Use MAE/RMSE for one series or MASE for comparisons, and always compare against the naive/seasonal-naive baseline.
 
 ---
 
@@ -639,7 +647,7 @@ Naive wins on all three metrics here: the series has an upward trend, so averagi
 |---|---|---|
 | MAE | $\frac1n\sum\lvert e\rvert$ | scale-dependent |
 | MSE / RMSE | $\frac1n\sum e^2$ / $\sqrt{\cdot}$ | outlier-sensitive |
-| MAPE | $\frac{100}n\sum\lvert e/y\rvert$ | fails at $y=0$, biased |
+| MAPE | $\frac{100}n\sum\lvert e\rvert/\lvert y\rvert$ | undefined at $y=0$; tiny actuals dominate and can bias the MAPE-optimal forecast |
 | sMAPE | $\frac{100}n\sum\frac{2\lvert e\rvert}{\lvert y\rvert+\lvert\hat y\rvert}$ | unstable near $0$ |
 | MASE | $\mathrm{MAE}/$naive training MAE | $<1$ beats naive |
 
