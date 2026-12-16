@@ -71,10 +71,18 @@ jobs:
       # 4. Install dependencies
       # ------------------------------------------------
 
-      - name: Install Pandoc
+      # Ubuntu's apt Pandoc (3.1.x) emits Typst math names that current
+      # Typst has removed (angle.l, dot.circle, ...). Use the latest
+      # upstream release, whose texmath targets current Typst.
+      - name: Install Pandoc (latest upstream release)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc
+          mkdir -p /tmp/pandoc
+          gh release download --repo jgm/pandoc \
+            --pattern 'pandoc-*-amd64.deb' --dir /tmp/pandoc
+          sudo apt-get install -y /tmp/pandoc/pandoc-*-amd64.deb
+          pandoc --version | head -1
 
       - name: Install Mermaid CLI
         run: |
