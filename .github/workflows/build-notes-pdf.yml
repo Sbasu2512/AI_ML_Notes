@@ -11,8 +11,14 @@ on:
       - "config/mermaid-config.json"
       - ".github/workflows/build-notes-pdf.yml"
 
-  # Allows a full rebuild to be started manually from the Actions tab.
+  # Manual run from the Actions tab: rebuild one note (give its path)
+  # or leave the input empty to rebuild every note.
   workflow_dispatch:
+    inputs:
+      file:
+        description: "Single note to build, e.g. notes/semester_1/x/1-y.md (empty = all)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -109,41 +115,65 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
           EVENT_NAME: ${{ github.event_name }}
+          INPUT_FILE: ${{ github.event.inputs.file }}
+          REF_NAME: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "Manual run requested; rebuilding all Markdown notes."
-            git ls-files -z notes/ > /tmp/notes-to-build.txt
+          all_notes() { git ls-files -z notes/ > /tmp/notes-to-build.txt; }
 
-          elif [[ "$BEFORE" =~ ^0+$ ]] || \
-             ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            echo "Previous commit unavailable; rebuilding all Markdown notes."
-            git ls-files -z notes/ \
+          changed_since() {
+            git diff --name-only -z "$1" "$AFTER" -- notes/ \
               > /tmp/notes-to-build.txt
+          }
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ -n "$INPUT_FILE" ]]; then
+              echo "Manual run: building only $INPUT_FILE"
+              printf '%s\0' "$INPUT_FILE" > /tmp/notes-to-build.txt
+            else
+              echo "Manual run: rebuilding all notes."
+              all_notes
+            fi
+
           else
-            # Check whether build configuration changed.
-            git diff --name-only -z \
-              "$BEFORE" "$AFTER" -- \
+            # Base commit to compare with.
+            if [[ "$BEFORE" =~ ^0+$ ]] || \
+               ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              # New branch or force-push: compare with where the
+              # branch left the default branch, never "everything".
+              git fetch --quiet origin "$DEFAULT_BRANCH"
+              BASE="$(git merge-base "origin/$DEFAULT_BRANCH" "$AFTER")"
+              if [[ "$BASE" == "$AFTER" ]]; then
+                BASE="$AFTER~1"
+              fi
+              echo "No usable previous commit; comparing with $BASE."
+            else
+              BASE="$BEFORE"
+            fi
+
+            # Template, script or Mermaid config changes affect every
+            # PDF. Rebuild everything only on the default branch.
+            git diff --name-only -z "$BASE" "$AFTER" -- \
               templates/notes-a4.typ \
               scripts/build-pdf.sh \
               config/puppeteer-config.json \
               config/mermaid-config.json \
               > /tmp/config-changes.txt
 
-            if [[ -s /tmp/config-changes.txt ]]; then
-              echo "Build configuration changed."
-              echo "Rebuilding all Markdown notes."
-
-              git ls-files -z notes/ \
-                > /tmp/notes-to-build.txt
-
+            if [[ -s /tmp/config-changes.txt && \
+                  "$REF_NAME" == "$DEFAULT_BRANCH" ]]; then
+              echo "Build configuration changed on $REF_NAME;" \
+                   "rebuilding all notes."
+              all_notes
             else
-              echo "Detecting changed Markdown files."
-
-              git diff --name-only -z \
-                "$BEFORE" "$AFTER" -- notes/ \
-                > /tmp/notes-to-build.txt
+              if [[ -s /tmp/config-changes.txt ]]; then
+                echo "Build configuration changed on a feature" \
+                     "branch; building only changed notes."
+                echo "(Run the workflow manually to rebuild others.)"
+              fi
+              changed_since "$BASE"
             fi
           fi
 
