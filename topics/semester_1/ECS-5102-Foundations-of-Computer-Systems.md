@@ -38,15 +38,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Compare hardwired and microprogrammed control units.
   - [ ] Trace control signals for a simple instruction.
 
-- [ ] **5. Pipelining and parallel processing**
-  - [ ] Instruction-level parallelism and pipeline stages.
-  - [ ] Pipeline architecture and overlapping instruction execution.
-  - [ ] Pipeline performance measures: latency, throughput, speedup, efficiency, ideal versus practical pipeline.
-  - [ ] Pipeline hazards/stalls caused by instruction dependency and data dependency, as named in the curriculum.
-  - [ ] Structural and control hazards as useful supporting concepts.
-  - [ ] Methods to reduce stalls: forwarding/bypassing, scheduling, stalls, and branch handling at a conceptual level.
-  - [ ] Numerical problems on pipeline speedup and stall penalties.
-  - [ ] Parallel processing overview and distinction from pipelining.
+- [x] **5. Pipelining and parallel processing**
+  - [x] Instruction-level parallelism and pipeline stages.
+  - [x] Pipeline architecture and overlapping instruction execution.
+  - [x] Pipeline performance measures: latency, throughput, speedup, efficiency, ideal versus practical pipeline.
+  - [x] Pipeline hazards/stalls caused by instruction dependency and data dependency, as named in the curriculum.
+  - [x] Structural and control hazards as useful supporting concepts.
+  - [x] Methods to reduce stalls: forwarding/bypassing, scheduling, stalls, and branch handling at a conceptual level.
+  - [x] Numerical problems on pipeline speedup and stall penalties.
+  - [x] Parallel processing overview and distinction from pipelining.
 
 - [ ] **6. RISC and CISC paradigms**
   - [ ] Reduced Instruction Set Computer (RISC) and Complex Instruction Set Computer (CISC).
