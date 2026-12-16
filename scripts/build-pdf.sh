@@ -85,6 +85,7 @@ src = Path(sys.argv[1])
 work = Path(sys.argv[2])
 
 text = src.read_text(encoding="utf-8")
+text = text.replace(r"\odot", "⊙")
 counter = 0
 
 def render_mermaid(match):
