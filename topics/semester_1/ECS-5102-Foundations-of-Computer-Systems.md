@@ -118,15 +118,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Page-fault counting numericals; show reference string, frame state, and fault count at every step.
   - [x] Thrashing and working-set intuition as supplementary context.
 
-- [ ] **14. Numerical problem practice**
-  - [ ] CPU execution-time and CPI calculations.
-  - [ ] Pipeline timing, speedup, and stall calculations.
-  - [ ] Cache hit/miss and average memory access time calculations.
-  - [ ] Address translation and page-table calculations.
-  - [ ] Scheduling Gantt charts and waiting/turnaround time.
-  - [ ] Semaphore traces and synchronization state analysis.
-  - [ ] Banker’s safety sequence and resource-request checks.
-  - [ ] Page-replacement frame tables and page-fault counts.
+- [x] **14. Numerical problem practice**
+  - [x] CPU execution-time and CPI calculations.
+  - [x] Pipeline timing, speedup, and stall calculations.
+  - [x] Cache hit/miss and average memory access time calculations.
+  - [x] Address translation and page-table calculations.
+  - [x] Scheduling Gantt charts and waiting/turnaround time.
+  - [x] Semaphore traces and synchronization state analysis.
+  - [x] Banker’s safety sequence and resource-request checks.
+  - [x] Page-replacement frame tables and page-fault counts.
 
 - [ ] **15. Practical implementation/lab scope**
 
