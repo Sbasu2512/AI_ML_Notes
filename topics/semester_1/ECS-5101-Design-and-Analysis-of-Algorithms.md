@@ -4,52 +4,52 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 ## Detailed topic breakdown
 
-- [ ] **1. Data structures**
+- [x] **1. Data structures**
 
-  - [ ] **1.1 Linked lists**
-  - [ ] Abstract data type, nodes, data fields, links/pointers, head and tail.
-  - [ ] Singly linked list: traversal, insertion, deletion, searching, update.
-  - [ ] Doubly linked list: previous/next links, operations, advantages and memory cost.
-  - [ ] Circular linked lists: singly and doubly circular forms; traversal termination.
-  - [ ] Edge cases: empty list, one-node list, head/tail updates.
-  - [ ] Compare arrays and linked lists; operation costs and practical use cases.
+  - [x] **1.1 Linked lists**
+  - [x] Abstract data type, nodes, data fields, links/pointers, head and tail.
+  - [x] Singly linked list: traversal, insertion, deletion, searching, update.
+  - [x] Doubly linked list: previous/next links, operations, advantages and memory cost.
+  - [x] Circular linked lists: singly and doubly circular forms; traversal termination.
+  - [x] Edge cases: empty list, one-node list, head/tail updates.
+  - [x] Compare arrays and linked lists; operation costs and practical use cases.
 
-  - [ ] **1.2 Stacks**
-  - [ ] LIFO principle and stack ADT.
-  - [ ] Array-based and linked-list implementations.
-  - [ ] Push, pop, peek/top, isEmpty, overflow and underflow.
-  - [ ] Complexity of operations.
-  - [ ] Applications: function calls, recursion, expression conversion/evaluation, parentheses matching, depth-first search.
+  - [x] **1.2 Stacks**
+  - [x] LIFO principle and stack ADT.
+  - [x] Array-based and linked-list implementations.
+  - [x] Push, pop, peek/top, isEmpty, overflow and underflow.
+  - [x] Complexity of operations.
+  - [x] Applications: function calls, recursion, expression conversion/evaluation, parentheses matching, depth-first search.
 
-  - [ ] **1.3 Queues**
-  - [ ] FIFO principle and queue ADT.
-  - [ ] Enqueue, dequeue, front/rear, overflow and underflow.
-  - [ ] Array and linked-list implementations.
-  - [ ] Circular queues and avoiding wasted array capacity.
-  - [ ] Deque and priority queue as related structures.
-  - [ ] Applications: scheduling, buffering, breadth-first search.
+  - [x] **1.3 Queues**
+  - [x] FIFO principle and queue ADT.
+  - [x] Enqueue, dequeue, front/rear, overflow and underflow.
+  - [x] Array and linked-list implementations.
+  - [x] Circular queues and avoiding wasted array capacity.
+  - [x] Deque and priority queue as related structures.
+  - [x] Applications: scheduling, buffering, breadth-first search.
 
-  - [ ] **1.4 Trees**
-  - [ ] Terminology: root, parent, child, sibling, leaf, degree, depth, height, subtree.
-  - [ ] Binary trees and their properties.
-  - [ ] Full, complete, perfect, and skewed binary trees.
-  - [ ] Array and pointer representations.
-  - [ ] Preorder, inorder, postorder, and level-order traversal.
-  - [ ] Binary search trees: search, insertion, deletion, minimum and maximum.
-  - [ ] Best, average, and worst-case behavior; degeneration into a linked list.
+  - [x] **1.4 Trees**
+  - [x] Terminology: root, parent, child, sibling, leaf, degree, depth, height, subtree.
+  - [x] Binary trees and their properties.
+  - [x] Full, complete, perfect, and skewed binary trees.
+  - [x] Array and pointer representations.
+  - [x] Preorder, inorder, postorder, and level-order traversal.
+  - [x] Binary search trees: search, insertion, deletion, minimum and maximum.
+  - [x] Best, average, and worst-case behavior; degeneration into a linked list.
 
-  - [ ] **1.5 Balanced trees**
-  - [ ] Why balancing is required; height and search complexity.
-  - [ ] AVL trees: balance factor, rotations (LL, RR, LR, RL), insertion and deletion overview.
-  - [ ] Red-black trees: node colors, defining properties, rotations and recoloring.
-  - [ ] Compare AVL and red-black trees, including balancing strictness and operation trade-offs.
+  - [x] **1.5 Balanced trees**
+  - [x] Why balancing is required; height and search complexity.
+  - [x] AVL trees: balance factor, rotations (LL, RR, LR, RL), insertion and deletion overview.
+  - [x] Red-black trees: node colors, defining properties, rotations and recoloring.
+  - [x] Compare AVL and red-black trees, including balancing strictness and operation trade-offs.
 
-  - [ ] **1.6 Graphs**
-  - [ ] Vertices, edges, directed/undirected, weighted/unweighted graphs.
-  - [ ] Paths, cycles, connectivity, degree, components.
-  - [ ] Adjacency matrix, adjacency list, and edge-list representations.
-  - [ ] Space costs and when each representation is suitable.
-  - [ ] Basic graph terminology required for traversal and graph algorithms.
+  - [x] **1.6 Graphs**
+  - [x] Vertices, edges, directed/undirected, weighted/unweighted graphs.
+  - [x] Paths, cycles, connectivity, degree, components.
+  - [x] Adjacency matrix, adjacency list, and edge-list representations.
+  - [x] Space costs and when each representation is suitable.
+  - [x] Basic graph terminology required for traversal and graph algorithms.
 
 - [x] **2. Complexity analysis**
 
