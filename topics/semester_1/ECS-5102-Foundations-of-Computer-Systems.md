@@ -98,15 +98,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Other standard synchronization problems as practice examples.
   - [x] Deadlock versus starvation and livelock.
 
-- [ ] **12. Deadlocks**
-  - [ ] Necessary conditions: mutual exclusion, hold-and-wait, no preemption, circular wait.
-  - [ ] Resource Allocation Graph (RAG): processes, resource types, request and assignment edges.
-  - [ ] Deadlock characterization and cycle interpretation.
-  - [ ] Deadlock prevention by breaking necessary conditions.
-  - [ ] Deadlock avoidance and safe states.
-  - [ ] Banker’s Algorithm: data structures, safety algorithm, resource-request algorithm.
-  - [ ] Work through numerical Banker’s Algorithm problems and show each iteration.
-  - [ ] Compare prevention, avoidance, detection, and recovery.
+- [x] **12. Deadlocks**
+  - [x] Necessary conditions: mutual exclusion, hold-and-wait, no preemption, circular wait.
+  - [x] Resource Allocation Graph (RAG): processes, resource types, request and assignment edges.
+  - [x] Deadlock characterization and cycle interpretation.
+  - [x] Deadlock prevention by breaking necessary conditions.
+  - [x] Deadlock avoidance and safe states.
+  - [x] Banker’s Algorithm: data structures, safety algorithm, resource-request algorithm.
+  - [x] Work through numerical Banker’s Algorithm problems and show each iteration.
+  - [x] Compare prevention, avoidance, detection, and recovery.
 
 - [ ] **13. Memory management**
   - [ ] Logical/virtual versus physical addresses.
