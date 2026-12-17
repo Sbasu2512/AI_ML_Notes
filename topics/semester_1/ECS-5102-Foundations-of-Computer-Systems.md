@@ -88,15 +88,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Gantt-chart construction and numerical calculation of waiting/turnaround times.
   - [x] Scheduling trade-offs and starvation.
 
-- [ ] **11. Concurrent processes and synchronization**
-  - [ ] Concurrency, interleaving, race conditions, shared resources.
-  - [ ] Critical-section problem and its requirements: mutual exclusion, progress, bounded waiting.
-  - [ ] Process synchronization and atomicity.
-  - [ ] Semaphores: binary/counting, wait and signal operations.
-  - [ ] Monitors and condition synchronization.
-  - [ ] Producer–consumer problem: bounded buffer, semaphore/monitor solution.
-  - [ ] Other standard synchronization problems as practice examples.
-  - [ ] Deadlock versus starvation and livelock.
+- [x] **11. Concurrent processes and synchronization**
+  - [x] Concurrency, interleaving, race conditions, shared resources.
+  - [x] Critical-section problem and its requirements: mutual exclusion, progress, bounded waiting.
+  - [x] Process synchronization and atomicity.
+  - [x] Semaphores: binary/counting, wait and signal operations.
+  - [x] Monitors and condition synchronization.
+  - [x] Producer–consumer problem: bounded buffer, semaphore/monitor solution.
+  - [x] Other standard synchronization problems as practice examples.
+  - [x] Deadlock versus starvation and livelock.
 
 - [ ] **12. Deadlocks**
   - [ ] Necessary conditions: mutual exclusion, hold-and-wait, no preemption, circular wait.
