@@ -108,15 +108,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Work through numerical Banker’s Algorithm problems and show each iteration.
   - [x] Compare prevention, avoidance, detection, and recovery.
 
-- [ ] **13. Memory management**
-  - [ ] Logical/virtual versus physical addresses.
-  - [ ] Contiguous allocation and allocation techniques.
-  - [ ] Fragmentation: internal and external.
-  - [ ] Paging: pages, frames, page tables, address translation.
-  - [ ] Page faults and their handling.
-  - [ ] Page replacement algorithms: FIFO, Optimal, LRU, and other commonly taught variants as supplementary comparison.
-  - [ ] Page-fault counting numericals; show reference string, frame state, and fault count at every step.
-  - [ ] Thrashing and working-set intuition as supplementary context.
+- [x] **13. Memory management**
+  - [x] Logical/virtual versus physical addresses.
+  - [x] Contiguous allocation and allocation techniques.
+  - [x] Fragmentation: internal and external.
+  - [x] Paging: pages, frames, page tables, address translation.
+  - [x] Page faults and their handling.
+  - [x] Page replacement algorithms: FIFO, Optimal, LRU, and other commonly taught variants as supplementary comparison.
+  - [x] Page-fault counting numericals; show reference string, frame state, and fault count at every step.
+  - [x] Thrashing and working-set intuition as supplementary context.
 
 - [ ] **14. Numerical problem practice**
   - [ ] CPU execution-time and CPI calculations.
