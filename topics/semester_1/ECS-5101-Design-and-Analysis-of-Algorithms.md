@@ -51,29 +51,29 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Space costs and when each representation is suitable.
   - [ ] Basic graph terminology required for traversal and graph algorithms.
 
-- [ ] **2. Complexity analysis**
+- [x] **2. Complexity analysis**
 
-  - [ ] **2.1 Algorithm analysis foundations**
-  - [ ] Input size, primitive operations, and counting operation frequency.
-  - [ ] Time complexity versus space complexity; auxiliary space.
-  - [ ] Best-case, worst-case, and average-case analysis.
-  - [ ] Asymptotic analysis and why constants/lower-order terms are ignored.
+  - [x] **2.1 Algorithm analysis foundations**
+  - [x] Input size, primitive operations, and counting operation frequency.
+  - [x] Time complexity versus space complexity; auxiliary space.
+  - [x] Best-case, worst-case, and average-case analysis.
+  - [x] Asymptotic analysis and why constants/lower-order terms are ignored.
 
-  - [ ] **2.2 Asymptotic notations**
-  - [ ] Big-O: asymptotic upper bound.
-  - [ ] Big-Omega: asymptotic lower bound.
-  - [ ] Big-Theta: tight asymptotic bound.
-  - [ ] Formal definitions using constants and sufficiently large input sizes.
-  - [ ] Prove bounds for simple functions and compare growth rates.
-  - [ ] Common orders: logarithmic, linear, linearithmic, quadratic, polynomial, exponential, factorial.
+  - [x] **2.2 Asymptotic notations**
+  - [x] Big-O: asymptotic upper bound.
+  - [x] Big-Omega: asymptotic lower bound.
+  - [x] Big-Theta: tight asymptotic bound.
+  - [x] Formal definitions using constants and sufficiently large input sizes.
+  - [x] Prove bounds for simple functions and compare growth rates.
+  - [x] Common orders: logarithmic, linear, linearithmic, quadratic, polynomial, exponential, factorial.
 
-  - [ ] **2.3 Recurrence relations**
-  - [ ] Recurrences arising from recursive algorithms.
-  - [ ] Substitution/iteration method.
-  - [ ] Recursion-tree method.
-  - [ ] Recurrence expansion and summation.
-  - [ ] Master Theorem: cases, conditions, and interpretation.
-  - [ ] Practice on divide-and-conquer recurrences; identify cases where the Master Theorem does not apply.
+  - [x] **2.3 Recurrence relations**
+  - [x] Recurrences arising from recursive algorithms.
+  - [x] Substitution/iteration method.
+  - [x] Recursion-tree method.
+  - [x] Recurrence expansion and summation.
+  - [x] Master Theorem: cases, conditions, and interpretation.
+  - [x] Practice on divide-and-conquer recurrences; identify cases where the Master Theorem does not apply.
 
 - [ ] **3. Sorting, searching, and order statistics**
 
