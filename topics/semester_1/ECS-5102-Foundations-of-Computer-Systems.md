@@ -128,15 +128,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Banker’s safety sequence and resource-request checks.
   - [x] Page-replacement frame tables and page-fault counts.
 
-- [ ] **15. Practical implementation/lab scope**
+- [x] **15. Practical implementation/lab scope**
 
 The curriculum specifies implementation of the above topics. Prepare exercises and implementation notes for:
-  - [ ] Simple assembly/machine-program traces and datapath/control concepts.
-  - [ ] Process creation and thread demonstrations.
-  - [ ] Scheduling simulations.
-  - [ ] Producer–consumer synchronization using semaphores or monitors.
-  - [ ] Deadlock safety checking using Banker’s Algorithm.
-  - [ ] Paging and page-replacement simulations.
+  - [x] Simple assembly/machine-program traces and datapath/control concepts.
+  - [x] Process creation and thread demonstrations.
+  - [x] Scheduling simulations.
+  - [x] Producer–consumer synchronization using semaphores or monitors.
+  - [x] Deadlock safety checking using Banker’s Algorithm.
+  - [x] Paging and page-replacement simulations.
 
 For each lab, include objective, assumptions, algorithm, code or pseudocode, sample input/output, test cases, and explanation of results.
 
