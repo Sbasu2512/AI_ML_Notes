@@ -155,40 +155,40 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Best-first and depth-first exploration concepts.
   - [ ] Contrast branch and bound with backtracking.
 
-- [ ] **5. Graph algorithms**
+- [x] **5. Graph algorithms**
 
-  - [ ] **5.1 Breadth-first search (BFS)**
-  - [ ] Queue-based exploration and visited-state tracking.
-  - [ ] BFS tree and level/distance interpretation.
-  - [ ] Shortest paths in unweighted graphs.
-  - [ ] Complexity using adjacency lists and matrices.
+  - [x] **5.1 Breadth-first search (BFS)**
+  - [x] Queue-based exploration and visited-state tracking.
+  - [x] BFS tree and level/distance interpretation.
+  - [x] Shortest paths in unweighted graphs.
+  - [x] Complexity using adjacency lists and matrices.
 
-  - [ ] **5.2 Depth-first search (DFS)**
-  - [ ] Recursive and explicit-stack implementations.
-  - [ ] Discovery/finish times, DFS forest, edge classification where appropriate.
-  - [ ] Applications: cycle detection, connected components, topological ordering.
-  - [ ] Complexity and comparison with BFS.
+  - [x] **5.2 Depth-first search (DFS)**
+  - [x] Recursive and explicit-stack implementations.
+  - [x] Discovery/finish times, DFS forest, edge classification where appropriate.
+  - [x] Applications: cycle detection, connected components, topological ordering.
+  - [x] Complexity and comparison with BFS.
 
-  - [ ] **5.3 Shortest-path algorithms**
-  - [ ] Weighted graph assumptions and negative edge considerations.
-  - [ ] Dijkstra’s algorithm: greedy selection, relaxation, priority queue, limitations.
-  - [ ] Bellman–Ford: repeated relaxation and negative-cycle detection.
-  - [ ] All-pairs shortest path overview, including Floyd–Warshall as supplementary context.
-  - [ ] Work through a graph numerically and compare algorithm applicability.
+  - [x] **5.3 Shortest-path algorithms**
+  - [x] Weighted graph assumptions and negative edge considerations.
+  - [x] Dijkstra’s algorithm: greedy selection, relaxation, priority queue, limitations.
+  - [x] Bellman–Ford: repeated relaxation and negative-cycle detection.
+  - [x] All-pairs shortest path overview, including Floyd–Warshall as supplementary context.
+  - [x] Work through a graph numerically and compare algorithm applicability.
 
-  - [ ] **5.4 Minimum spanning trees (MST)**
-  - [ ] Spanning tree, minimum total weight, cut and cycle properties.
-  - [ ] Kruskal’s algorithm and disjoint-set union.
-  - [ ] Prim’s algorithm and priority queue.
-  - [ ] Complexity, correctness intuition, and comparison.
-  - [ ] Distinguish MST from shortest-path trees.
+  - [x] **5.4 Minimum spanning trees (MST)**
+  - [x] Spanning tree, minimum total weight, cut and cycle properties.
+  - [x] Kruskal’s algorithm and disjoint-set union.
+  - [x] Prim’s algorithm and priority queue.
+  - [x] Complexity, correctness intuition, and comparison.
+  - [x] Distinguish MST from shortest-path trees.
 
-  - [ ] **5.5 Network flow**
-  - [ ] Flow networks, source, sink, capacity, flow conservation.
-  - [ ] Residual graph and augmenting paths.
-  - [ ] Ford–Fulkerson method and Edmonds–Karp variant.
-  - [ ] Max-flow/min-cut theorem.
-  - [ ] A small worked flow-network example.
+  - [x] **5.5 Network flow**
+  - [x] Flow networks, source, sink, capacity, flow conservation.
+  - [x] Residual graph and augmenting paths.
+  - [x] Ford–Fulkerson method and Edmonds–Karp variant.
+  - [x] Max-flow/min-cut theorem.
+  - [x] A small worked flow-network example.
 
 - [ ] **6. NP-completeness**
   - [ ] Decision problems, optimization problems, polynomial-time verification.
