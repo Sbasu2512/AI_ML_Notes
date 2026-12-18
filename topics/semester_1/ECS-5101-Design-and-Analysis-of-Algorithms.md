@@ -112,48 +112,48 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [ ] Partition-based selection/Quickselect and expected versus worst-case complexity.
   - [ ] Median and order-statistic applications.
 
-- [ ] **4. Problem-solving strategies**
+- [x] **4. Problem-solving strategies**
 
-  - [ ] **4.1 Recursion**
-  - [ ] Base case, recursive case, progress toward termination.
-  - [ ] Call stack and recursion trees.
-  - [ ] Direct and indirect recursion.
-  - [ ] Correctness using induction.
-  - [ ] Recursion-to-iteration transformations and common pitfalls.
+  - [x] **4.1 Recursion**
+  - [x] Base case, recursive case, progress toward termination.
+  - [x] Call stack and recursion trees.
+  - [x] Direct and indirect recursion.
+  - [x] Correctness using induction.
+  - [x] Recursion-to-iteration transformations and common pitfalls.
 
-  - [ ] **4.2 Divide and conquer**
-  - [ ] Divide, conquer, combine framework.
-  - [ ] Recurrence formulation and analysis.
-  - [ ] Examples: merge sort, quick sort, binary search.
-  - [ ] Identify when subproblems are independent and how combine cost affects complexity.
+  - [x] **4.2 Divide and conquer**
+  - [x] Divide, conquer, combine framework.
+  - [x] Recurrence formulation and analysis.
+  - [x] Examples: merge sort, quick sort, binary search.
+  - [x] Identify when subproblems are independent and how combine cost affects complexity.
 
-  - [ ] **4.3 Greedy algorithms**
-  - [ ] Greedy-choice property and optimal substructure.
-  - [ ] Local choice versus global optimum.
-  - [ ] Proof approaches: exchange argument and stays-ahead argument.
-  - [ ] Counterexamples showing when greedy fails.
-  - [ ] Applications connected to MST and scheduling where relevant.
+  - [x] **4.3 Greedy algorithms**
+  - [x] Greedy-choice property and optimal substructure.
+  - [x] Local choice versus global optimum.
+  - [x] Proof approaches: exchange argument and stays-ahead argument.
+  - [x] Counterexamples showing when greedy fails.
+  - [x] Applications connected to MST and scheduling where relevant.
 
-  - [ ] **4.4 Dynamic programming**
-  - [ ] Optimal substructure and overlapping subproblems.
-  - [ ] State definition, recurrence, base cases, transition, evaluation order.
-  - [ ] Memoization versus tabulation.
-  - [ ] Reconstructing an optimal solution.
-  - [ ] Practice examples such as Fibonacci, knapsack, matrix-chain multiplication, and longest common subsequence as explanatory examples.
+  - [x] **4.4 Dynamic programming**
+  - [x] Optimal substructure and overlapping subproblems.
+  - [x] State definition, recurrence, base cases, transition, evaluation order.
+  - [x] Memoization versus tabulation.
+  - [x] Reconstructing an optimal solution.
+  - [x] Practice examples such as Fibonacci, knapsack, matrix-chain multiplication, and longest common subsequence as explanatory examples.
 
-  - [ ] **4.5 Backtracking**
-  - [ ] State-space tree, choices, constraints, and undoing choices.
-  - [ ] Feasibility checks and pruning.
-  - [ ] Generic backtracking template.
-  - [ ] Illustrative problems: N-Queens, subset sum, graph coloring, permutations.
-  - [ ] Worst-case complexity and practical pruning.
+  - [x] **4.5 Backtracking**
+  - [x] State-space tree, choices, constraints, and undoing choices.
+  - [x] Feasibility checks and pruning.
+  - [x] Generic backtracking template.
+  - [x] Illustrative problems: N-Queens, subset sum, graph coloring, permutations.
+  - [x] Worst-case complexity and practical pruning.
 
-  - [ ] **4.6 Branch and bound**
-  - [ ] Optimization problem formulation.
-  - [ ] State-space tree, incumbent solution, upper/lower bounds.
-  - [ ] Bounding and pruning rules.
-  - [ ] Best-first and depth-first exploration concepts.
-  - [ ] Contrast branch and bound with backtracking.
+  - [x] **4.6 Branch and bound**
+  - [x] Optimization problem formulation.
+  - [x] State-space tree, incumbent solution, upper/lower bounds.
+  - [x] Bounding and pruning rules.
+  - [x] Best-first and depth-first exploration concepts.
+  - [x] Contrast branch and bound with backtracking.
 
 - [ ] **5. Graph algorithms**
 
