@@ -199,37 +199,37 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Implications for exact algorithms, heuristics, approximation, and practical problem solving.
   - [x] Avoid claiming that NP means “not solvable”; explain the unresolved P versus NP question carefully.
 
-- [ ] **7. Advanced topics**
+- [x] **7. Advanced topics**
 
-  - [ ] **7.1 String matching**
-  - [ ] Text, pattern, occurrence, and exact matching.
-  - [ ] Naive matching.
-  - [ ] Knuth–Morris–Pratt (KMP): prefix/failure function and linear-time matching.
-  - [ ] Rabin–Karp: rolling hash, collisions, verification.
-  - [ ] Compare preprocessing, expected/worst-case costs, and applications.
+  - [x] **7.1 String matching**
+  - [x] Text, pattern, occurrence, and exact matching.
+  - [x] Naive matching.
+  - [x] Knuth–Morris–Pratt (KMP): prefix/failure function and linear-time matching.
+  - [x] Rabin–Karp: rolling hash, collisions, verification.
+  - [x] Compare preprocessing, expected/worst-case costs, and applications.
 
-  - [ ] **7.2 FFT and DFT**
-  - [ ] Polynomial representation and coefficient multiplication.
-  - [ ] Discrete Fourier Transform (DFT) intuition and formula.
-  - [ ] Roots of unity and inverse DFT.
-  - [ ] Fast Fourier Transform (FFT) divide-and-conquer idea.
-  - [ ] Complexity comparison: direct DFT versus FFT.
-  - [ ] Applications to convolution, signal processing, and fast polynomial multiplication.
-  - [ ] Include a small numerical example without skipping transform steps.
+  - [x] **7.2 FFT and DFT**
+  - [x] Polynomial representation and coefficient multiplication.
+  - [x] Discrete Fourier Transform (DFT) intuition and formula.
+  - [x] Roots of unity and inverse DFT.
+  - [x] Fast Fourier Transform (FFT) divide-and-conquer idea.
+  - [x] Complexity comparison: direct DFT versus FFT.
+  - [x] Applications to convolution, signal processing, and fast polynomial multiplication.
+  - [x] Include a small numerical example without skipping transform steps.
 
-  - [ ] **7.3 Approximation algorithms**
-  - [ ] Motivation for hard optimization problems.
-  - [ ] Feasible solution, optimal solution, approximation ratio.
-  - [ ] Approximation guarantees and bounds.
-  - [ ] Illustrative examples such as vertex-cover approximation and metric-TSP approximation (clearly state assumptions).
-  - [ ] Difference between approximation algorithms, heuristics, and exact algorithms.
+  - [x] **7.3 Approximation algorithms**
+  - [x] Motivation for hard optimization problems.
+  - [x] Feasible solution, optimal solution, approximation ratio.
+  - [x] Approximation guarantees and bounds.
+  - [x] Illustrative examples such as vertex-cover approximation and metric-TSP approximation (clearly state assumptions).
+  - [x] Difference between approximation algorithms, heuristics, and exact algorithms.
 
-  - [ ] **7.4 Randomized algorithms**
-  - [ ] Las Vegas versus Monte Carlo algorithms.
-  - [ ] Random variables and expected running time.
-  - [ ] Randomized quick sort as a central example.
-  - [ ] Error probability and confidence amplification.
-  - [ ] Benefits and limitations of randomization.
+  - [x] **7.4 Randomized algorithms**
+  - [x] Las Vegas versus Monte Carlo algorithms.
+  - [x] Random variables and expected running time.
+  - [x] Randomized quick sort as a central example.
+  - [x] Error probability and confidence amplification.
+  - [x] Benefits and limitations of randomization.
 
 - [ ] **8. Practical implementation/lab scope**
 
