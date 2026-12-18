@@ -142,6 +142,7 @@ TYPST_SOURCE="$WORK_DIR/document.typ"
 pandoc "$WORK_DIR/processed.md" \
     --from=markdown+tex_math_dollars \
     --to=typst \
+    --wrap=none \
     --template="$TEMPLATE" \
     --resource-path="$WORK_DIR:$INPUT_DIR" \
     -o "$TYPST_SOURCE"
@@ -175,6 +176,70 @@ for base, char in CIRCLED.items():
 RENAMED = {"angle.l": "chevron.l", "angle.r": "chevron.r"}
 for old, new in RENAMED.items():
     text = re.sub(r"(?<![\w.])" + re.escape(old) + r"(?![\w.])", new, text)
+
+# Other pandoc names that current Typst renamed (math only):
+#   \setminus: diff -> without; \cap, \bigcap: sect(.big) -> inter
+RULES = [
+    (r"(?<![A-Za-z0-9.])diff(?![A-Za-z0-9.])", "without"),
+    (r"(?<![A-Za-z0-9.])sect(?![A-Za-z0-9])", "inter"),
+]
+
+
+def fix_math(match):
+    body = match.group(0)
+    for pattern, repl in RULES:
+        body = re.sub(pattern, repl, body)
+    return body
+
+
+text = re.sub(
+    r"(?<!\\)\$(?:\\.|[^$\\])+\$",
+    fix_math,
+    text,
+    flags=re.DOTALL,
+)
+
+
+def fix_boxed(src):
+    # \boxed{...} becomes #box([...]) inside math. The [...] is
+    # markup, so "_", "^" and "(" in it are not parsed as math and
+    # Typst reports an unclosed delimiter. Use a math block instead.
+    out = []
+    i = 0
+    while True:
+        j = src.find("#box([", i)
+        if j < 0:
+            out.append(src[i:])
+            return "".join(out)
+        out.append(src[i:j])
+        k = j + len("#box([")
+        depth = 1
+        while depth and k < len(src):
+            if src[k] == "[":
+                depth += 1
+            elif src[k] == "]":
+                depth -= 1
+            k += 1
+        # src[k-1] is the "]" closing the content block
+        out.append("#box($" + src[j + len("#box(["):k - 1] + "$")
+        i = k
+
+
+text = fix_boxed(text)
+# \Big[ and friends become #scale(...)[bracket.l]; as markup that
+# prints the literal word, so wrap the symbol name in math mode.
+text = re.sub(
+    r"(#scale\([^)]*\))\[([a-z.]+)\]",
+    r"\1[$\2$]",
+    text,
+)
+# **Bold**(x) becomes #strong[Bold](x), which Typst reads as a call
+# on the content. Emit the parenthesis as a symbol instead.
+text = re.sub(
+    r"(#(?:strong|emph)\[[^\[\]]*\])\(",
+    r"\1#sym.paren.l#[]",
+    text,
+)
 
 # Size PNG diagrams: natural size (px / scale * 0.75 pt), capped
 # at the text width.
