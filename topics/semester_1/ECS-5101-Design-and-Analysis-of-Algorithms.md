@@ -190,14 +190,14 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Max-flow/min-cut theorem.
   - [x] A small worked flow-network example.
 
-- [ ] **6. NP-completeness**
-  - [ ] Decision problems, optimization problems, polynomial-time verification.
-  - [ ] P, NP, NP-hard, and NP-complete definitions.
-  - [ ] Polynomial-time reductions and reduction direction.
-  - [ ] How to establish NP-completeness: membership in NP and reduction from a known NP-complete problem.
-  - [ ] Canonical examples: SAT/3-SAT, clique, vertex cover, Hamiltonian cycle, subset sum.
-  - [ ] Implications for exact algorithms, heuristics, approximation, and practical problem solving.
-  - [ ] Avoid claiming that NP means “not solvable”; explain the unresolved P versus NP question carefully.
+- [x] **6. NP-completeness**
+  - [x] Decision problems, optimization problems, polynomial-time verification.
+  - [x] P, NP, NP-hard, and NP-complete definitions.
+  - [x] Polynomial-time reductions and reduction direction.
+  - [x] How to establish NP-completeness: membership in NP and reduction from a known NP-complete problem.
+  - [x] Canonical examples: SAT/3-SAT, clique, vertex cover, Hamiltonian cycle, subset sum.
+  - [x] Implications for exact algorithms, heuristics, approximation, and practical problem solving.
+  - [x] Avoid claiming that NP means “not solvable”; explain the unresolved P versus NP question carefully.
 
 - [ ] **7. Advanced topics**
 
