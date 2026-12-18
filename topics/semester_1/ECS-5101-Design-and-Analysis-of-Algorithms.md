@@ -75,42 +75,42 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Master Theorem: cases, conditions, and interpretation.
   - [x] Practice on divide-and-conquer recurrences; identify cases where the Master Theorem does not apply.
 
-- [ ] **3. Sorting, searching, and order statistics**
+- [x] **3. Sorting, searching, and order statistics**
 
-  - [ ] **3.1 Quick sort**
-  - [ ] Partitioning, pivot selection, recursive sorting.
-  - [ ] Correctness intuition and partition invariant.
-  - [ ] Best, average, and worst-case time complexity.
-  - [ ] In-place behavior, stability, randomized pivot selection.
-  - [ ] Trace partitioning on a sample array.
+  - [x] **3.1 Quick sort**
+  - [x] Partitioning, pivot selection, recursive sorting.
+  - [x] Correctness intuition and partition invariant.
+  - [x] Best, average, and worst-case time complexity.
+  - [x] In-place behavior, stability, randomized pivot selection.
+  - [x] Trace partitioning on a sample array.
 
-  - [ ] **3.2 Merge sort**
-  - [ ] Divide, recursively sort, merge.
-  - [ ] Merge procedure and correctness.
-  - [ ] Recurrence and O(n log n) time.
-  - [ ] Auxiliary space and stability.
-  - [ ] Trace splitting and merging on a sample array.
+  - [x] **3.2 Merge sort**
+  - [x] Divide, recursively sort, merge.
+  - [x] Merge procedure and correctness.
+  - [x] Recurrence and O(n log n) time.
+  - [x] Auxiliary space and stability.
+  - [x] Trace splitting and merging on a sample array.
 
-  - [ ] **3.3 Heap sort**
-  - [ ] Heap property; max-heap and min-heap.
-  - [ ] Array representation of a binary heap.
-  - [ ] Build-heap, heapify, extract maximum, repeated extraction.
-  - [ ] Why build-heap is O(n), and overall O(n log n).
-  - [ ] In-place property and stability comparison.
+  - [x] **3.3 Heap sort**
+  - [x] Heap property; max-heap and min-heap.
+  - [x] Array representation of a binary heap.
+  - [x] Build-heap, heapify, extract maximum, repeated extraction.
+  - [x] Why build-heap is O(n), and overall O(n log n).
+  - [x] In-place property and stability comparison.
 
-  - [ ] **3.4 Sorting in linear time**
-  - [ ] Counting sort: key-range assumptions, frequency array, stable output construction.
-  - [ ] Radix sort: digit-wise sorting and stable subroutine requirement.
-  - [ ] Bucket sort: distribution assumptions and expected behavior.
-  - [ ] Conditions under which linear-time sorting is possible.
-  - [ ] Compare with comparison-based sorting and the comparison lower bound.
+  - [x] **3.4 Sorting in linear time**
+  - [x] Counting sort: key-range assumptions, frequency array, stable output construction.
+  - [x] Radix sort: digit-wise sorting and stable subroutine requirement.
+  - [x] Bucket sort: distribution assumptions and expected behavior.
+  - [x] Conditions under which linear-time sorting is possible.
+  - [x] Compare with comparison-based sorting and the comparison lower bound.
 
-  - [ ] **3.5 Searching and ordered statistics**
-  - [ ] Linear and binary search; preconditions and complexity.
-  - [ ] Selection problem: minimum, maximum, kth smallest/largest.
-  - [ ] Sorting-based selection versus selection algorithms.
-  - [ ] Partition-based selection/Quickselect and expected versus worst-case complexity.
-  - [ ] Median and order-statistic applications.
+  - [x] **3.5 Searching and ordered statistics**
+  - [x] Linear and binary search; preconditions and complexity.
+  - [x] Selection problem: minimum, maximum, kth smallest/largest.
+  - [x] Sorting-based selection versus selection algorithms.
+  - [x] Partition-based selection/Quickselect and expected versus worst-case complexity.
+  - [x] Median and order-statistic applications.
 
 - [x] **4. Problem-solving strategies**
 
