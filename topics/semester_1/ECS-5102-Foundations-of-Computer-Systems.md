@@ -4,7 +4,7 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 ## Detailed topic breakdown
 
-- [ ] **Part A – Computer architecture**
+- [x] **Part A – Computer architecture**
 
 - [x] **1. Performance measures and machine fundamentals**
   - [x] Computer-system components and the instruction-execution viewpoint.
@@ -70,7 +70,7 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Virtual memory: virtual and physical address spaces, pages, frames, page tables, address translation, TLB, page faults.
   - [x] Distinguish cache misses from page faults.
 
-- [ ] **Part B – Operating systems**
+- [x] **Part B – Operating systems**
 
 - [x] **9. Processes and process management**
   - [x] Program versus process.
