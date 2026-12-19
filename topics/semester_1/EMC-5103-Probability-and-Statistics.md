@@ -4,7 +4,7 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 ## Detailed topic breakdown
 
-- [ ] **Part A – Probability theory**
+- [x] **Part A – Probability theory**
 
 - [x] **1. Events and probability foundations**
   - [x] Random experiments, sample spaces, outcomes, and events.
@@ -65,7 +65,7 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Sampling distribution intuition and why the CLT matters in statistics and machine learning.
   - [x] Numerical exercises applying Markov/Chebyshev bounds and CLT approximations.
 
-- [ ] **Part B – Statistical inference**
+- [x] **Part B – Statistical inference**
 
 - [x] **7. Point estimation**
   - [x] Population, sample, parameter, statistic, estimator, and estimate.
