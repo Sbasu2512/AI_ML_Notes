@@ -231,14 +231,14 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Error probability and confidence amplification.
   - [x] Benefits and limitations of randomization.
 
-- [ ] **8. Practical implementation/lab scope**
+- [x] **8. Practical implementation/lab scope**
 
 The curriculum specifies implementation of the above topics. Prepare implementation-oriented notes and exercises for:
-  - [ ] Core data structures and their operations.
-  - [ ] Sorting and searching algorithms.
-  - [ ] Recursion, dynamic programming, greedy, backtracking, and branch-and-bound examples.
-  - [ ] BFS, DFS, shortest paths, MST, and network flow.
-  - [ ] String matching, FFT/DFT demonstrations, and randomized/approximation examples.
+  - [x] Core data structures and their operations.
+  - [x] Sorting and searching algorithms.
+  - [x] Recursion, dynamic programming, greedy, backtracking, and branch-and-bound examples.
+  - [x] BFS, DFS, shortest paths, MST, and network flow.
+  - [x] String matching, FFT/DFT demonstrations, and randomized/approximation examples.
 
 For each implementation, include input format, output format, pseudocode, test cases, edge cases, complexity, and a short correctness explanation.
 
