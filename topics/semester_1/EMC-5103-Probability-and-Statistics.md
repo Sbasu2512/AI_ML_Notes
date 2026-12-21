@@ -37,13 +37,13 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Indicator random variables and their usefulness in derivations.
   - [x] Numerical exercises involving PMFs, PDFs, and CDFs.
 
-- [ ] **4. Functions of random variables**
-  - [ ] Distribution of a transformed variable.
-  - [ ] CDF transformation method.
-  - [ ] PDF transformation for one-to-one differentiable transformations.
-  - [ ] Many-to-one transformations and summing/integrating over inverse branches.
-  - [ ] Transformation of multiple random variables and Jacobian method as supplementary depth.
-  - [ ] Worked examples such as scaling, shifting, squaring, and sums of independent variables.
+- [x] **4. Functions of random variables**
+  - [x] Distribution of a transformed variable.
+  - [x] CDF transformation method.
+  - [x] PDF transformation for one-to-one differentiable transformations.
+  - [x] Many-to-one transformations and summing/integrating over inverse branches.
+  - [x] Transformation of multiple random variables and Jacobian method as supplementary depth.
+  - [x] Worked examples such as scaling, shifting, squaring, and sums of independent variables.
 
 - [ ] **5. Multiple random variables**
   - [ ] Joint PMF/PDF and joint CDF.
