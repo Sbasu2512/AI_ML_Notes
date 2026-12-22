@@ -55,15 +55,15 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Sums of random variables and convolution intuition.
   - [x] Joint-distribution numerical problems.
 
-- [ ] **6. Inequalities and convergence**
-  - [ ] Markov inequality: statement, assumptions, and proof intuition.
-  - [ ] Chebyshev inequality: statement, assumptions, and derivation from Markov inequality.
-  - [ ] Convergence concepts: almost sure, in probability, in distribution, and in mean as a structured overview.
-  - [ ] Relationships and non-relationships among modes of convergence.
-  - [ ] Weak Law of Large Numbers (WLLN): statement, assumptions, intuition, and implications.
-  - [ ] Central Limit Theorem (CLT): statement, standardized form, interpretation, and practical use.
-  - [ ] Sampling distribution intuition and why the CLT matters in statistics and machine learning.
-  - [ ] Numerical exercises applying Markov/Chebyshev bounds and CLT approximations.
+- [x] **6. Inequalities and convergence**
+  - [x] Markov inequality: statement, assumptions, and proof intuition.
+  - [x] Chebyshev inequality: statement, assumptions, and derivation from Markov inequality.
+  - [x] Convergence concepts: almost sure, in probability, in distribution, and in mean as a structured overview.
+  - [x] Relationships and non-relationships among modes of convergence.
+  - [x] Weak Law of Large Numbers (WLLN): statement, assumptions, intuition, and implications.
+  - [x] Central Limit Theorem (CLT): statement, standardized form, interpretation, and practical use.
+  - [x] Sampling distribution intuition and why the CLT matters in statistics and machine learning.
+  - [x] Numerical exercises applying Markov/Chebyshev bounds and CLT approximations.
 
 - [ ] **Part B – Statistical inference**
 
