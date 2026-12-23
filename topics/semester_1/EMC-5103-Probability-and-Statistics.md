@@ -96,16 +96,16 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] MLE examples for Bernoulli, binomial, Poisson, and normal models.
   - [x] Interpret estimates in an applied data-science setting.
 
-- [ ] **10. Confidence intervals**
-  - [ ] Point estimate versus interval estimate.
-  - [ ] Confidence level and confidence coefficient.
-  - [ ] Coverage probability and repeated-sampling interpretation.
-  - [ ] Confidence intervals for means and proportions under suitable assumptions.
-  - [ ] Known versus unknown variance; role of normal and t distributions as supporting context.
-  - [ ] Margin of error and interval width.
-  - [ ] Sample-size determination for a target margin of error and confidence level.
-  - [ ] Interpretation: avoid saying that a fixed realized interval has a probability equal to its confidence level of containing the fixed parameter.
-  - [ ] Worked numerical examples.
+- [x] **10. Confidence intervals**
+  - [x] Point estimate versus interval estimate.
+  - [x] Confidence level and confidence coefficient.
+  - [x] Coverage probability and repeated-sampling interpretation.
+  - [x] Confidence intervals for means and proportions under suitable assumptions.
+  - [x] Known versus unknown variance; role of normal and t distributions as supporting context.
+  - [x] Margin of error and interval width.
+  - [x] Sample-size determination for a target margin of error and confidence level.
+  - [x] Interpretation: avoid saying that a fixed realized interval has a probability equal to its confidence level of containing the fixed parameter.
+  - [x] Worked numerical examples.
 
 - [ ] **11. Testing of hypotheses**
   - [ ] Statistical hypotheses and formulation.
