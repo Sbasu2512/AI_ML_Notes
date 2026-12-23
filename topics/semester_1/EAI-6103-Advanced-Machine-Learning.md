@@ -4,22 +4,22 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
 
 ## Detailed topic breakdown
 
-- [ ] **1. Mathematics of machine learning**
+- [x] **1. Mathematics of machine learning**
 
-  - [ ] **1.1 Mathematical foundations**
-  - [ ] Vectors, matrices, tensors, norms, inner products, and matrix operations used in ML.
-  - [ ] Probability distributions, conditional probability, expectation, variance, covariance, and likelihood.
-  - [ ] Differentiation, partial derivatives, gradients, Jacobians, and chain rule.
-  - [ ] Optimization objectives, loss functions, regularization, and constrained optimization.
-  - [ ] Linear algebra and probability concepts used in model representation and learning.
-  - [ ] Numerical stability and high-dimensional data considerations.
+  - [x] **1.1 Mathematical foundations**
+  - [x] Vectors, matrices, tensors, norms, inner products, and matrix operations used in ML.
+  - [x] Probability distributions, conditional probability, expectation, variance, covariance, and likelihood.
+  - [x] Differentiation, partial derivatives, gradients, Jacobians, and chain rule.
+  - [x] Optimization objectives, loss functions, regularization, and constrained optimization.
+  - [x] Linear algebra and probability concepts used in model representation and learning.
+  - [x] Numerical stability and high-dimensional data considerations.
 
-  - [ ] **1.2 Learning paradigms overview**
-  - [ ] Supervised learning: labelled data, prediction functions, classification, and regression.
-  - [ ] Unsupervised learning: structure discovery, clustering, density and representation learning.
-  - [ ] Multi-task learning: related tasks, shared representations, task-specific outputs, and joint objectives.
-  - [ ] Compare data requirements, objectives, assumptions, strengths, and limitations.
-  - [ ] Explain how multi-task learning differs from training independent models and from transfer learning.
+  - [x] **1.2 Learning paradigms overview**
+  - [x] Supervised learning: labelled data, prediction functions, classification, and regression.
+  - [x] Unsupervised learning: structure discovery, clustering, density and representation learning.
+  - [x] Multi-task learning: related tasks, shared representations, task-specific outputs, and joint objectives.
+  - [x] Compare data requirements, objectives, assumptions, strengths, and limitations.
+  - [x] Explain how multi-task learning differs from training independent models and from transfer learning.
 
 - [ ] **2. Undirected graphical models**
 
