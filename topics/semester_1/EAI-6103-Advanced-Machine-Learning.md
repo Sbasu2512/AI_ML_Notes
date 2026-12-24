@@ -52,49 +52,49 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Example: assign labels to a short sentence and explain the role of transition and observation features.
   - [x] Strengths, limitations, and computational considerations.
 
-- [ ] **3. Deep networks for sequence prediction**
+- [x] **3. Deep networks for sequence prediction**
 
-  - [ ] **3.1 Sequence modelling foundations**
-  - [ ] Sequential data, order, context, and variable-length inputs/outputs.
-  - [ ] Teacher forcing and autoregressive prediction as supporting concepts.
-  - [ ] Encoder and decoder roles.
-  - [ ] Sequence-to-sequence learning objective and token-level loss.
-  - [ ] Training versus inference differences; exposure-bias intuition as supplementary context.
+  - [x] **3.1 Sequence modelling foundations**
+  - [x] Sequential data, order, context, and variable-length inputs/outputs.
+  - [x] Teacher forcing and autoregressive prediction as supporting concepts.
+  - [x] Encoder and decoder roles.
+  - [x] Sequence-to-sequence learning objective and token-level loss.
+  - [x] Training versus inference differences; exposure-bias intuition as supplementary context.
 
-  - [ ] **3.2 Encoder–decoder models**
-  - [ ] Encoder representation and decoder generation process.
-  - [ ] Fixed-length context-vector bottleneck.
-  - [ ] Conditional sequence probability factorization.
-  - [ ] Training and inference workflow.
-  - [ ] Case study: machine translation, including source tokens, target tokens, vocabulary, and decoding.
-  - [ ] Evaluation concepts for translation as supplementary context.
+  - [x] **3.2 Encoder–decoder models**
+  - [x] Encoder representation and decoder generation process.
+  - [x] Fixed-length context-vector bottleneck.
+  - [x] Conditional sequence probability factorization.
+  - [x] Training and inference workflow.
+  - [x] Case study: machine translation, including source tokens, target tokens, vocabulary, and decoding.
+  - [x] Evaluation concepts for translation as supplementary context.
 
-  - [ ] **3.3 Attention models**
-  - [ ] Motivation: allowing the decoder to use different encoder states at each output step.
-  - [ ] Query, key, value intuition.
-  - [ ] Alignment scores, normalization, context vector, and weighted sum.
-  - [ ] Additive and dot-product attention as useful variants.
-  - [ ] Attention in encoder–decoder networks.
-  - [ ] Step-by-step numerical attention example.
-  - [ ] Attention benefits and limitations; do not equate attention weights automatically with causal explanations.
+  - [x] **3.3 Attention models**
+  - [x] Motivation: allowing the decoder to use different encoder states at each output step.
+  - [x] Query, key, value intuition.
+  - [x] Alignment scores, normalization, context vector, and weighted sum.
+  - [x] Additive and dot-product attention as useful variants.
+  - [x] Attention in encoder–decoder networks.
+  - [x] Step-by-step numerical attention example.
+  - [x] Attention benefits and limitations; do not equate attention weights automatically with causal explanations.
 
-  - [ ] **3.4 Long Short-Term Memory (LSTM)**
-  - [ ] Limitations of a basic recurrent neural network for long-range dependencies.
-  - [ ] Cell state and hidden state.
-  - [ ] Forget, input, and output gates.
-  - [ ] Gate equations and interpretation of each parameter.
-  - [ ] Forward pass through an LSTM cell.
-  - [ ] Backpropagation-through-time overview and gradient-flow intuition.
-  - [ ] Sequence classification and sequence generation applications.
-  - [ ] Compare vanilla RNN, LSTM, and GRU as supplementary context.
+  - [x] **3.4 Long Short-Term Memory (LSTM)**
+  - [x] Limitations of a basic recurrent neural network for long-range dependencies.
+  - [x] Cell state and hidden state.
+  - [x] Forget, input, and output gates.
+  - [x] Gate equations and interpretation of each parameter.
+  - [x] Forward pass through an LSTM cell.
+  - [x] Backpropagation-through-time overview and gradient-flow intuition.
+  - [x] Sequence classification and sequence generation applications.
+  - [x] Compare vanilla RNN, LSTM, and GRU as supplementary context.
 
-  - [ ] **3.5 Memory Networks**
-  - [ ] Motivation for explicit memory in neural architectures.
-  - [ ] Memory slots, addressing, reading, and writing.
-  - [ ] Attention-based memory retrieval.
-  - [ ] Multi-hop reasoning intuition.
-  - [ ] Memory networks for question answering and conversation modelling.
-  - [ ] Limitations and comparison with recurrent hidden-state memory.
+  - [x] **3.5 Memory Networks**
+  - [x] Motivation for explicit memory in neural architectures.
+  - [x] Memory slots, addressing, reading, and writing.
+  - [x] Attention-based memory retrieval.
+  - [x] Multi-hop reasoning intuition.
+  - [x] Memory networks for question answering and conversation modelling.
+  - [x] Limitations and comparison with recurrent hidden-state memory.
 
 - [ ] **4. Deep networks for generation**
 
