@@ -150,25 +150,25 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Compare Transformer models with RNN/LSTM encoder–decoder models.
   - [x] Applications in translation, conversation modelling, and text representation.
 
-- [ ] **5. Learning representations**
+- [x] **5. Learning representations**
 
-  - [ ] **5.1 Representation-learning foundations**
-  - [ ] Feature engineering versus learned representations.
-  - [ ] Distributed representations and embedding spaces.
-  - [ ] Representation objectives and latent features.
-  - [ ] Similarity, distance, and geometry in embedding spaces.
-  - [ ] Generalization, invariance, and transferability.
-  - [ ] Representation evaluation and downstream tasks.
+  - [x] **5.1 Representation-learning foundations**
+  - [x] Feature engineering versus learned representations.
+  - [x] Distributed representations and embedding spaces.
+  - [x] Representation objectives and latent features.
+  - [x] Similarity, distance, and geometry in embedding spaces.
+  - [x] Generalization, invariance, and transferability.
+  - [x] Representation evaluation and downstream tasks.
 
-  - [ ] **5.2 Learning representations for text**
-  - [ ] Tokenization and vocabulary concepts.
-  - [ ] Sparse representations: one-hot and bag-of-words as baselines.
-  - [ ] Dense word embeddings and contextual representations.
-  - [ ] Sentence/document representations.
-  - [ ] Contextualization using sequence models and Transformers.
-  - [ ] Semantic similarity and retrieval.
-  - [ ] OOV/rare-token issues and subword representations as supporting context.
-  - [ ] Explain how text representations support translation, conversation modelling, and information retrieval.
+  - [x] **5.2 Learning representations for text**
+  - [x] Tokenization and vocabulary concepts.
+  - [x] Sparse representations: one-hot and bag-of-words as baselines.
+  - [x] Dense word embeddings and contextual representations.
+  - [x] Sentence/document representations.
+  - [x] Contextualization using sequence models and Transformers.
+  - [x] Semantic similarity and retrieval.
+  - [x] OOV/rare-token issues and subword representations as supporting context.
+  - [x] Explain how text representations support translation, conversation modelling, and information retrieval.
 
 - [ ] **6. Models for continuous variables**
 
