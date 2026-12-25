@@ -96,59 +96,59 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Memory networks for question answering and conversation modelling.
   - [x] Limitations and comparison with recurrent hidden-state memory.
 
-- [ ] **4. Deep networks for generation**
+- [x] **4. Deep networks for generation**
 
-  - [ ] **4.1 Sequence-to-sequence models**
-  - [ ] Encoder–decoder sequence generation.
-  - [ ] Conditional probability factorization over output tokens.
-  - [ ] Training objective and teacher forcing.
-  - [ ] Greedy decoding and beam search as supporting inference methods.
-  - [ ] Translation and conversation-generation examples.
-  - [ ] Evaluation and common failure modes.
+  - [x] **4.1 Sequence-to-sequence models**
+  - [x] Encoder–decoder sequence generation.
+  - [x] Conditional probability factorization over output tokens.
+  - [x] Training objective and teacher forcing.
+  - [x] Greedy decoding and beam search as supporting inference methods.
+  - [x] Translation and conversation-generation examples.
+  - [x] Evaluation and common failure modes.
 
-  - [ ] **4.2 Variational Autoencoders (VAEs)**
-  - [ ] Generative modelling and latent-variable formulation.
-  - [ ] Encoder as approximate posterior and decoder as likelihood model.
-  - [ ] Latent prior, approximate posterior, and reparameterization trick.
-  - [ ] Evidence Lower Bound (ELBO): reconstruction term and KL-divergence term.
-  - [ ] Training objective and sampling procedure.
-  - [ ] Latent-space interpolation and representation learning.
-  - [ ] Compare deterministic autoencoders and VAEs.
-  - [ ] Explain posterior collapse and other limitations at a conceptual level.
+  - [x] **4.2 Variational Autoencoders (VAEs)**
+  - [x] Generative modelling and latent-variable formulation.
+  - [x] Encoder as approximate posterior and decoder as likelihood model.
+  - [x] Latent prior, approximate posterior, and reparameterization trick.
+  - [x] Evidence Lower Bound (ELBO): reconstruction term and KL-divergence term.
+  - [x] Training objective and sampling procedure.
+  - [x] Latent-space interpolation and representation learning.
+  - [x] Compare deterministic autoencoders and VAEs.
+  - [x] Explain posterior collapse and other limitations at a conceptual level.
 
-  - [ ] **4.3 Generative Adversarial Networks (GANs)**
-  - [ ] Generator and discriminator roles.
-  - [ ] Adversarial/minimax objective.
-  - [ ] Training alternation and gradient flow.
-  - [ ] Common GAN architecture concepts.
-  - [ ] Mode collapse, instability, vanishing gradients, and sensitivity to hyperparameters.
-  - [ ] Evaluation challenges for generated samples.
-  - [ ] Conditional GANs as supplementary context.
-  - [ ] Applications to image and data generation.
-  - [ ] Include a small conceptual training walkthrough; do not treat GAN training as ordinary supervised classification.
+  - [x] **4.3 Generative Adversarial Networks (GANs)**
+  - [x] Generator and discriminator roles.
+  - [x] Adversarial/minimax objective.
+  - [x] Training alternation and gradient flow.
+  - [x] Common GAN architecture concepts.
+  - [x] Mode collapse, instability, vanishing gradients, and sensitivity to hyperparameters.
+  - [x] Evaluation challenges for generated samples.
+  - [x] Conditional GANs as supplementary context.
+  - [x] Applications to image and data generation.
+  - [x] Include a small conceptual training walkthrough; do not treat GAN training as ordinary supervised classification.
 
-  - [ ] **4.4 Pointer-generator networks**
-  - [ ] Motivation: generating words while also copying rare or out-of-vocabulary words from the source.
-  - [ ] Attention distribution over source positions.
-  - [ ] Generation probability and vocabulary distribution.
-  - [ ] Copy distribution and final mixture distribution.
-  - [ ] Coverage mechanism as supplementary context.
-  - [ ] Applications in summarization and text generation.
-  - [ ] Work through a small example showing copy versus generate behavior.
+  - [x] **4.4 Pointer-generator networks**
+  - [x] Motivation: generating words while also copying rare or out-of-vocabulary words from the source.
+  - [x] Attention distribution over source positions.
+  - [x] Generation probability and vocabulary distribution.
+  - [x] Copy distribution and final mixture distribution.
+  - [x] Coverage mechanism as supplementary context.
+  - [x] Applications in summarization and text generation.
+  - [x] Work through a small example showing copy versus generate behavior.
 
-  - [ ] **4.5 Transformer networks**
-  - [ ] Motivation for attention-based sequence modelling without recurrence.
-  - [ ] Token embeddings and positional information.
-  - [ ] Scaled dot-product attention.
-  - [ ] Self-attention and multi-head attention.
-  - [ ] Query, key, value matrices and dimensionality.
-  - [ ] Feed-forward sublayers, residual connections, and layer normalization.
-  - [ ] Encoder, decoder, and encoder–decoder Transformer layouts.
-  - [ ] Causal masking and padding masks.
-  - [ ] Training objective and autoregressive inference.
-  - [ ] Computational complexity and sequence-length limitations.
-  - [ ] Compare Transformer models with RNN/LSTM encoder–decoder models.
-  - [ ] Applications in translation, conversation modelling, and text representation.
+  - [x] **4.5 Transformer networks**
+  - [x] Motivation for attention-based sequence modelling without recurrence.
+  - [x] Token embeddings and positional information.
+  - [x] Scaled dot-product attention.
+  - [x] Self-attention and multi-head attention.
+  - [x] Query, key, value matrices and dimensionality.
+  - [x] Feed-forward sublayers, residual connections, and layer normalization.
+  - [x] Encoder, decoder, and encoder–decoder Transformer layouts.
+  - [x] Causal masking and padding masks.
+  - [x] Training objective and autoregressive inference.
+  - [x] Computational complexity and sequence-length limitations.
+  - [x] Compare Transformer models with RNN/LSTM encoder–decoder models.
+  - [x] Applications in translation, conversation modelling, and text representation.
 
 - [ ] **5. Learning representations**
 
