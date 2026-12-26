@@ -194,18 +194,18 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Worked example: construct lagged features, make a forecast, and calculate error metrics.
   - [x] Common issues: non-stationarity, concept drift, leakage, sparse history, and changing seasonality.
 
-- [ ] **7. Modern clustering techniques**
+- [x] **7. Modern clustering techniques**
 
-  - [ ] Clustering problem formulation and unsupervised objectives.
-  - [ ] Similarity/distance measures and feature scaling.
-  - [ ] Centroid-based clustering: k-means objective, assignment/update steps, initialization, convergence, and limitations.
-  - [ ] Hierarchical clustering: agglomerative/divisive approaches, linkage criteria, dendrograms.
-  - [ ] Density-based clustering: DBSCAN concepts, core/border/noise points, epsilon and minimum samples.
-  - [ ] Model-based/probabilistic clustering and mixture-model intuition as supplementary depth.
-  - [ ] High-dimensional clustering challenges.
-  - [ ] Cluster validation: internal and external evaluation, silhouette score, and limitations.
-  - [ ] Compare algorithms by cluster shape, noise handling, scalability, and parameter requirements.
-  - [ ] Include worked examples and explain why different methods produce different cluster structures.
+  - [x] Clustering problem formulation and unsupervised objectives.
+  - [x] Similarity/distance measures and feature scaling.
+  - [x] Centroid-based clustering: k-means objective, assignment/update steps, initialization, convergence, and limitations.
+  - [x] Hierarchical clustering: agglomerative/divisive approaches, linkage criteria, dendrograms.
+  - [x] Density-based clustering: DBSCAN concepts, core/border/noise points, epsilon and minimum samples.
+  - [x] Model-based/probabilistic clustering and mixture-model intuition as supplementary depth.
+  - [x] High-dimensional clustering challenges.
+  - [x] Cluster validation: internal and external evaluation, silhouette score, and limitations.
+  - [x] Compare algorithms by cluster shape, noise handling, scalability, and parameter requirements.
+  - [x] Include worked examples and explain why different methods produce different cluster structures.
 
 - [ ] **8. Recent topics and application areas**
 
