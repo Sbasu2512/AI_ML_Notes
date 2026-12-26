@@ -207,33 +207,33 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Compare algorithms by cluster shape, noise handling, scalability, and parameter requirements.
   - [x] Include worked examples and explain why different methods produce different cluster structures.
 
-- [ ] **8. Recent topics and application areas**
+- [x] **8. Recent topics and application areas**
 
-  - [ ] **8.1 Natural Language Processing**
-  - [ ] Sequence labelling and structured prediction.
-  - [ ] Machine translation with encoder–decoder and attention.
-  - [ ] Conversation modelling and response generation.
-  - [ ] Text summarization and pointer-generator concepts.
-  - [ ] Transformer-based text representation.
-  - [ ] Information retrieval and semantic matching.
-  - [ ] Evaluation challenges: fluency, relevance, factuality, and task-specific metrics.
+  - [x] **8.1 Natural Language Processing**
+  - [x] Sequence labelling and structured prediction.
+  - [x] Machine translation with encoder–decoder and attention.
+  - [x] Conversation modelling and response generation.
+  - [x] Text summarization and pointer-generator concepts.
+  - [x] Transformer-based text representation.
+  - [x] Information retrieval and semantic matching.
+  - [x] Evaluation challenges: fluency, relevance, factuality, and task-specific metrics.
 
-  - [ ] **8.2 Bioinformatics**
-  - [ ] Biological sequence data and sequence-analysis problem framing.
-  - [ ] Classification, clustering, and representation learning for biological data.
-  - [ ] Sequence prediction and structured dependencies.
-  - [ ] Data imbalance, high dimensionality, and limited labelled data.
-  - [ ] Model validation, reproducibility, and domain-specific evaluation.
-  - [ ] Treat these as application examples; the curriculum names bioinformatics but does not prescribe a specific biological dataset or algorithm.
+  - [x] **8.2 Bioinformatics**
+  - [x] Biological sequence data and sequence-analysis problem framing.
+  - [x] Classification, clustering, and representation learning for biological data.
+  - [x] Sequence prediction and structured dependencies.
+  - [x] Data imbalance, high dimensionality, and limited labelled data.
+  - [x] Model validation, reproducibility, and domain-specific evaluation.
+  - [x] Treat these as application examples; the curriculum names bioinformatics but does not prescribe a specific biological dataset or algorithm.
 
-  - [ ] **8.3 Information retrieval**
-  - [ ] Retrieval problem formulation and document/query representations.
-  - [ ] Sparse and dense retrieval concepts.
-  - [ ] Similarity scoring and ranking.
-  - [ ] Embedding-based retrieval and semantic matching.
-  - [ ] Candidate retrieval versus reranking as supplementary context.
-  - [ ] Evaluation concepts such as precision, recall, and ranking measures.
-  - [ ] Connect learned text representations and sequence models to retrieval applications.
+  - [x] **8.3 Information retrieval**
+  - [x] Retrieval problem formulation and document/query representations.
+  - [x] Sparse and dense retrieval concepts.
+  - [x] Similarity scoring and ranking.
+  - [x] Embedding-based retrieval and semantic matching.
+  - [x] Candidate retrieval versus reranking as supplementary context.
+  - [x] Evaluation concepts such as precision, recall, and ranking measures.
+  - [x] Connect learned text representations and sequence models to retrieval applications.
 
 ## Recommended comparative study tables
 
