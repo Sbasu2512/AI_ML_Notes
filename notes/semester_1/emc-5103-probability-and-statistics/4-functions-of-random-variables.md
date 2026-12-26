@@ -1088,7 +1088,7 @@ $$P(Z>1)=\int_1^\infty4ze^{-2z}dz=\Big[-(2z+1)e^{-2z}\Big]_1^\infty=3e^{-2}=0.40
 
 **Question 8 (sum and ratio of exponentials by the Jacobian method).** $A,B$ iid $\text{Exp}(1)$. Let $U=A+B$ and $V=A/(A+B)$. Find the joint density and show that $U$ and $V$ are independent.
 
-*Solution.* The inverse map is $A=UV$, $B=U(1-V)$ with Jacobian determinant $\begin{vmatrix}v&u\\1-v&-u\end{vmatrix}=-uv-u(1-v)=-u$, so $\lvert\det J\rvert=u$. The joint density of $(A,B)$ is $e^{-(a+b)}=e^{-u}$ on the positive quadrant, hence $f_{U,V}(u,v)=ue^{-u}\cdot1$ for $u>0$, $0<v<1$. It factors into $ue^{-u}$ (the Gamma($2,1$) density) times $1$ (the uniform density), so $U$ and $V$ are independent, with $U\sim\text{Gamma}(2,1)$ and $V\sim U(0,1)$. The program of Section 5.5 prints the determinant $-2$ at $u=2$ and the near-zero KS distances.
+*Solution.* The inverse map is $A=UV$, $B=U(1-V)$ with Jacobian determinant $\det\begin{pmatrix}v&u\\1-v&-u\end{pmatrix}=-uv-u(1-v)=-u$, so $\lvert\det J\rvert=u$. The joint density of $(A,B)$ is $e^{-(a+b)}=e^{-u}$ on the positive quadrant, hence $f_{U,V}(u,v)=ue^{-u}\cdot1$ for $u>0$, $0<v<1$. It factors into $ue^{-u}$ (the Gamma($2,1$) density) times $1$ (the uniform density), so $U$ and $V$ are independent, with $U\sim\text{Gamma}(2,1)$ and $V\sim U(0,1)$. The program of Section 5.5 prints the determinant $-2$ at $u=2$ and the near-zero KS distances.
 
 ---
 
