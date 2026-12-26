@@ -120,13 +120,13 @@ Keep the notes organized by the exact module/topic hierarchy below. Distinguish 
   - [x] Worked hypothesis-testing examples, including interpretation of conclusions.
   - [x] Discuss practical versus statistical significance as supplementary context.
 
-- [ ] **12. Statistical reasoning for AI and data science**
-  - [ ] Probability as a model of uncertainty in data and predictions.
-  - [ ] Bayesian updating and probabilistic classification.
-  - [ ] Sampling variation, confidence, and uncertainty in model evaluation.
-  - [ ] Estimation and hypothesis testing in experiments.
-  - [ ] Dataset sampling, distribution shift, and limitations of statistical assumptions.
-  - [ ] Clearly mark these as application connections rather than additional official syllabus headings.
+- [x] **12. Statistical reasoning for AI and data science**
+  - [x] Probability as a model of uncertainty in data and predictions.
+  - [x] Bayesian updating and probabilistic classification.
+  - [x] Sampling variation, confidence, and uncertainty in model evaluation.
+  - [x] Estimation and hypothesis testing in experiments.
+  - [x] Dataset sampling, distribution shift, and limitations of statistical assumptions.
+  - [x] Clearly mark these as application connections rather than additional official syllabus headings.
 
 ## Practical/numerical exercise plan
 
