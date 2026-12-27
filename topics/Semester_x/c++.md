@@ -28,26 +28,26 @@ Tick each item as you complete it.
 
 ### 2. Object-Oriented Programming
 
--   [ ] Classes and objects
--   [ ] Constructors and destructors
--   [ ] Member initializer lists
--   [ ] Access specifiers
--   [ ] Static members
--   [ ] Const member functions and objects
--   [ ] Object lifetime
--   [ ] Encapsulation and abstraction
--   [ ] Inheritance
--   [ ] Polymorphism and virtual functions
--   [ ] Pure virtual functions and abstract classes
--   [ ] Virtual destructors
--   [ ] Composition versus inheritance
--   [ ] Rule of Zero, Three, and Five
--   [ ] Copy and move constructors/assignment
--   [ ] explicit, default, and delete
--   [ ] Friend functions and classes
--   [ ] Operator overloading
--   [ ] Class invariants
--   [ ] Immutable object design
+-   [x] Classes and objects
+-   [x] Constructors and destructors
+-   [x] Member initializer lists
+-   [x] Access specifiers
+-   [x] Static members
+-   [x] Const member functions and objects
+-   [x] Object lifetime
+-   [x] Encapsulation and abstraction
+-   [x] Inheritance
+-   [x] Polymorphism and virtual functions
+-   [x] Pure virtual functions and abstract classes
+-   [x] Virtual destructors
+-   [x] Composition versus inheritance
+-   [x] Rule of Zero, Three, and Five
+-   [x] Copy and move constructors/assignment
+-   [x] explicit, default, and delete
+-   [x] Friend functions and classes
+-   [x] Operator overloading
+-   [x] Class invariants
+-   [x] Immutable object design
 
 ### 3. Pointers and Memory Management
 
