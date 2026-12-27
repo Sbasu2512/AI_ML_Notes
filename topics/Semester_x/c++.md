@@ -71,24 +71,24 @@ Tick each item as you complete it.
 
 ### 4. Modern C++17 and C++20
 
--   [ ] Value categories: lvalues, xvalues, prvalues
--   [ ] Move semantics
--   [ ] std::move and std::forward
--   [ ] Perfect forwarding
--   [ ] RVO and copy elision
--   [ ] string_view and span
--   [ ] optional, variant, and any
--   [ ] tuple and array
--   [ ] initializer_list
--   [ ] chrono and filesystem
--   [ ] Structured bindings
--   [ ] if constexpr and fold expressions
--   [ ] CTAD
--   [ ] constexpr, consteval, and constinit
--   [ ] Concepts
--   [ ] Ranges and views
--   [ ] Three-way comparison (\<=\>)
--   [ ] Modules: introductory concepts
+-   [x] Value categories: lvalues, xvalues, prvalues
+-   [x] Move semantics
+-   [x] std::move and std::forward
+-   [x] Perfect forwarding
+-   [x] RVO and copy elision
+-   [x] string_view and span
+-   [x] optional, variant, and any
+-   [x] tuple and array
+-   [x] initializer_list
+-   [x] chrono and filesystem
+-   [x] Structured bindings
+-   [x] if constexpr and fold expressions
+-   [x] CTAD
+-   [x] constexpr, consteval, and constinit
+-   [x] Concepts
+-   [x] Ranges and views
+-   [x] Three-way comparison (\<=\>)
+-   [x] Modules: introductory concepts
 
 ### 5. Toolchain and Development Environment
 
