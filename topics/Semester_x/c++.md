@@ -552,11 +552,11 @@ Tick each item as you complete it.
 
 ### 1. Financial Ledger and Transaction Engine
 
--   [x] Fixed-point financial arithmetic
--   [x] Double-entry bookkeeping
--   [x] Transaction validation and ledger invariants
--   [x] PostgreSQL integration
--   [x] Deterministic state transitions
+-   [ ] Fixed-point financial arithmetic
+-   [ ] Double-entry bookkeeping
+-   [ ] Transaction validation and ledger invariants
+-   [ ] PostgreSQL integration
+-   [ ] Deterministic state transitions
 
 ### 2. C++ Limit Order Book and Matching Engine
 
