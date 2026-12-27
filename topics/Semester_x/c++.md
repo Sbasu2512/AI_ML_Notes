@@ -51,23 +51,23 @@ Tick each item as you complete it.
 
 ### 3. Pointers and Memory Management
 
--   [ ] Stack, heap, static, and automatic storage
--   [ ] Raw pointers and references
--   [ ] Pointer arithmetic and arrays
--   [ ] Const pointers and pointers to const
--   [ ] Lvalue and rvalue references
--   [ ] new and delete
--   [ ] Memory leaks
--   [ ] Dangling pointers and references
--   [ ] Buffer overflows
--   [ ] Undefined behaviour
--   [ ] Alignment and padding
--   [ ] RAII
--   [ ] unique_ptr, shared_ptr, and weak_ptr
--   [ ] make_unique and make_shared
--   [ ] Ownership models and transfer
--   [ ] Circular references
--   [ ] Custom smart-pointer deleters
+-   [x] Stack, heap, static, and automatic storage
+-   [x] Raw pointers and references
+-   [x] Pointer arithmetic and arrays
+-   [x] Const pointers and pointers to const
+-   [x] Lvalue and rvalue references
+-   [x] new and delete
+-   [x] Memory leaks
+-   [x] Dangling pointers and references
+-   [x] Buffer overflows
+-   [x] Undefined behaviour
+-   [x] Alignment and padding
+-   [x] RAII
+-   [x] unique_ptr, shared_ptr, and weak_ptr
+-   [x] make_unique and make_shared
+-   [x] Ownership models and transfer
+-   [x] Circular references
+-   [x] Custom smart-pointer deleters
 
 ### 4. Modern C++17 and C++20
 
