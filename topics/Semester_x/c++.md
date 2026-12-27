@@ -9,22 +9,22 @@ Tick each item as you complete it.
 
 ### 1. C++ Fundamentals and Programming Basics
 
--   [ ] C++ evolution and language standards
--   [ ] Program structure: source/header files
--   [ ] Preprocessor directives and macros
--   [ ] Namespaces and scope
--   [ ] Input/output streams
--   [ ] Variables, constants, literals, and fundamental types
--   [ ] Type conversion
--   [ ] Operators and precedence
--   [ ] Conditionals and switch
--   [ ] Loops and range-based for
--   [ ] Functions, overloads, default arguments
--   [ ] Recursion
--   [ ] Function pointers
--   [ ] Lambda expressions and captures
--   [ ] constexpr and compile-time evaluation
--   [ ] noexcept basics
+-   [x] C++ evolution and language standards
+-   [x] Program structure: source/header files
+-   [x] Preprocessor directives and macros
+-   [x] Namespaces and scope
+-   [x] Input/output streams
+-   [x] Variables, constants, literals, and fundamental types
+-   [x] Type conversion
+-   [x] Operators and precedence
+-   [x] Conditionals and switch
+-   [x] Loops and range-based for
+-   [x] Functions, overloads, default arguments
+-   [x] Recursion
+-   [x] Function pointers
+-   [x] Lambda expressions and captures
+-   [x] constexpr and compile-time evaluation
+-   [x] noexcept basics
 
 ### 2. Object-Oriented Programming
 
@@ -552,11 +552,11 @@ Tick each item as you complete it.
 
 ### 1. Financial Ledger and Transaction Engine
 
--   [ ] Fixed-point financial arithmetic
--   [ ] Double-entry bookkeeping
--   [ ] Transaction validation and ledger invariants
--   [ ] PostgreSQL integration
--   [ ] Deterministic state transitions
+-   [x] Fixed-point financial arithmetic
+-   [x] Double-entry bookkeeping
+-   [x] Transaction validation and ledger invariants
+-   [x] PostgreSQL integration
+-   [x] Deterministic state transitions
 
 ### 2. C++ Limit Order Book and Matching Engine
 
