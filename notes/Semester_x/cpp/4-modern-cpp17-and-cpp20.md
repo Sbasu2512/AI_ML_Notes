@@ -446,7 +446,9 @@ flowchart LR
 ```cpp
 struct Sum {
     int total = 0;
-    Sum(std::initializer_list<int> xs) { for (int v : xs) total += v; }
+    Sum(std::initializer_list<int> xs) {
+        for (int v : xs) total += v;
+    }
 };
 Sum s{1, 2, 3};                        // total = 6
 std::vector<int> a{3, 4}, b(3, 4);     // sizes 2 and 3
@@ -867,7 +869,7 @@ flowchart TD
 // math.cppm  (module interface unit)
 export module math;
 export int square(int x) { return x * x; }
-int helper();                  // not exported: private to the module
+int helper();            // not exported: module-private
 
 // main.cpp
 import math;
@@ -1264,7 +1266,8 @@ count_words(string_view): count transitions from space to non-space
 sv = "  the quick  brown fox "; print count, sizeof, a slice
 span over a vector: total, subspan, first, last, sizeof
 parse_digit('7') and ('x') as optional<int>
-Value = variant<int, double, string>; show() with visit and overloaded
+Value = variant<int, double, string>; show() uses visit
+    with an overloaded visitor
 index(), holds_alternative, get_if; get<int> on a string throws
 any: any_cast<int> works, then fails after assigning a string
 tuple: make_tuple, tie with ignore, tuple_size; array fill
