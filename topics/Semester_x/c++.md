@@ -119,14 +119,14 @@ Tick each item as you complete it.
 
 ### 6. STL Fundamentals
 
--   [ ] STL architecture
--   [ ] Containers, iterators, and algorithms
--   [ ] Function objects and predicates
--   [ ] Generic programming
--   [ ] Function and class templates
--   [ ] Template specialization
--   [ ] Variadic templates: introduction
--   [ ] Iterator categories and invalidation
+-   [x] STL architecture
+-   [x] Containers, iterators, and algorithms
+-   [x] Function objects and predicates
+-   [x] Generic programming
+-   [x] Function and class templates
+-   [x] Template specialization
+-   [x] Variadic templates: introduction
+-   [x] Iterator categories and invalidation
 
 ### 7. STL Containers
 
