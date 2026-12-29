@@ -92,19 +92,19 @@ Tick each item as you complete it.
 
 ### 5. Toolchain and Development Environment
 
--   [ ] GCC and Clang
--   [ ] Compiler flags and warnings
--   [ ] Debug and release builds
--   [ ] C++ standard selection
--   [ ] Compilation and linking
--   [ ] Static and dynamic libraries
--   [ ] CMake fundamentals, targets, and presets
--   [ ] clang-format and clang-tidy
--   [ ] GDB
--   [ ] AddressSanitizer and UBSan
--   [ ] MemorySanitizer: introduction
--   [ ] Static analysis
--   [ ] GoogleTest or Catch2
+-   [x] GCC and Clang
+-   [x] Compiler flags and warnings
+-   [x] Debug and release builds
+-   [x] C++ standard selection
+-   [x] Compilation and linking
+-   [x] Static and dynamic libraries
+-   [x] CMake fundamentals, targets, and presets
+-   [x] clang-format and clang-tidy
+-   [x] GDB
+-   [x] AddressSanitizer and UBSan
+-   [x] MemorySanitizer: introduction
+-   [x] Static analysis
+-   [x] GoogleTest or Catch2
 
 ### Phase 1 practice projects
 
