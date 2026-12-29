@@ -604,7 +604,8 @@ All programs are complete, were compiled with `g++ -std=c++20 -Wall -Wextra -ped
 ```text
 Trade has symbol, quantity, price
 sort by symbol with a lambda; sort by notional with a functor
-find_if: first trade with price > 400 (index via iterator difference)
+find_if: first trade with price > 400
+  (index via iterator difference)
 QtyAtLeast counts its calls in a mutable member
   count_if with the functor by value, then with std::ref
 accumulate with a lambda: total notional
@@ -725,7 +726,8 @@ after erase-remove: TSLA NVDA AAPL
 max_of<T>(a, b) returns the larger by operator<
 overload max_of(const char*, const char*) compares with strcmp
 Stack<T>: push, pop, empty on a vector; kind() = "generic"
-full specialization Stack<bool>: bits in an unsigned; kind() = "bitmask"
+full specialization Stack<bool>: bits in an unsigned;
+  kind() = "bitmask"
 partial specialization Stack<T*>: kind() = "pointer"
 describe<T>(x): if constexpr on integral, floating point, other
 print results, kinds, and the sizes of two stack types
@@ -895,7 +897,8 @@ These are compile-time errors reported *inside* the template or library code: th
 **Pseudocode.**
 
 ```text
-print_rec(head, tail...): print head, ", " if tail non-empty, recurse
+print_rec(head, tail...): print head, ", " if tail is
+  non-empty, then recurse
 print_rec(): print newline (base case)
 sum(xs...) = (xs + ...)
 all_positive(xs...) = ((xs > 0) && ...)
