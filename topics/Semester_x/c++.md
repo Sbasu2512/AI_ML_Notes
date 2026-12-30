@@ -130,16 +130,16 @@ Tick each item as you complete it.
 
 ### 7. STL Containers
 
--   [ ] vector and array
--   [ ] deque, list, and forward_list
--   [ ] map and multimap
--   [ ] set and multiset
--   [ ] unordered_map and unordered_set
--   [ ] Hash functions and collisions
--   [ ] Load factor and rehashing
--   [ ] Flat associative containers
--   [ ] stack and queue adaptors
--   [ ] priority_queue and heaps
+-   [x] vector and array
+-   [x] deque, list, and forward_list
+-   [x] map and multimap
+-   [x] set and multiset
+-   [x] unordered_map and unordered_set
+-   [x] Hash functions and collisions
+-   [x] Load factor and rehashing
+-   [x] Flat associative containers
+-   [x] stack and queue adaptors
+-   [x] priority_queue and heaps
 
 ### 8. STL Algorithms and Iterators
 
