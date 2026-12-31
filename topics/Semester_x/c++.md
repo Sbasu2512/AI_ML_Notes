@@ -155,19 +155,19 @@ Tick each item as you complete it.
 
 ### 9. Complexity and Core Data Structures
 
--   [ ] Big-O, Big-Omega, and Big-Theta
--   [ ] Time and space complexity
--   [ ] Amortized complexity
--   [ ] Arrays and dynamic arrays
--   [ ] Linked lists
--   [ ] Stacks and queues
--   [ ] Hash tables
--   [ ] Trees and binary search trees
--   [ ] Balanced trees
--   [ ] Heaps
--   [ ] Tries
--   [ ] Graphs
--   [ ] Disjoint Set Union (DSU)
+-   [x] Big-O, Big-Omega, and Big-Theta
+-   [x] Time and space complexity
+-   [x] Amortized complexity
+-   [x] Arrays and dynamic arrays
+-   [x] Linked lists
+-   [x] Stacks and queues
+-   [x] Hash tables
+-   [x] Trees and binary search trees
+-   [x] Balanced trees
+-   [x] Heaps
+-   [x] Tries
+-   [x] Graphs
+-   [x] Disjoint Set Union (DSU)
 
 ### 10. Cache Locality and Data-Oriented Design
 
