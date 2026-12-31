@@ -143,15 +143,15 @@ Tick each item as you complete it.
 
 ### 8. STL Algorithms and Iterators
 
--   [ ] sort, stable_sort, partial_sort, nth_element
--   [ ] lower_bound, upper_bound, binary_search
--   [ ] find and find_if
--   [ ] transform, copy, and copy_if
--   [ ] remove, remove_if, and erase-remove
--   [ ] replace, unique, and partition
--   [ ] accumulate, reduce, and count_if
--   [ ] Iterator types and adapters
--   [ ] Ranges and views
+-   [x] sort, stable_sort, partial_sort, nth_element
+-   [x] lower_bound, upper_bound, binary_search
+-   [x] find and find_if
+-   [x] transform, copy, and copy_if
+-   [x] remove, remove_if, and erase-remove
+-   [x] replace, unique, and partition
+-   [x] accumulate, reduce, and count_if
+-   [x] Iterator types and adapters
+-   [x] Ranges and views
 
 ### 9. Complexity and Core Data Structures
 
