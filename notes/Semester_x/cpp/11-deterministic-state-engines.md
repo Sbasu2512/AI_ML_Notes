@@ -4,7 +4,7 @@
 
 > **Intuition:** A state engine is a machine whose entire condition at any moment is written down in one place (its state), and which changes that condition only by following fixed rules when something happens (an event). "Deterministic" means that the rules leave no room for luck: give the same starting state and the same sequence of events and you always get the same result, today, tomorrow and on another computer. Banks, exchanges and games rely on this property, because a system whose history can be *replayed exactly* can be audited, debugged, tested and trusted.
 
-**Scope.** This is topic 11 of Phase 1 of the roadmap in `topics/Semester_x/c++.md`; it covers the fifteen bullets of "Deterministic State Engines": state transitions; immutable and mutable state; pure functions; event-driven state; commands and events; validation and invariants; financial state machines; account and order lifecycle; positions, cash, ledger and reconciliation; order-book fundamentals (bids and asks); price-time priority; limit and market orders; matching and order-book levels; best bid/ask, spread and depth; and partial execution and cancellation. It builds on topic 9 (maps, queues and deques, which implement order books) and topic 10 (why flat, predictable data helps), and it uses the `std::variant`, `std::optional` and `enum class` features of topics 4 and 6. Everything is a simplified *educational model*: amounts are integers (cents, or price ticks), there is one instrument, one thread and no fees, and the programs illustrate the ideas; they are not a production exchange, a trading strategy or financial advice. All programs were compiled with `g++ -std=c++20 -Wall -Wextra -pedantic` (GCC 13, x86-64 Linux) and run; their outputs are exactly reproducible, as the topic demands. Material beyond the syllabus (market data feeds, order types such as stop orders, concurrency) is marked *(supplementary)*.
+**Scope.** This is topic 11 of Phase 1 of the roadmap in `topics/Semester_x/c++.md`; it covers the twenty bullets of "Deterministic State Engines": state transitions; immutable and mutable state; pure functions; event-driven state; commands and events; validation and invariants; financial state machines; account and order lifecycle; positions, cash, ledger and reconciliation; order-book fundamentals (bids and asks); price-time priority; limit and market orders; matching and order-book levels; best bid/ask, spread and depth; partial execution and cancellation; the deterministic matching engine; unit, state-transition, invariant and edge-case tests; an introduction to property-based testing; deterministic replay and regression tests; and benchmarking state engines. It builds on topic 9 (maps, queues and deques, which implement order books) and topic 10 (why flat, predictable data helps), and it uses the `std::variant`, `std::optional` and `enum class` features of topics 4 and 6. Everything is a simplified *educational model*: amounts are integers (cents, or price ticks), there is one instrument, one thread and no fees, and the programs illustrate the ideas; they are not a production exchange, a trading strategy or financial advice. All programs were compiled with `g++ -std=c++20 -Wall -Wextra -pedantic` (GCC 13, x86-64 Linux) and run; their outputs are exactly reproducible, as the topic demands. Material beyond the syllabus (market data feeds, order types such as stop orders, concurrency) is marked *(supplementary)*.
 
 ---
 
@@ -28,6 +28,7 @@ flowchart TD
     T --> C["Correctness"]
     T --> M["Money"]
     T --> O["Order book"]
+    T --> V["Verification"]
     F --> F1["State transitions"]
     F --> F2["Immutable and mutable state"]
     F --> F3["Pure functions"]
@@ -43,9 +44,14 @@ flowchart TD
     O --> O4["Matching and levels"]
     O --> O5["Best bid/ask, spread, depth"]
     O --> O6["Partial execution, cancellation"]
+    O --> O7["Deterministic matching engine"]
+    V --> V1["Unit, transition, invariant, edge-case tests"]
+    V --> V2["Property-based testing"]
+    V --> V3["Replay and regression tests"]
+    V --> V4["Benchmarking"]
 ```
 
-*Figure 1. Topic hierarchy. Foundations and correctness are general techniques; money and the order book are the application.*
+*Figure 1. Topic hierarchy. Foundations and correctness are general techniques; money and the order book are the application; verification is how the engine is shown to be correct and fast.*
 
 ---
 
@@ -905,6 +911,257 @@ sequenceDiagram
 
 **Practical relevance.** Execution reports (fills and final states), position keeping, algorithmic execution (slicing, repeated cancel and replace), and regulation of order-to-trade ratios.
 
+
+### 2.16 Deterministic matching engine
+
+**Definition.** A **deterministic matching engine** is a matching engine (Section 2.13) whose complete output, the sequence of acknowledgements, trades and book changes, is a function of its input sequence alone: the same initial book and the same ordered inputs always give identical outputs and an identical final book. Formally it is a state machine $(\Sigma, I, \sigma_0, \delta, \omega)$ with state $\Sigma$ (the book and counters), inputs $I$ (orders and cancels), and an output function $\omega$, with no other source of information.
+
+**Intuition.** A vending machine that always gives the same can for the same coins in the same order, whoever stands in front of it and whatever the time of day. If two identical machines are fed the same coins they must end in the same condition; that is what lets a spare machine take over without anyone noticing.
+
+**Purpose and significance.** Fairness (the same rules for everyone, no dependence on timing luck inside the engine), auditability (any day can be replayed and explained), high availability (a standby fed the same inputs stays identical) and testability (a failure can be reproduced from the recorded input) all follow from determinism. It is the property that makes Sections 2.4 and 2.5 (events, commands) pay off.
+
+**Detailed explanation.** Program 8 is already deterministic by construction; this section names the design rules and Program 10 demonstrates the result. The rules are: (1) **one total order of inputs**: a sequencer gives each input a sequence number, and the engine processes inputs strictly in that order; arrival time at the engine never matters (Section 3.2). (2) **Single-threaded core per book**: no two operations interleave, so no race can change the outcome. (3) **No hidden inputs**: no clock (timestamps are data in the input), no random numbers, no addresses used as keys, no iteration over hash tables (`unordered_map` order can differ between libraries and runs), no reading of files or the network inside the core. (4) **Integer arithmetic**: prices in ticks, quantities as integers, so no rounding differences between machines or compiler flags. (5) **Ordered containers with explicit tie-breaks**: levels in a `std::map` sorted by price, orders within a level in a `std::deque` in arrival order, so that the priority of two orders is never decided by memory layout. (6) **Deterministic identifiers**: trade and order ids come from a counter in the state, not from random or time-based generators. (7) **Defined behaviour**: no undefined behaviour (overflow of signed integers, use of uninitialised memory), because undefined behaviour may differ between builds. The engine also returns a **result for every input**, including rejections, so the output stream itself can be compared. Determinism is a property of the *function*, not of speed: the same engine compiled with `-O0` or `-O2` must produce identical output, and Program 11 confirms it: its output checksum is `edabb4ac7d5ba190` both without optimisation and with `-O2`.
+
+**Types and classifications.**
+
+| Source of non-determinism | Example | Remedy |
+|---|---|---|
+| Time | `steady_clock::now()` in a decision | timestamp is part of the input |
+| Randomness | random order ids, random tie-breaks | ids from a counter; explicit seeded tie-break rule |
+| Container order | `unordered_map` iteration | ordered containers or sort by key |
+| Addresses | pointers as map keys | use ids |
+| Concurrency | two threads updating one book | single writer, inputs through a queue |
+| Floating point | different rounding or fused multiply-add | integer ticks |
+| Undefined behaviour | signed overflow, uninitialised data | checked arithmetic, sanitizers |
+
+**Formulation.** For inputs $x_1, \dots, x_n$:
+$$\sigma_k = \delta(\sigma_{k-1}, x_k), \qquad y_k = \omega(\sigma_{k-1}, x_k), \qquad \text{Out}(x_1 \cdots x_n) = y_1 y_2 \cdots y_n.$$
+*Legend:* $\sigma_k$ the engine state after the $k$-th input, $y_k$ the output produced by it. *Meaning:* state and output depend only on the previous state and the current input. *Reasoning:* by induction on $k$ (Section 4.9), two runs that agree on $\sigma_0$ and on the inputs agree on all states and outputs. *Assumptions:* $\delta$ and $\omega$ read nothing else. *Use:* the specification that replay tests check. *Example:* Program 10 runs 2000 generated orders twice (live, and from the text journal) and obtains the same 1783 trades and the same hash.
+
+**Short example.**
+
+```text
+inputs : the same 2000 journal lines, in the same order
+run A  : live engine           hash 08df415447a472b1, 1783 trades
+run B  : replay from text      hash 08df415447a472b1, 1783 trades
+=> deterministic: outputs are identical
+```
+
+**Visual representation.**
+
+```mermaid
+flowchart LR
+    G1["gateway 1"] --> Q["sequencer: total order and journal"]
+    G2["gateway 2"] --> Q
+    Q -->|"x1, x2, x3 ..."| E["matching core: single thread, integers, ordered maps"]
+    E --> O["output stream y1, y2, y3 ..."]
+    Q -->|"same journal"| S["standby engine"]
+    S --> O2["identical output stream"]
+```
+
+*Figure 17. All non-determinism (which gateway was first) is resolved once, in the sequencer. From there on the core is a pure function of the journal, so the standby produces an identical output stream.*
+
+**Practical relevance.** Exchange and broker cores, hot-standby failover, market simulators and backtesters, and any service that must be able to prove what it did.
+
+### 2.17 Unit, state-transition, invariant and edge-case tests
+
+**Definition.** A **unit test** runs one small piece of code with chosen inputs and compares the result with an expected value. A **state-transition test** exercises the cells of a transition table: for a chosen (state, event) pair it checks the next state, or that the event is rejected and the state unchanged. An **invariant test** checks after each operation that a property which must always hold (Section 2.6) does hold. An **edge-case test** uses inputs at the boundaries of the allowed range or in unusual situations: empty, zero, minimum, maximum, exact fit.
+
+**Intuition.** Testing a lift: press each button in each situation (transition tests), after every trip confirm that the doors are closed and the floor indicator is right (invariants), and try the awkward cases: all buttons at once, the top floor, an empty lift (edge cases).
+
+**Purpose and significance.** A state engine has a small, well-defined specification, so it can be tested almost exhaustively at the level of the transition table, while invariant checks and edge cases catch the errors that typical examples miss. Because the engine is deterministic, every test is repeatable and a failure is reproduced exactly.
+
+**Detailed explanation.** *Unit tests* follow the pattern arrange (build the state), act (apply one input), assert (check the result). Program 9 has nine: a resting buy below the best ask causes no trade; a market buy of 4 fills against the resting sell at 101 (the resting price); a market sell of 50 with only 5 units of bids leaves 45 unfilled. *State-transition tests* enumerate the table. The order machine has 6 states and 4 events, so 24 cells; Program 9 visits all of them and counts the legal ones, which must be exactly 6 (`New` with `Accept` or `Reject`, and `Open` and `PartiallyFilled` with `Cancel` or a legal `Fill`). Each illegal cell must be rejected *and leave the state unchanged*. *Invariant tests* are checks called after every operation: book uncrossed, no empty level, positive remaining quantities, filled at most the size, ledger total zero, bought equals sold (Section 4.7); they turn every test, and later every random test, into a test of all invariants at once. *Edge cases* for this engine: an empty book (spread undefined; a market order trades nothing), a market order larger than the whole book (remainder cancelled, not rested), a limit order that exactly exhausts a level (the level must disappear), a zero or negative quantity (rejected by validation), a cancel of an unknown or already completed order (false, no effect), two orders at the same price (time priority), and overflow at the largest prices and quantities. A good test names the behaviour it checks, tests one thing, is independent of other tests, and is deterministic (no clock, no random numbers without a fixed seed).
+
+**Types and classifications.**
+
+| Test kind | Question answered | Typical size | Catches |
+|---|---|---|---|
+| Unit | does this function give this result? | one call | logic errors |
+| State-transition | is every table cell right? | $|S| \cdot |I|$ cells | missing or wrong transitions, illegal moves accepted |
+| Invariant | does the property hold after every step? | a check per step | corruption, partial updates |
+| Edge case | does it survive the boundary? | hand-chosen | off-by-one, empty and overflow |
+| Integration | do the parts work together? | whole engine | interface mismatches |
+
+**Formulation.** The number of table tests is
+$$N_{\text{cells}} = |S| \cdot |I|, \qquad N_{\text{illegal}} = N_{\text{cells}} - N_{\text{legal}}.$$
+*Legend:* $|S|$ states, $|I|$ event kinds, $N_{\text{legal}}$ cells that change the state. *Meaning:* the size of the complete table test. *Reasoning:* a table has one cell per pair. *Assumptions:* events are classified into kinds; guards (such as the fill size) add boundary tests per cell. *Use:* planning and reporting coverage. *Example:* $6 \times 4 = 24$ cells, 6 legal, 18 illegal.
+
+**Short example.**
+
+```text
+arrange: book with ask 101 x 10
+act    : market buy 4
+assert : one trade of 4 at 101; 6 remain on the ask
+```
+
+**Visual representation.**
+
+```mermaid
+flowchart LR
+    A["arrange: build state"] --> B["act: apply one input"]
+    B --> C["assert: output and next state"]
+    B --> D["check invariants"]
+    C --> R{"all pass?"}
+    D --> R
+    R -->|yes| P["pass"]
+    R -->|no| F["fail: report input and state"]
+```
+
+*Figure 18. The shape of every test in this section: arrange, act, assert the outcome, and additionally assert the invariants. Failures report the input so they can be reproduced.*
+
+**Practical relevance.** Every production engine carries thousands of such tests; they run on each commit with frameworks such as GoogleTest or Catch2 (topic 5), and the transition-table test is the cheapest way to be sure that terminal states really are absorbing.
+
+### 2.18 Property-based testing: introduction
+
+**Definition.** **Property-based testing** checks a **property**, a statement that must hold for *all* inputs of some kind, on many automatically generated inputs. A test consists of a **generator** (produces random inputs, here random order sequences, from a seed), a **property** (a predicate over the input and the system's behaviour), and usually a **shrinker** (reduces a failing input to a smaller one that still fails).
+
+**Intuition.** Instead of checking three hand-picked orders, let the computer invent five hundred different order streams and check, after each one, that the rules of the market were respected. When something fails, ask the computer to throw away everything not needed to see the failure, so that a two-line example remains.
+
+**Purpose and significance.** Examples written by hand reflect what the author thought of. Random generation visits combinations nobody imagined (a cancel arriving just after a partial fill at a level with three orders), and properties are short statements of the specification. The approach is especially effective for state machines and engines, where bugs hide in sequences.
+
+**Detailed explanation.** *Generating*: Program 9 builds a sequence of 60 orders from a seed with a small linear congruential generator, so the sequence is identical on every machine (the standard distribution classes are not guaranteed to produce the same numbers across library implementations, which is why a hand-written generator is used for reproducibility). Prices are drawn from a narrow band (95 to 105) so that orders cross often; quantities from 1 to 20; about one order in five is a market order. *Properties* checked after every order: the book is uncrossed; every trade happens at the price of the older (resting) order; no order is filled beyond its size; at the end, the quantity bought equals the quantity sold. *Running*: 500 seeds, so 30 000 orders; the correct engine passes all 500 sequences. *Detecting a defect*: a planted bug (trading at the aggressor's limit price instead of the resting price, a mistake listed in Section 9) is found on the very first seed, with the message "trade not at resting price". *Shrinking*: the failing 60-order sequence is reduced by repeatedly trying to delete one order and keeping the deletion if the failure persists; the result has 2 orders, a sell of 9 at 95 and a buy of 9 at 102, which is the smallest situation that shows the bug: a resting order and an aggressor with a better limit. *Reproducibility*: the failure report is the seed, so the whole run can be repeated exactly; a test that uses a random seed must always print it. *Limits*: random testing is only as good as its generator (a generator that never produces market orders never tests them), properties must be correct (a wrong property reports false failures), and passing shows no failure was found, not that none exists.
+
+**Types and classifications.**
+
+| Property kind | Example | Where it comes from |
+|---|---|---|
+| Invariant | book uncrossed after every order | Section 2.6 |
+| Conservation | total bought equals total sold | Section 4.7 |
+| Metamorphic | same input with all prices shifted by 10 gives the same trades, shifted | symmetry of the rules |
+| Round trip | replay of the journal gives the same state | determinism |
+| Model-based (oracle) | fast engine agrees with a simple slow reference engine | independent implementation |
+| Idempotence | a duplicated input with the same sequence number changes nothing | Section 2.5 |
+
+**Formulation.** If a defect is triggered by a random sequence with probability $p$, independently for each of $n$ sequences, then
+$$P(\text{found}) = 1 - (1 - p)^n, \qquad n \ge \frac{\ln(1 - c)}{\ln(1 - p)} \text{ for confidence } c.$$
+*Legend:* $p$ the per-sequence detection probability, $n$ the number of sequences, $c$ the wanted probability of detection. *Meaning:* the chance that at least one sequence reveals the defect. *Reasoning:* the chance that all $n$ sequences miss it is $(1-p)^n$. *Assumptions:* independent sequences, a fixed $p$ (in reality $p$ varies with the defect). *Use:* choosing the number of runs. *Example:* $p = 0.02$ and $c = 0.99$ need $n \ge 228$ (Section 4.10).
+
+**Short example.**
+
+```text
+for seed in 1..500:
+    inputs = generate(seed)
+    assert properties(run(inputs))
+on failure: print seed, shrink inputs, print the small case
+```
+
+**Visual representation.**
+
+```mermaid
+flowchart TD
+    S["seed"] --> G["generate inputs"]
+    G --> R["run engine"]
+    R --> P{"properties hold?"}
+    P -->|yes| N["next seed"]
+    P -->|no| H["shrink: delete inputs while it still fails"]
+    H --> M["minimal failing input plus seed"]
+```
+
+*Figure 19. The property-testing loop. The seed makes every run repeatable, and the shrinker turns a failing sequence of 60 orders into the 2-order case shown by Program 9.*
+
+**Practical relevance.** Libraries such as QuickCheck (Haskell), Hypothesis (Python) and RapidCheck (C++) *(supplementary)* automate generation and shrinking; the same idea is used for file formats, parsers, databases and distributed protocols. This section builds the mechanism by hand so that its parts are visible.
+
+### 2.19 Deterministic replay and regression tests
+
+**Definition.** **Deterministic replay** re-applies a recorded input journal to an engine and reproduces its behaviour exactly. A **regression test** checks that a change to the code has not altered behaviour that should stay the same; a **golden test** (or approval test) stores the expected output, or a hash of it, and compares each run with it. A **snapshot** is a saved copy of the state from which replay can continue.
+
+**Intuition.** A flight recorder for the engine: keep everything that went in; to investigate, play the tape again and watch it happen identically. A regression test is the same tape played against the new version, with the note "this is what it did before and it was right".
+
+**Purpose and significance.** Replay turns every production incident and every interesting simulated day into a permanent test. Golden tests detect unintended behaviour changes in seconds, including those no individual assertion anticipated. Snapshot-plus-tail replay is also the recovery procedure (Section 3.3), so testing it tests the recovery path.
+
+**Detailed explanation.** Program 10 shows four checks. (1) *Journal round trip*: 2000 generated orders are written as text (29 143 bytes, one input per line), parsed back, and applied to a fresh engine; live run and replay give the same hash (`08df415447a472b1`) and the same 1783 trades. The journal records *inputs only*; outputs are recomputed. (2) *Golden test*: the hash of the trade log is compared with a constant stored in the test; it matches. A hash is used because the full expected output would be long; when it fails, the tooling should also keep the full output so that a difference can be shown. (3) *Detecting a change*: switching the time priority rule (newest first) changes the hash to `fc4d4ed6ff1fb386`, so the test detects the behavioural change immediately. If the change is intended, the golden value is updated deliberately after reviewing the difference, never automatically. (4) *Snapshot plus tail*: for 21 cut points $k = 0, 100, \dots, 2000$, the engine state after $k$ inputs is copied (the snapshot), the remaining inputs are applied to the copy, and the result must equal the full replay; there were 0 mismatches. A different seed (8) gives a different hash, showing that the hash is sensitive to the data. *Hashing*: FNV-1a over the fields of every trade in order (buyer, seller, price, quantity); a hash of the **output stream** is the natural fingerprint because it captures every decision the engine made; a hash of the final **book** can be added. *What must be recorded*: every input that can influence behaviour, including configuration and any "time" the engine uses, each with its sequence number. *Pitfalls*: a hash of memory bytes that include padding, or of text that includes a timestamp, differs between runs; a golden file that is regenerated on every failure tests nothing.
+
+**Types and classifications.**
+
+| Technique | What is stored | Compared | Strength | Weakness |
+|---|---|---|---|---|
+| Replay equality | journal | live state vs replayed state | tests determinism and recovery | needs a live reference |
+| Golden hash | hash of expected output | hash of actual output | tiny, fast | says *that*, not *what*, differs |
+| Golden file | full expected output | text diff | shows the difference | large, needs review on change |
+| Snapshot plus tail | state copy and journal tail | result vs full replay | tests recovery | state must be fully serialisable |
+| Differential | outputs of two versions | version A vs version B | finds changes between releases | needs both versions |
+
+**Formulation.** A 64-bit hash $h$ of the output stream is compared with the golden value $g$:
+$$\text{pass} \iff h(\text{Out}(x_1 \cdots x_n)) = g.$$
+*Legend:* $x_i$ the journal inputs, $\text{Out}$ the output stream of Section 2.16. *Meaning:* equal outputs always give equal hashes, so a mismatch proves a difference; unequal outputs could collide, which for a good 64-bit hash has probability about $2^{-64}$ per comparison. *Reasoning:* a hash is a deterministic function, so equal inputs give equal values; collisions are possible because many outputs share one of $2^{64}$ values. *Assumptions:* the hash is well mixed (FNV-1a is adequate for testing, not for security), and the output is serialised in a fixed order and format. *Use:* regression tests. *Example:* Program 10, live and replay hashes both `08df415447a472b1`.
+
+**Short example.**
+
+```text
+record : journal = all inputs with sequence numbers
+replay : engine' = apply(journal); h' = hash(output)
+golden : assert h' == stored value
+change : new rule -> h' differs -> review, then update golden
+```
+
+**Visual representation.**
+
+```mermaid
+flowchart LR
+    L["live run"] --> J[("journal of inputs")]
+    J --> R["replay on new build"]
+    R --> H["hash of output"]
+    H --> C{"equals golden?"}
+    C -->|yes| OK["pass"]
+    C -->|no| D["diff outputs, review, fix or update golden"]
+    J --> SN["snapshot at k plus tail"]
+    SN --> C2{"equals full replay?"}
+```
+
+*Figure 20. Replay-based testing. The same journal drives the new build; the output hash is compared with the stored golden value, and a snapshot-plus-tail run is compared with a full replay.*
+
+**Practical relevance.** Exchanges replay whole trading days against each release; backtesters compare simulated results between versions; game studios replay recorded inputs to check determinism; compilers and databases use golden files for their outputs.
+
+### 2.20 Benchmarking state engines
+
+**Definition.** **Benchmarking** measures the performance of a program under a defined workload with a repeatable method. For a state engine the main measures are **throughput** (orders processed per second), **latency** (time to process one order, with its distribution: median, 99th percentile, maximum) and **resource use** (memory, cache misses).
+
+**Intuition.** Timing a car on a fixed track with a stopwatch: run it more than once, ignore the first cold-start lap, note the weather, use the same track for every car, and report the typical lap, not the luckiest.
+
+**Purpose and significance.** Speed claims are useless unless they are measured, and performance regressions are as real as functional ones. Engines on the critical path of trading, games or databases have explicit budgets (for example microseconds per order); measurement shows whether a design change such as the layout changes of topic 10 actually helps.
+
+**Detailed explanation.** Program 11 processes a generated workload of 100 000 orders (seed 42, the same generator as Program 9) and measures the whole batch: one **warm-up** run (first run, ignored, because caches, the branch predictor and the allocator need to settle) and five measured runs, each starting from an empty engine. The **median** of the five is reported because it resists outliers (a run disturbed by the operating system). *Correctness first*: the output checksum (`edabb4ac7d5ba190`), the count of trades (91 494) and identical results in all six runs are printed to standard output, so the benchmark is also a determinism test; the timings go to standard error because they differ on each run. *Measurements* (single thread, the sandbox machine used for this note, GCC 13): without optimisation the five runs took 27.7 to 28.3 ms with a median of 28.0 ms, that is 3.6 million orders per second or 280 ns per order; compiled with `-O2` the median was 5.6 ms, 17.9 million orders per second, 56 ns per order. These numbers depend on the machine and must not be copied as facts about C++; the *method* is the content. *Workload matters*: this workload crosses the book very often (91 494 trades from 100 000 orders, with prices in a band of 11 ticks), so the book stays shallow; a realistic workload has many more resting orders, cancels and deeper books, and the result can differ a lot. *Good practice*: always benchmark an optimised build (`-O2`); run on an otherwise idle machine; repeat and report median and spread (here about 2 to 4 percent); prevent the compiler from removing the work (the result is used); measure a batch rather than a single operation when the operation is shorter than the clock resolution; for latency record each operation time in a histogram and report percentiles *(supplementary)*; compare two versions on the same workload in the same session. *Microbenchmark versus macrobenchmark*: timing one function in isolation versus timing the full pipeline with realistic input; both are needed (profiling is treated in topic 28).
+
+**Types and classifications.**
+
+| Measure | Definition | Computed as | Note |
+|---|---|---|---|
+| Throughput | orders per second | $N / T$ | from batch time $T$ |
+| Mean latency | time per order | $T / N$ | hides the tail |
+| Percentile latency | time below which $q$ percent of orders finish | sort per-order times | p99 shows the tail |
+| Warm-up | first run(s) discarded | | caches, branch predictor |
+| Repetition | several runs, take median | | robust to noise |
+| Checksum | fingerprint of results | | proves the same work was done |
+
+**Formulation.**
+$$\text{throughput} = \frac{N}{T}, \qquad \text{latency}_{\text{mean}} = \frac{T}{N}, \qquad \text{speed-up} = \frac{T_{\text{old}}}{T_{\text{new}}}.$$
+*Legend:* $N$ orders processed, $T$ time for the batch in seconds. *Meaning:* rates and ratios derived from a measured time. *Reasoning:* throughput and mean latency are reciprocal (multiplied by $10^9$ the mean latency is in nanoseconds). *Assumptions:* identical work in each run (checked by checksum), stable machine, timer resolution much finer than $T$. *Use:* comparing builds and designs. *Example:* $N = 100\,000$, $T = 28.0$ ms gives $3.57 \times 10^6$ orders per second and 280 ns per order; $T = 5.59$ ms gives 17.9 million per second and a speed-up of $28.0 / 5.59 \approx 5.0$ from optimisation.
+
+**Short example.**
+
+```text
+warm-up run (ignored)
+5 timed runs of the same 100000 orders -> sort -> median
+print checksum (stdout), print times (stderr)
+throughput = N / median
+```
+
+**Visual representation.**
+
+```mermaid
+flowchart LR
+    W["generate workload, fixed seed"] --> U["warm-up run, ignored"]
+    U --> R["5 timed runs, fresh engine each"]
+    R --> M["median and spread"]
+    R --> K["checksum identical in all runs?"]
+    M --> O["orders/s and ns per order"]
+    K --> O
+```
+
+*Figure 21. A benchmarking procedure. Results are reported only if the checksum proves that every run did the same work; the median is taken over the timed runs.*
+
+**Practical relevance.** Latency budgets of trading systems, frame-time budgets in games, regression tracking in continuous integration, and capacity planning for services; it is also how data-layout and container choices (topics 9 and 10) are decided with evidence.
 ---
 
 ## 3. Detailed Theory and Working Mechanisms
@@ -936,7 +1193,7 @@ flowchart LR
     O --> D["downstream: ledger, market data, reports"]
 ```
 
-*Figure 17. The sequencer orders all inputs and writes them to the journal; the single-threaded core applies them one at a time; its outputs feed ledger, market data and reporting. Recovery loads the last snapshot and replays the journal tail.*
+*Figure 22. The sequencer orders all inputs and writes them to the journal; the single-threaded core applies them one at a time; its outputs feed ledger, market data and reporting. Recovery loads the last snapshot and replays the journal tail.*
 
 Responsibilities: the **gateway** rejects malformed or unauthorised requests before they reach the core (Section 2.6); the **sequencer** fixes the order of inputs and makes it durable; the **core** holds the state (books, accounts), applies `decide` and `evolve`, and emits events; **downstream consumers** (ledger, market data, reporting) read the event stream and maintain their own projections.
 
@@ -963,6 +1220,22 @@ Prices and amounts are integers in the smallest unit (cents, or instrument-speci
 - Orders are matched immediately on arrival; network latency and the physical sequencing problem are out of scope.
 - No short selling in the position model; average-cost accounting only.
 - The programs illustrate the structure of such systems; a production exchange adds persistence, risk systems, market-data distribution, regulatory reporting and extreme attention to latency.
+
+
+### 3.7 A testing strategy for a state engine
+
+Tests form layers, cheapest first (Section 2.17 to 2.19). (1) *Transition-table tests* are exhaustive and take microseconds: every cell of every machine. (2) *Unit and edge-case tests* pin down individual behaviours (one matching rule, one boundary). (3) *Invariant checks* are wired into the engine in test builds (an `assert` after every operation) so that every other test also tests them. (4) *Property-based tests* generate thousands of random sequences with a fixed seed and check the invariants and conservation laws; a failing case is shrunk and reported with its seed. (5) *Replay and golden tests* run recorded journals (production days, found bugs, generated sessions) and compare output hashes. (6) *Differential tests* compare the engine with a deliberately simple reference implementation, or the new version with the previous one. A failing test at a higher layer should lead to a new, smaller test at a lower layer: the shrunk property failure becomes a permanent unit test. Tests use the same deterministic core as production, so no test needs mocks of time or randomness, because neither reaches the core.
+
+| Layer | Runs | Feedback | Typical count |
+|---|---|---|---|
+| Table and unit | every save | seconds | hundreds to thousands |
+| Property-based | every commit | seconds to a minute | $10^2$ to $10^5$ sequences |
+| Replay and golden | every commit or night | minutes | a few large journals |
+| Benchmark | release or night | minutes | a few workloads |
+
+### 3.8 Measuring performance honestly
+
+A measurement is an experiment and needs a control. The *independent variable* is the design or build being compared; everything else (workload, seed, machine, compiler flags, load on the machine) is held fixed. The *dependent variable* is time per batch, turned into throughput. *Noise* comes from the scheduler, frequency scaling, cache and memory state, and other processes; it is reduced by repeating and by using the median, and it is reported as a spread. *Validity* requires that the measured code does the work it is supposed to do: the output checksum proves it, and it also catches an optimisation that silently changed behaviour. Timings never enter the engine's output or the golden hash, since they differ on every run; a benchmark program therefore writes timings to a separate stream. A result is meaningful only together with its conditions (machine, compiler, flags, workload).
 
 ---
 
@@ -1101,6 +1374,72 @@ Prices and amounts are integers in the smallest unit (cents, or instrument-speci
 
 **Worked check.** Program 8 processed $m = 12$ orders with 9 fills, below the bound $2m = 24$.
 
+### 4.9 Determinism of the engine by induction
+
+**Statement.** If the initial state $\sigma_0$ and the input sequence $x_1, \dots, x_n$ are the same in two runs, and $\delta$ and $\omega$ depend only on their arguments, then the states $\sigma_k$ and outputs $y_k$ are equal for all $k \le n$.
+
+**Assumptions.** The transition function reads no hidden input (Section 2.16), and the state includes every value the function uses (book, counters).
+
+**Derivation.**
+
+1. Base case: $\sigma_0 = \sigma_0'$ by assumption.
+2. Step: suppose $\sigma_{k-1} = \sigma_{k-1}'$. Input $x_k = x_k'$ by assumption.
+3. Then $\sigma_k = \delta(\sigma_{k-1}, x_k) = \delta(\sigma_{k-1}', x_k') = \sigma_k'$, because a function of equal arguments gives equal results.
+4. In the same way $y_k = \omega(\sigma_{k-1}, x_k) = y_k'$.
+5. By induction the claim holds for all $k$, so the output streams are identical.
+
+**Interpretation.** The proof is trivial *if* the function has only these arguments; all the engineering effort of Section 2.16 is to make that hypothesis true. If any hidden input $h_k$ (a clock reading, a hash-table order) is used, the proof fails at step 3 because the arguments are $(\sigma_{k-1}, x_k, h_k)$ and the $h_k$ may differ.
+
+**Worked check.** Program 10: the live run and the journal replay agree on 1783 trades and on the hash `08df415447a472b1`; the run with a changed priority rule is a different function $\delta'$ and its hash differs.
+
+### 4.10 How many random sequences are enough?
+
+**Statement.** If each random sequence reveals a given defect with probability $p$, independently, the probability that at least one of $n$ sequences reveals it is $1 - (1-p)^n$, and $n \ge \ln(1-c) / \ln(1-p)$ sequences give probability at least $c$.
+
+**Assumptions.** Independent sequences (different seeds), constant $p$.
+
+**Derivation.**
+
+1. One sequence misses the defect with probability $1 - p$.
+2. $n$ independent sequences all miss with probability $(1-p)^n$.
+3. So $P(\text{found}) = 1 - (1-p)^n$.
+4. Require $1 - (1-p)^n \ge c$, that is $(1-p)^n \le 1 - c$.
+5. Take logarithms; since $\ln(1-p) < 0$ the inequality reverses: $n \ge \ln(1-c)/\ln(1-p)$.
+
+**Interpretation.** Rare defects need many runs: for small $p$, $\ln(1-p) \approx -p$, so $n \approx -\ln(1-c)/p$; for $c = 0.99$ this is about $4.6/p$. Halving $p$ doubles the runs needed; a better generator that raises $p$ is worth more than more seeds.
+
+**Worked check.** $p = 0.02$, $c = 0.99$: $n \ge \ln 0.01 / \ln 0.98 = (-4.605)/(-0.020203) = 227.9$, so $n = 228$. With $p = 0.01$ the bound is 459. Program 9 ran 500 sequences; a defect that one sequence in 100 would reveal is found with probability $1 - 0.99^{500} \approx 0.993$.
+
+### 4.11 Cost of shrinking
+
+**Statement.** Shrinking by single deletions on a failing input of $n$ orders needs at most $O(n^2)$ engine runs, each $O(n \log L)$, so $O(n^3 \log L)$ in the worst case, and the result is *one-minimal*: deleting any single remaining order makes the failure disappear.
+
+**Derivation.**
+
+1. Each pass tries deleting each of at most $n$ orders and restarts after the first successful deletion.
+2. A successful deletion shortens the input by one, so there are at most $n$ successful deletions.
+3. Between two successful deletions at most $n$ candidates are tried, so at most $n \cdot n$ runs fail or succeed in total, plus a final pass of at most $n$ runs with no success.
+4. Each run replays at most $n$ orders at $O(\log L)$ each (Section 4.8).
+5. The loop ends only when a full pass finds no deletion that keeps the failure, which is the definition of one-minimal.
+
+**Interpretation.** One-minimal is not globally minimal, but it is small in practice. Smarter shrinkers delete halves and quarters first (delta debugging) *(supplementary)*.
+
+**Worked check.** $n = 60$ gives at most about $3600$ runs of at most 60 orders; the actual shrink of Program 9 ended with 2 orders, and neither order can be removed, since one order alone cannot trade.
+
+### 4.12 Hash comparison and benchmark arithmetic
+
+**Statement.** (a) If two outputs are equal their hashes are equal; if they differ, a well-mixed $b$-bit hash collides with probability about $2^{-b}$. (b) For a batch of $N$ orders in time $T$: throughput $= N/T$, mean latency $= T/N$, and for $k$ runs the median is the middle value of the sorted times.
+
+**Derivation.**
+
+1. (a) A hash is a function, so equal inputs give equal outputs. For unequal inputs, a well-mixed hash behaves like a random value among $2^b$ values, so two differing outputs share a value with probability $1/2^b$.
+2. For $b = 64$: $2^{-64} \approx 5.4 \times 10^{-20}$ per comparison, negligible for test suites of any realistic size.
+3. (b) Rate is work over time, $N/T$; its reciprocal is time per unit of work, $T/N$.
+4. The median of an odd number of runs is the element at index $\lfloor k/2 \rfloor$ of the sorted list, and it does not change if the largest value is replaced by any larger number (robustness).
+
+**Interpretation.** A hash mismatch is certain evidence of a difference; a hash match is overwhelming but not absolute evidence of equality. The median ignores one disturbed run, the mean would not.
+
+**Worked check.** Program 11: five times 28.16, 27.95, 28.31, 27.72, 28.03 ms sort to 27.72, 27.95, 28.03, 28.16, 28.31; the median is 28.03 ms, the spread $(28.31 - 27.72)/28.03 \approx 2.1$ percent; $100\,000 / 0.02803 = 3.57 \times 10^6$ orders per second and $28.03 / 100\,000 = 280$ ns per order.
 
 
 ---
@@ -2398,6 +2737,742 @@ final book:
 
 **Complexity and edge cases.** $O(k + \log L)$ per order for $k$ fills; cancel $O(n)$. Edge cases: a market order on an empty book (nothing trades, everything unfilled), a limit order that exactly exhausts a level (the level is erased), a zero-quantity order (the loop does not run and nothing rests, but a real gateway rejects it), and the fact that `Engine::match` modifies the incoming `Order` copy, never the caller's data.
 
+
+### 5.9 Tests for a state engine: transition table, units, properties and shrinking
+
+This program contains its own `Engine` (the matching engine of Program 8 with two switches for the tests) and a minimal test harness (`check` counts checks and prints failures).
+
+**Pseudocode.**
+
+```text
+transition test: for every state s and event e:
+    count the cells where next(s, e) is legal      (expect 6 of 24)
+unit tests: arrange a book, act, assert trades
+property test: for seed in 1..500:
+    inputs = generate(seed, 60)
+    run engine, after each order check:
+        book uncrossed; trade at resting price;
+        no order overfilled
+    at the end: total bought == total sold
+planted bug: trade at the aggressor's limit; find a failing seed
+shrink: while some single deletion still fails, delete it
+```
+
+```cpp
+#include <algorithm>
+#include <cstdint>
+#include <deque>
+#include <functional>
+#include <map>
+#include <optional>
+#include <vector>
+
+using Price = std::int64_t;
+using Qty = std::int64_t;
+enum class Side { Buy, Sell };
+enum class Type { Limit, Market };
+
+struct Order {
+    int id;
+    Side side;
+    Price price;
+    Qty qty;  // remaining quantity
+};
+struct Trade {
+    int buy_id, sell_id;
+    Price price;
+    Qty qty;
+};
+
+class Engine {
+public:
+    bool fifo = true;  // false: newest order first (a bug)
+    bool aggressor_px =
+        false;  // true: trade at aggressor limit (bug)
+
+    Qty submit(int id, Side s, Type t, Price px, Qty q) {
+        Order o{id, s, px, q};
+        if (s == Side::Buy)
+            match(o, t, asks_, bids_);
+        else
+            match(o, t, bids_, asks_);
+        return o.qty;
+    }
+    std::optional<Price> best_bid() const {
+        if (bids_.empty()) return std::nullopt;
+        return bids_.begin()->first;
+    }
+    std::optional<Price> best_ask() const {
+        if (asks_.empty()) return std::nullopt;
+        return asks_.begin()->first;
+    }
+    const std::vector<Trade>& trades() const { return trades_; }
+
+private:
+    using Level = std::deque<Order>;
+    using Bids = std::map<Price, Level, std::greater<Price>>;
+    using Asks = std::map<Price, Level>;
+
+    template <class Opp, class Own>
+    void match(Order& o, Type t, Opp& opp, Own& own) {
+        while (o.qty > 0 && !opp.empty()) {
+            auto lvl = opp.begin();
+            Price px = lvl->first;
+            bool crosses = t == Type::Market ||
+                           (o.side == Side::Buy ? px <= o.price
+                                                : px >= o.price);
+            if (!crosses) break;
+            Order& r =
+                fifo ? lvl->second.front() : lvl->second.back();
+            Qty q = std::min(o.qty, r.qty);
+            Price tp =
+                (aggressor_px && t == Type::Limit) ? o.price : px;
+            trades_.push_back(o.side == Side::Buy
+                                  ? Trade{o.id, r.id, tp, q}
+                                  : Trade{r.id, o.id, tp, q});
+            o.qty -= q;
+            r.qty -= q;
+            if (r.qty == 0) {
+                if (fifo)
+                    lvl->second.pop_front();
+                else
+                    lvl->second.pop_back();
+            }
+            if (lvl->second.empty()) opp.erase(lvl);
+        }
+        if (o.qty > 0 && t == Type::Limit)
+            own[o.price].push_back(o);
+    }
+    Bids bids_;
+    Asks asks_;
+    std::vector<Trade> trades_;
+};
+
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+// ---- a minimal test harness
+// -------------------------------------
+int g_checks = 0, g_failed = 0;
+void check(bool ok, const std::string& what) {
+    ++g_checks;
+    if (!ok) {
+        ++g_failed;
+        std::cout << "  FAILED: " << what << '\n';
+    }
+}
+
+// ---- 1. state-transition test of the order machine
+// --------------
+enum class S { New, Open, Part, Filled, Cancelled, Rejected };
+enum class E { Accept, Reject, Fill, Cancel };
+// Returns the next state, or -1 when the event is illegal.
+int next(S s, E e, int rem, int q) {
+    switch (s) {
+        case S::New:
+            if (e == E::Accept) return int(S::Open);
+            if (e == E::Reject) return int(S::Rejected);
+            return -1;
+        case S::Open:
+        case S::Part:
+            if (e == E::Cancel) return int(S::Cancelled);
+            if (e == E::Fill && q > 0 && q <= rem)
+                return int(q == rem ? S::Filled : S::Part);
+            return -1;
+        default:
+            return -1;
+    }
+}
+
+// ---- 2. property test of the engine with a seeded generator
+// -----
+struct Input {
+    int id;
+    Side side;
+    Type type;
+    Price px;
+    Qty qty;
+};
+std::vector<Input> generate(std::uint32_t seed, int n) {
+    // a simple LCG: the same sequence on every platform
+    std::uint64_t x = seed;
+    auto rnd = [&](int m) {
+        x = x * 6364136223846793005ull + 1442695040888963407ull;
+        return int((x >> 33) % m);
+    };
+    std::vector<Input> v;
+    for (int i = 1; i <= n; ++i) {
+        Side s = rnd(2) ? Side::Buy : Side::Sell;
+        Type t = rnd(5) == 0 ? Type::Market : Type::Limit;
+        v.push_back({i, s, t, 95 + rnd(11), 1 + rnd(20)});
+    }
+    return v;
+}
+
+// Returns an empty string if every property holds, else the name
+// of the first violated property.
+std::string run_and_check(const std::vector<Input>& in,
+                          bool buggy) {
+    Engine e;
+    e.aggressor_px = buggy;
+    std::map<int, Input> by_id;
+    std::map<int, Qty> filled;
+    std::size_t seen = 0;
+    for (const auto& o : in) {
+        by_id[o.id] = o;
+        e.submit(o.id, o.side, o.type, o.px, o.qty);
+        if (e.best_bid() && e.best_ask() &&
+            *e.best_bid() >= *e.best_ask())
+            return "book crossed";
+        for (; seen < e.trades().size(); ++seen) {
+            const Trade& t = e.trades()[seen];
+            filled[t.buy_id] += t.qty;
+            filled[t.sell_id] += t.qty;
+            int rest =
+                std::min(t.buy_id, t.sell_id);  // older order
+            if (t.price != by_id[rest].px)
+                return "trade not at resting price";
+        }
+        for (auto& [id, f] : filled)
+            if (f > by_id[id].qty) return "overfilled order";
+    }
+    Qty b = 0, s = 0;
+    for (auto& [id, f] : filled)
+        (by_id[id].side == Side::Buy ? b : s) += f;
+    if (b != s) return "bought != sold";
+    return "";
+}
+
+// Remove inputs one at a time while the failure persists.
+std::vector<Input> shrink(std::vector<Input> in, bool buggy) {
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        for (std::size_t i = 0; i < in.size(); ++i) {
+            auto t = in;
+            t.erase(t.begin() + i);
+            if (!run_and_check(t, buggy).empty()) {
+                in = t;
+                changed = true;
+                break;
+            }
+        }
+    }
+    return in;
+}
+
+int main() {
+    // 1. Exhaustive state-transition table: 6 states x 4 events.
+    int legal = 0;
+    for (int s = 0; s < 6; ++s)
+        for (int e = 0; e < 4; ++e)
+            if (next(S(s), E(e), 10, 4) >= 0) ++legal;
+    std::cout << "transition cells: 24, legal: " << legal << '\n';
+    check(legal == 6, "six legal (state, event) pairs");
+    // edge cases of Fill
+    check(next(S::Open, E::Fill, 10, 10) == int(S::Filled),
+          "exact fill");
+    check(next(S::Open, E::Fill, 10, 11) < 0, "overfill refused");
+    check(next(S::Open, E::Fill, 10, 0) < 0, "zero fill refused");
+    check(next(S::Filled, E::Cancel, 0, 0) < 0,
+          "cancel after fill");
+
+    // 2. Unit tests of the engine
+    Engine u;
+    u.submit(1, Side::Sell, Type::Limit, 101, 10);
+    Qty left = u.submit(2, Side::Buy, Type::Limit, 100, 5);
+    check(left == 5 && u.trades().empty(), "no cross, no trade");
+    left = u.submit(3, Side::Buy, Type::Market, 0, 4);
+    check(left == 0 && u.trades().size() == 1,
+          "market buy fills");
+    check(u.trades()[0].price == 101, "at resting price");
+    left = u.submit(4, Side::Sell, Type::Market, 0, 50);
+    check(left == 45, "market sell: only 5 bought");
+    std::cout << "unit checks so far: " << g_checks << ", failed "
+              << g_failed << '\n';
+
+    // 3. Property tests: 500 random sequences of 60 orders each
+    int failures = 0;
+    for (std::uint32_t seed = 1; seed <= 500; ++seed)
+        if (!run_and_check(generate(seed, 60), false).empty())
+            ++failures;
+    std::cout << "correct engine: 500 sequences, failures: "
+              << failures << '\n';
+
+    // 4. The same properties catch a planted bug, and shrink it.
+    int first = 0;
+    std::string why;
+    for (std::uint32_t seed = 1; seed <= 500 && !first; ++seed) {
+        why = run_and_check(generate(seed, 60), true);
+        if (!why.empty()) first = int(seed);
+    }
+    std::cout << "buggy engine: first failing seed " << first
+              << " (" << why << ")\n";
+    auto small = shrink(generate(first, 60), true);
+    std::cout << "shrunk from 60 orders to " << small.size()
+              << ":\n";
+    for (auto& o : small)
+        std::cout << "  #" << o.id
+                  << (o.side == Side::Buy ? " buy " : " sell ")
+                  << (o.type == Type::Market ? "market" : "limit")
+                  << " px " << o.px << " qty " << o.qty << '\n';
+    std::cout << "total checks " << g_checks << ", failed "
+              << g_failed << '\n';
+}
+```
+
+*Output:*
+
+```text
+transition cells: 24, legal: 6
+unit checks so far: 9, failed 0
+correct engine: 500 sequences, failures: 0
+buggy engine: first failing seed 1 (trade not at resting price)
+shrunk from 60 orders to 2:
+  #56 sell limit px 95 qty 9
+  #59 buy limit px 102 qty 9
+total checks 9, failed 0
+```
+
+**Reading the output.** The table test visits all 24 cells and finds exactly 6 legal. The nine checks of the unit and edge-case tests all pass. The correct engine passes 500 random sequences (30 000 orders) with no failure. The engine with the planted bug (`aggressor_px`) fails on seed 1 with the message "trade not at resting price", and the shrinker reduces the 60 orders to two: a sell of 9 at 95 and a buy of 9 at 102, the minimal situation in which a trade price can differ from the resting price.
+
+**Complexity and edge cases.** A property run is $O(n \log L)$ per sequence plus the checks, which cost $O(\text{trades})$ per order in this simple version; shrinking is $O(n^3 \log L)$ (Section 4.11). Edge cases: the generator uses a fixed LCG so that seeds mean the same on every machine; the correctness of the property matters (the resting order is the one with the smaller id, true because ids are assigned in arrival order); a market order never rests, so it never serves as the reference price.
+
+### 5.10 Deterministic replay, golden hash and snapshot plus tail
+
+**Pseudocode.**
+
+```text
+journal = one text line per input: id side type price qty
+live    : apply inputs to engine A
+replay  : parse the journal text, apply to engine B
+assert hash(A.trades) == hash(B.trades)
+golden  : assert hash(A.trades) == stored constant
+change  : flip the priority rule, expect a different hash
+for each cut k: snap = copy of engine after k inputs
+    apply inputs k.. to snap; assert hash == full run
+```
+
+```cpp
+#include <algorithm>
+#include <cstdint>
+#include <deque>
+#include <functional>
+#include <map>
+#include <optional>
+#include <vector>
+
+using Price = std::int64_t;
+using Qty = std::int64_t;
+enum class Side { Buy, Sell };
+enum class Type { Limit, Market };
+
+struct Order {
+    int id;
+    Side side;
+    Price price;
+    Qty qty;  // remaining quantity
+};
+struct Trade {
+    int buy_id, sell_id;
+    Price price;
+    Qty qty;
+};
+
+class Engine {
+public:
+    bool fifo = true;  // false: newest order first (a bug)
+    bool aggressor_px =
+        false;  // true: trade at aggressor limit (bug)
+
+    Qty submit(int id, Side s, Type t, Price px, Qty q) {
+        Order o{id, s, px, q};
+        if (s == Side::Buy)
+            match(o, t, asks_, bids_);
+        else
+            match(o, t, bids_, asks_);
+        return o.qty;
+    }
+    std::optional<Price> best_bid() const {
+        if (bids_.empty()) return std::nullopt;
+        return bids_.begin()->first;
+    }
+    std::optional<Price> best_ask() const {
+        if (asks_.empty()) return std::nullopt;
+        return asks_.begin()->first;
+    }
+    const std::vector<Trade>& trades() const { return trades_; }
+
+private:
+    using Level = std::deque<Order>;
+    using Bids = std::map<Price, Level, std::greater<Price>>;
+    using Asks = std::map<Price, Level>;
+
+    template <class Opp, class Own>
+    void match(Order& o, Type t, Opp& opp, Own& own) {
+        while (o.qty > 0 && !opp.empty()) {
+            auto lvl = opp.begin();
+            Price px = lvl->first;
+            bool crosses = t == Type::Market ||
+                           (o.side == Side::Buy ? px <= o.price
+                                                : px >= o.price);
+            if (!crosses) break;
+            Order& r =
+                fifo ? lvl->second.front() : lvl->second.back();
+            Qty q = std::min(o.qty, r.qty);
+            Price tp =
+                (aggressor_px && t == Type::Limit) ? o.price : px;
+            trades_.push_back(o.side == Side::Buy
+                                  ? Trade{o.id, r.id, tp, q}
+                                  : Trade{r.id, o.id, tp, q});
+            o.qty -= q;
+            r.qty -= q;
+            if (r.qty == 0) {
+                if (fifo)
+                    lvl->second.pop_front();
+                else
+                    lvl->second.pop_back();
+            }
+            if (lvl->second.empty()) opp.erase(lvl);
+        }
+        if (o.qty > 0 && t == Type::Limit)
+            own[o.price].push_back(o);
+    }
+    Bids bids_;
+    Asks asks_;
+    std::vector<Trade> trades_;
+};
+
+#include <cstdio>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+struct Input {
+    int id;
+    Side side;
+    Type type;
+    Price px;
+    Qty qty;
+};
+std::vector<Input> generate(std::uint32_t seed, int n) {
+    std::uint64_t x = seed;
+    auto rnd = [&](int m) {
+        x = x * 6364136223846793005ull + 1442695040888963407ull;
+        return int((x >> 33) % m);
+    };
+    std::vector<Input> v;
+    for (int i = 1; i <= n; ++i) {
+        Side s = rnd(2) ? Side::Buy : Side::Sell;
+        Type t = rnd(5) == 0 ? Type::Market : Type::Limit;
+        v.push_back({i, s, t, 95 + rnd(11), 1 + rnd(20)});
+    }
+    return v;
+}
+std::uint64_t fnv(const Engine& e) {
+    std::uint64_t h = 1469598103934665603ull;
+    auto mix = [&](std::uint64_t v) {
+        for (int i = 0; i < 8; ++i) {
+            h ^= (v >> (8 * i)) & 0xff;
+            h *= 1099511628211ull;
+        }
+    };
+    for (const Trade& t : e.trades()) {
+        mix(t.buy_id);
+        mix(t.sell_id);
+        mix(t.price);
+        mix(t.qty);
+    }
+    return h;
+}
+// ---- journal: the only input that is ever recorded
+// ---------------
+std::string to_journal(const std::vector<Input>& in) {
+    std::ostringstream o;
+    for (const auto& i : in)
+        o << i.id << ' ' << int(i.side) << ' ' << int(i.type)
+          << ' ' << i.px << ' ' << i.qty << '\n';
+    return o.str();
+}
+std::vector<Input> from_journal(const std::string& s) {
+    std::istringstream is(s);
+    std::vector<Input> v;
+    int id, sd, ty;
+    Price px;
+    Qty q;
+    while (is >> id >> sd >> ty >> px >> q)
+        v.push_back({id, Side(sd), Type(ty), px, q});
+    return v;
+}
+void apply(Engine& e, const Input& o) {
+    e.submit(o.id, o.side, o.type, o.px, o.qty);
+}
+std::string hex(std::uint64_t h) {
+    char b[24];
+    std::snprintf(b, sizeof b, "%016llx", (unsigned long long)h);
+    return b;
+}
+
+int main() {
+    auto in = generate(7, 2000);
+    std::string journal = to_journal(in);
+    std::cout << "journal: " << in.size() << " lines, "
+              << journal.size() << " bytes\n";
+
+    // 1. live run vs replay from the journal text
+    Engine live;
+    for (const auto& o : in) apply(live, o);
+    Engine replay;
+    for (const auto& o : from_journal(journal)) apply(replay, o);
+    std::cout << "live   " << hex(fnv(live)) << " trades "
+              << live.trades().size() << '\n';
+    std::cout << "replay " << hex(fnv(replay)) << " trades "
+              << replay.trades().size() << '\n';
+
+    // 2. golden-value regression test
+    const std::uint64_t golden = 0x08df415447a472b1ull;
+    std::cout << "golden match: "
+              << (fnv(live) == golden ? "yes" : "NO") << '\n';
+
+    // 3. a behavioural change is detected by the same test
+    Engine changed;
+    changed.fifo = false;  // newest-first: a time-priority bug
+    for (const auto& o : in) apply(changed, o);
+    std::cout << "changed " << hex(fnv(changed))
+              << (fnv(changed) == golden ? " (missed!)"
+                                         : " (detected)")
+              << '\n';
+
+    // 4. snapshot + tail equals full replay, for every cut point
+    int bad = 0, cuts = 0;
+    for (std::size_t k = 0; k <= in.size(); k += 100) {
+        Engine snap;
+        for (std::size_t i = 0; i < k; ++i) apply(snap, in[i]);
+        Engine copy = snap;  // the snapshot
+        for (std::size_t i = k; i < in.size(); ++i)
+            apply(copy, in[i]);
+        ++cuts;
+        if (fnv(copy) != fnv(live)) ++bad;
+    }
+    std::cout << "snapshot+tail: " << cuts << " cut points, "
+              << bad << " mismatches\n";
+
+    // 5. a different seed gives a different history
+    Engine other;
+    for (const auto& o : generate(8, 2000)) apply(other, o);
+    std::cout << "seed 8 " << hex(fnv(other)) << '\n';
+}
+```
+
+*Output:*
+
+```text
+journal: 2000 lines, 29143 bytes
+live   08df415447a472b1 trades 1783
+replay 08df415447a472b1 trades 1783
+golden match: yes
+changed fc4d4ed6ff1fb386 (detected)
+snapshot+tail: 21 cut points, 0 mismatches
+seed 8 dea7731031fd65b0
+```
+
+**Reading the output.** The journal has 2000 lines (29 143 bytes). The live run and the replay print the same hash and trade count. The golden test reports a match. With the time-priority rule reversed (newest first) the hash is different and the change is "detected". All 21 snapshot-plus-tail runs agree with the full run. Seed 8 produces a different history and hash.
+
+**Complexity and edge cases.** Replay is $O(n \log L)$; each snapshot copy is $O(\text{book size})$. Edge cases: the journal must contain *all* inputs that matter (here the whole order record); parsing must be exact (the fields are integers, so no rounding); the hash covers the trade stream in order, so two engines that produce the same trades in a different order are different; the golden constant is valid only for this generator, seed and rule set.
+
+### 5.11 Benchmarking an engine
+
+**Pseudocode.**
+
+```text
+orders = generate(42, 100000)
+repeat 6 times (run 0 is the warm-up):
+    engine = new Engine
+    t0 = now; apply all orders; t1 = now
+    record t1 - t0 (stderr), keep the checksum
+    all checksums must be equal
+median of runs 1..5 -> orders per second, ns per order
+stdout: orders, trades, checksum      (deterministic)
+stderr: timings                       (varies per run)
+```
+
+```cpp
+#include <algorithm>
+#include <cstdint>
+#include <deque>
+#include <functional>
+#include <map>
+#include <optional>
+#include <vector>
+
+using Price = std::int64_t;
+using Qty = std::int64_t;
+enum class Side { Buy, Sell };
+enum class Type { Limit, Market };
+
+struct Order {
+    int id;
+    Side side;
+    Price price;
+    Qty qty;  // remaining quantity
+};
+struct Trade {
+    int buy_id, sell_id;
+    Price price;
+    Qty qty;
+};
+
+class Engine {
+public:
+    bool fifo = true;  // false: newest order first (a bug)
+    bool aggressor_px =
+        false;  // true: trade at aggressor limit (bug)
+
+    Qty submit(int id, Side s, Type t, Price px, Qty q) {
+        Order o{id, s, px, q};
+        if (s == Side::Buy)
+            match(o, t, asks_, bids_);
+        else
+            match(o, t, bids_, asks_);
+        return o.qty;
+    }
+    std::optional<Price> best_bid() const {
+        if (bids_.empty()) return std::nullopt;
+        return bids_.begin()->first;
+    }
+    std::optional<Price> best_ask() const {
+        if (asks_.empty()) return std::nullopt;
+        return asks_.begin()->first;
+    }
+    const std::vector<Trade>& trades() const { return trades_; }
+
+private:
+    using Level = std::deque<Order>;
+    using Bids = std::map<Price, Level, std::greater<Price>>;
+    using Asks = std::map<Price, Level>;
+
+    template <class Opp, class Own>
+    void match(Order& o, Type t, Opp& opp, Own& own) {
+        while (o.qty > 0 && !opp.empty()) {
+            auto lvl = opp.begin();
+            Price px = lvl->first;
+            bool crosses = t == Type::Market ||
+                           (o.side == Side::Buy ? px <= o.price
+                                                : px >= o.price);
+            if (!crosses) break;
+            Order& r =
+                fifo ? lvl->second.front() : lvl->second.back();
+            Qty q = std::min(o.qty, r.qty);
+            Price tp =
+                (aggressor_px && t == Type::Limit) ? o.price : px;
+            trades_.push_back(o.side == Side::Buy
+                                  ? Trade{o.id, r.id, tp, q}
+                                  : Trade{r.id, o.id, tp, q});
+            o.qty -= q;
+            r.qty -= q;
+            if (r.qty == 0) {
+                if (fifo)
+                    lvl->second.pop_front();
+                else
+                    lvl->second.pop_back();
+            }
+            if (lvl->second.empty()) opp.erase(lvl);
+        }
+        if (o.qty > 0 && t == Type::Limit)
+            own[o.price].push_back(o);
+    }
+    Bids bids_;
+    Asks asks_;
+    std::vector<Trade> trades_;
+};
+
+#include <algorithm>
+#include <chrono>
+#include <iostream>
+
+struct Input {
+    int id;
+    Side side;
+    Type type;
+    Price px;
+    Qty qty;
+};
+std::vector<Input> generate(std::uint32_t seed, int n) {
+    std::uint64_t x = seed;
+    auto rnd = [&](int m) {
+        x = x * 6364136223846793005ull + 1442695040888963407ull;
+        return int((x >> 33) % m);
+    };
+    std::vector<Input> v;
+    for (int i = 1; i <= n; ++i) {
+        Side s = rnd(2) ? Side::Buy : Side::Sell;
+        Type t = rnd(5) == 0 ? Type::Market : Type::Limit;
+        v.push_back({i, s, t, 95 + rnd(11), 1 + rnd(20)});
+    }
+    return v;
+}
+std::uint64_t fnv(const Engine& e) {
+    std::uint64_t h = 1469598103934665603ull;
+    auto mix = [&](std::uint64_t v) {
+        for (int i = 0; i < 8; ++i) {
+            h ^= (v >> (8 * i)) & 0xff;
+            h *= 1099511628211ull;
+        }
+    };
+    for (const Trade& t : e.trades()) {
+        mix(t.buy_id);
+        mix(t.sell_id);
+        mix(t.price);
+        mix(t.qty);
+    }
+    return h;
+}
+int main() {
+    const int N = 100000, REPS = 5;
+    auto in = generate(42, N);
+    std::vector<double> secs;
+    std::uint64_t check = 0;
+    std::size_t trades = 0;
+    for (int r = 0; r < REPS + 1; ++r) {  // run 0 is the warm-up
+        Engine e;
+        auto t0 = std::chrono::steady_clock::now();
+        for (const auto& o : in)
+            e.submit(o.id, o.side, o.type, o.px, o.qty);
+        auto t1 = std::chrono::steady_clock::now();
+        double s = std::chrono::duration<double>(t1 - t0).count();
+        if (r > 0) secs.push_back(s);
+        std::cerr << "run " << r << ": " << s * 1e3 << " ms\n";
+        std::uint64_t c = fnv(e);
+        if (r > 0 && c != check)
+            std::cout << "NONDETERMINISTIC\n";
+        check = c;
+        trades = e.trades().size();
+    }
+    std::sort(secs.begin(), secs.end());
+    double med = secs[secs.size() / 2];
+    std::cerr << "median " << med * 1e3 << " ms, "
+              << N / med / 1e6 << " M orders/s, " << 1e9 * med / N
+              << " ns/order\n";
+    std::cout << "orders " << N << ", trades " << trades << '\n';
+    std::cout << "checksum " << std::hex << check << '\n';
+    std::cout << "identical across " << REPS + 1 << " runs\n";
+}
+```
+
+*Output:*
+
+```text
+orders 100000, trades 91494
+checksum edabb4ac7d5ba190
+identical across 6 runs
+```
+
+**Reading the output.** The standard output is the same on every run and on every optimisation level: 100 000 orders, 91 494 trades, and the checksum `edabb4ac7d5ba190`, identical in all six runs. The timings are on the standard-error stream and are measurements, not part of the program's result. On the sandbox machine the five timed runs were between 27.7 and 28.3 ms without optimisation (median 28.0 ms, about 3.6 million orders per second, 280 ns per order) and the median with `-O2` was 5.6 ms (about 17.9 million orders per second, 56 ns per order).
+
+**Complexity and edge cases.** $O(N \log L)$ for $N$ orders. Edge cases: a very short benchmark is dominated by timer resolution and noise (measure a batch); the compiler could delete work whose result is never used (here the trade log and its hash are used); the workload is unrealistically busy (most orders trade), so the absolute numbers say little about a real venue; a 100 000-order run fits in the caches, so memory effects of large books (topic 10) are not visible.
 ## 6. Worked Examples and Problem Solving
 
 ### Worked Example 1: Tracing an order through its lifecycle
@@ -2498,6 +3573,69 @@ final book:
 
 **Interpretation.** Larger orders consume deeper levels and pay a worse average price; the immediate round trip of 1 unit at the top of book costs the spread of 2.
 
+
+### Worked Example 6: Designing the transition-table test of a small machine
+
+**Problem.** A batch job has states `Idle`, `Running`, `Done` and events `Start`, `Tick`, `Stop`. `Start` moves `Idle` to `Running`; `Tick` keeps `Running` in `Running`; `Stop` moves `Running` to `Done`; every other pair is illegal and must leave the state unchanged. List the complete table test.
+
+**Given.** $|S| = 3$, $|I| = 3$.
+
+**Required.** The number of cells, the legal and illegal cells, and the test for each.
+
+**Concept.** Section 2.17: one test per cell, $N_{\text{cells}} = |S| \cdot |I|$.
+
+**Approach.** Write the $3 \times 3$ table, mark legal cells, and for each illegal cell assert "rejected, state unchanged".
+
+**Solution.**
+
+| State $\backslash$ event | `Start` | `Tick` | `Stop` |
+|---|---|---|---|
+| `Idle` | Running | illegal | illegal |
+| `Running` | illegal | Running | Done |
+| `Done` | illegal | illegal | illegal |
+
+There are $3 \times 3 = 9$ cells. Legal: (`Idle`, `Start`), (`Running`, `Tick`), (`Running`, `Stop`), so 3. Illegal: $9 - 3 = 6$. The `Done` row is entirely illegal, which confirms that `Done` is absorbing (terminal). Add two invariant checks run after every test: the state is one of the three values, and the tick counter (if the machine keeps one) never decreases.
+
+**Answer.** 9 cell tests (3 legal, 6 illegal); the whole row of `Done` must be rejected.
+
+**Interpretation.** A reviewer can see at once whether any cell is missing, and the illegal cells, which hand-written examples usually skip, are two thirds of the table.
+
+### Worked Example 7: Random testing, confidence and shrinking
+
+**Problem.** A defect in a matching engine is triggered by about one random sequence in fifty. How many independent random sequences give at least 99 percent probability of finding it, and how would a shrinker reduce a failing case?
+
+**Given.** $p = 1/50 = 0.02$, $c = 0.99$. A failing sequence of 6 orders: buy 5 @ 100 (#1), sell 3 @ 100 (#2), buy 2 @ 101 (#3), sell 9 @ 99 (#4), cancel #1, buy 1 @ 100 (#5) on an engine whose defect is "a sell that crosses two levels trades at its own limit".
+
+**Required.** The number of sequences, and the minimal failing input.
+
+**Concept.** Sections 4.10 and 4.11.
+
+**Approach.** Apply $n \ge \ln(1-c)/\ln(1-p)$; then delete orders one at a time while the failure persists.
+
+**Solution.** $n \ge \ln 0.01 / \ln 0.98 = 4.605 / 0.02020 = 227.9$, so 228 sequences. For the shrinking, a sell that crosses two levels needs two resting bid levels and a sell whose limit is below both: orders #1 (bid 100) and #3 (bid 101) and #4 (sell 9 @ 99). Deleting #2 keeps the failure (it only reduced #1), deleting #5 keeps it (it comes after), deleting the cancel keeps it (the defect is in #4's trades). Deleting #1, #3 or #4 removes the failure: without two levels there is no two-level cross. The one-minimal input is therefore {#1 buy 5 @ 100, #3 buy 2 @ 101, #4 sell 9 @ 99}, three orders instead of six.
+
+**Answer.** 228 sequences; minimal failing input of three orders.
+
+**Interpretation.** The shrunk case names the cause (a two-level cross) without reading the original six-order trace, and it becomes a permanent unit test. If the detection probability is only 0.01, 459 sequences are required, so a generator that produces crossing orders more often is worth more than a larger seed count.
+
+### Worked Example 8: Replay hash and benchmark arithmetic
+
+**Problem.** A regression test stores the golden hash of a journal. After a refactoring the hash differs. Separately, a benchmark gives five times for a batch of 40 000 orders: 9.8, 9.4, 12.1, 9.6, 9.5 ms. Decide what the hash result means and report the performance.
+
+**Given.** Golden hash $g \ne h$ (new run). $N = 40\,000$. Times as listed (warm-up already excluded).
+
+**Required.** The conclusion from the hash, and the median, throughput and latency.
+
+**Concept.** Sections 4.12 and 2.19 to 2.20.
+
+**Approach.** A mismatch proves a difference in output; sort the times and take the middle.
+
+**Solution.** Equal outputs always give equal hashes, so $h \ne g$ proves that the new build produced a different output stream: the refactoring changed behaviour (or the test's serialisation changed). The next step is to diff the full outputs, find the first differing trade, and decide whether it is a bug (fix it) or an intended change (review it and update the golden value deliberately). Sorted times: 9.4, 9.5, 9.6, 9.8, 12.1 ms; the median is 9.6 ms. The mean would be $(9.8 + 9.4 + 12.1 + 9.6 + 9.5)/5 = 10.08$ ms, pulled up by the 12.1 ms outlier. Throughput $= 40\,000 / 0.0096 = 4.17 \times 10^6$ orders per second; mean latency $= 9.6\,\text{ms} / 40\,000 = 240$ ns per order.
+
+**Answer.** The behaviour changed (a real difference in output); the performance is 9.6 ms per batch, 4.17 million orders per second, 240 ns per order.
+
+**Interpretation.** Correctness is decided first, by the hash; a speed-up is worthless if the output changed. The median (9.6 ms) represents the typical run better than the mean (10.08 ms), which is distorted by one disturbed run.
+
 ---
 
 ## 7. Comparative Analysis
@@ -2550,6 +3688,21 @@ final book:
 | Reconciliation | difficult | entries can be matched one by one |
 | Effort | minimal | each transaction posts several lines |
 
+
+### 7.6 Testing techniques for a state engine
+
+| Technique | Input chosen by | Checks | Finds | Misses | Cost |
+|---|---|---|---|---|---|
+| Unit and edge-case test | the author | one expected result | logic errors in known cases | cases nobody thought of | low |
+| State-transition (table) test | the table | each cell: next state or rejection | wrong or missing transitions, illegal moves accepted | data-dependent errors | low, fixed by $|S| \cdot |I|$ |
+| Invariant check | any test | a property after each step | corruption, partial updates | nothing by itself: needs inputs | very low |
+| Property-based test | a seeded generator | properties on many sequences | unexpected combinations | bugs the generator cannot reach; wrong properties | medium |
+| Replay and golden test | a recorded journal | output hash equals stored hash | unintended behaviour changes | defects already in the golden output | low per run, review cost on change |
+| Differential test | any inputs | two implementations agree | differences between versions or against a model | errors shared by both | needs a second implementation |
+| Benchmark | a fixed workload | time per batch (and checksum) | performance regressions | functional errors (except via checksum) | machine time, noise |
+
+**Key distinctions.** Example tests say "for these inputs the result is this"; property tests say "for all inputs of this kind this relation holds". A golden test does not say that the output is *right*, only that it is *unchanged*; its value comes from the review that accepted the golden output. An invariant is not a test by itself, it is an oracle that every test can use. Unit tests prove the presence of correct behaviour in examples; only exhaustive tests (the transition table) and proofs show the absence of whole classes of error.
+
 ---
 
 ## 8. Real-World Applications and Case Studies
@@ -2570,19 +3723,24 @@ A trading firm tests a strategy on recorded market data before risking money. Th
 
 A wallet service holds customer balances and moves money between users and the company's accounts. Every movement is a balanced transaction in a double-entry ledger (debit one account, credit another), stored append-only; balances are projections and can be recomputed. Commands carry a unique idempotency key, so a retried request (after a network timeout) is recognised and does not move the money twice. Daily, the sum of customer balances is compared with the bank's statement for the pooled account; any difference is a break to explain. Invariants (no customer balance below zero, ledger total zero) are checked after each batch, and a violated invariant stops processing rather than letting the error spread.
 
+
+### 8.5 Case study: release testing of a matching engine
+
+Before each release an exchange runs its new engine against recorded production days. The journal of a past day is replayed through the old and the new build and the output streams are compared (a differential and golden test); any difference must be explained by an approved change. Randomised sessions, generated from seeds and checked against invariants (uncrossed book, conservation, ledger total zero), run continuously in the build pipeline; a failing seed is reported, shrunk, and added to the permanent suite. A benchmark on a fixed workload runs nightly; its checksum proves that the same work was done and its median is compared with the previous release, so that a slowdown is found within a day. All of this works only because the core is deterministic: the same journal must always give the same output, otherwise every difference would be a possible flake.
+
 ---
 
 ## 9. Common Mistakes and Conceptual Traps
 
 > **Watch Out:** Using `double` for money, prices or quantities. Most decimal fractions cannot be represented in binary, so `0.1 + 0.2 == 0.3` is false, errors accumulate, and balances drift away from the ledger. Store integers in the smallest unit (cents, ticks), convert only at the boundary, test for overflow before adding (`c > max - balance`), and define a rounding rule for every division.
 
-> **Watch Out:** Letting hidden inputs into the transition function: the wall clock, random numbers, generated identifiers, global counters, or the iteration order of an `unordered_map`. Each makes a replay differ from the original run. Take time, ids and seeds from the input event or the state, use ordered containers where order matters, and test determinism by replaying a log twice and comparing a hash of the state.
+> **Watch Out:** Letting hidden inputs into the transition function: the wall clock, random numbers, generated identifiers, global counters, or the iteration order of an `unordered_map`. Each makes a replay differ from the original run. Take time, ids and seeds from the input event or the state, use ordered containers where order matters, and test determinism by replaying a log twice and comparing a hash of the state (Program 10). The same rule covers tests: a golden hash must not include timestamps or padding bytes, must never be regenerated automatically when it fails, and a benchmark must print its timings to a separate stream from the checksum that is compared.
 
 > **Watch Out:** Confusing commands with events. A command may be rejected; an event is a fact and is never rejected or edited. Do not append rejected commands to the event log as if they had happened, do not "fix" history by modifying old events (append a compensating event), and do not forget idempotency: a duplicated command must not be applied twice.
 
 > **Watch Out:** Treating an illegal transition as harmless. Silently ignoring a fill for a cancelled order, or allowing a terminal state to change, corrupts positions. Make terminal states absorbing, reject illegal events explicitly with a reason, and test *every* cell of the transition table, including the many illegal ones (18 of 24 in the order machine).
 
-> **Watch Out:** Breaking an invariant by updating in the wrong order or only partly. Changing the position without the cash, or posting one side of a ledger entry, leaves the system inconsistent if an error occurs in between. Validate first, then apply all parts of the update together (atomically), and assert the invariants (ledger total zero, $0 \le \text{filled} \le \text{qty}$, uncrossed book) after each operation in tests.
+> **Watch Out:** Breaking an invariant by updating in the wrong order or only partly. Changing the position without the cash, or posting one side of a ledger entry, leaves the system inconsistent if an error occurs in between. Validate first, then apply all parts of the update together (atomically), and assert the invariants (ledger total zero, $0 \le \text{filled} \le \text{qty}$, uncrossed book) after each operation in tests, in every random test as well as every hand-written one (a random test with no printed seed cannot be reproduced, and one with no properties tests nothing).
 
 > **Watch Out:** Getting the order-book rules subtly wrong: trading at the aggressor's limit instead of the *resting* order's price; sorting bids ascending; letting a market order rest after the liquidity runs out; forgetting to remove an empty price level (so `begin()` shows a price with no quantity); giving a partly filled resting order a new queue position; or letting a cancel change the quantity already filled. Each produces a wrong price, a crossed book or a wrong position.
 
@@ -2613,6 +3771,15 @@ A wallet service holds customer balances and moves money between users and the c
 **Question 6 (Reconciliation).** Internal records: cash 5000, A 10, B 5. External statement: cash 5000, A 10, B 6, C 2. Find the breaks and give possible causes.
 
 **Solution.** Compare every key in both directions. Cash: 5000 vs 5000, match. A: 10 vs 10, match. B: internal 5 vs external 6, a quantity break of 1. C: present externally (2) and absent internally, a break ("only external"). Two breaks. Possible causes: for B, a fill reported by the counterparty but lost or not yet processed in our system, or a duplicate on their side; for C, a trade we never recorded (missed message), an unsettled trade in transit, or a position booked to the wrong account. Each is investigated by replaying the events for those instruments, and resolved by a correcting entry (never by editing history).
+
+
+**Question 7 (Property-based testing).** (a) State four properties that every run of a matching engine must satisfy, in a form that can be checked automatically. (b) Why does a property test print its seed, and what does shrinking do? (c) A property test passes on 1000 sequences. Does this prove that the engine is correct?
+
+**Solution.** (a) After every order the best bid is below the best ask (uncrossed book); every trade is at the price of the resting (older) order and within the limit of the incoming order; no order's filled quantity exceeds its size and no resting order has non-positive remaining quantity; at the end the total quantity bought equals the total quantity sold (each trade has one buyer and one seller). (b) The seed determines the whole generated sequence, so printing it lets anyone re-run the failing case exactly; without it a failure that appeared once cannot be reproduced. Shrinking searches for a smaller input that still fails (for example by deleting orders one at a time), giving a minimal example that points at the cause and can be kept as a permanent unit test. (c) No. It shows only that no failure was found on those sequences. A defect that is triggered with probability $p$ per sequence is missed with probability $(1-p)^{1000}$; for $p = 0.001$ this is about 0.37. The result also depends on the generator (if it never creates market orders, market orders are untested) and on the properties being right and complete.
+
+**Question 8 (Replay, regression and benchmarking).** (a) Explain why a deterministic engine can be tested by hashing its output, and what a hash mismatch does and does not tell you. (b) A benchmark prints `12.3 ms` on standard output and the test compares stdout with a stored file. What is wrong, and how is it fixed? (c) Why is the first benchmark run discarded and the median reported?
+
+**Solution.** (a) For a deterministic engine the output stream is a function of the journal, so a stored hash of the expected output must match on every correct run. A mismatch proves that the output changed (equal outputs always give equal hashes); it does not say where or whether the change is a bug, so the outputs must be compared to find the first difference and the change judged (fix, or review and update the golden value). A match is, for a 64-bit hash, overwhelming but not absolute evidence of equality (collision probability about $2^{-64}$). (b) Timings differ on every run, so the comparison fails randomly and the test is useless. Print the deterministic results (counts, checksum) on stdout and the timings on stderr or in a separate file, and compare only the former. (c) The first run pays one-time costs (cold caches, page faults, allocator and branch-predictor warm-up) that are not typical of steady operation. The median of several runs is not moved by one run disturbed by other processes, whereas the mean is.
 
 ---
 
@@ -2648,6 +3815,12 @@ A wallet service holds customer balances and moves money between users and the c
 | Level | all resting orders at one price |
 | Spread / mid | best ask $-$ best bid / their average |
 | Depth | quantity per level or cumulative up to a price |
+| Deterministic engine | output and state are a function of the initial state and the input sequence only |
+| State-transition test | one test per (state, event) cell of the table |
+| Property-based test | a property checked on many generated inputs from a seed; failures are shrunk |
+| Golden test | stored expected output (or its hash) compared with each run |
+| Replay | re-applying the recorded input journal to reproduce behaviour |
+| Throughput / latency | orders per second / time per order |
 
 ### 12.2 Formulas and rules
 
@@ -2665,6 +3838,11 @@ A wallet service holds customer balances and moves money between users and the c
 | Spread, mid | $a_1 - b_1$; $(a_1 + b_1)/2$ |
 | VWAP | $\sum q_k p_k / \sum q_k$ |
 | Matching cost | $O(k + \log L)$ per order with $k$ fills |
+| Test cells | $N_{\text{cells}} = |S| \cdot |I|$; order machine $6 \times 4 = 24$, 6 legal |
+| Random testing | $P(\text{found}) = 1 - (1-p)^n$; $n \ge \ln(1-c)/\ln(1-p)$ |
+| Shrinking | $O(n^2)$ runs, result is one-minimal |
+| Hash collision | about $2^{-b}$ for a well-mixed $b$-bit hash |
+| Throughput, latency | $N/T$, $T/N$; report the median of repeated runs |
 
 ### 12.3 Procedures
 
@@ -2672,6 +3850,8 @@ A wallet service holds customer balances and moves money between users and the c
 - Process a command: validate, decide against the state, append events, evolve, emit results; a rejection changes nothing.
 - Match an order: while quantity remains and the best opposite level is acceptable, trade with the oldest order at that level at its price; rest a limit remainder, cancel a market remainder.
 - Reconcile: compare keys in both directions, classify each break, correct by new entries.
+- Test an engine: table test of every cell, unit and edge cases, invariants after every step, seeded random sequences with properties, shrink failures, replay journals against golden hashes, benchmark last (warm-up, repeat, median, checksum).
+- Make an engine deterministic: one sequenced input stream, single thread, integers, ordered containers, ids from counters, no clock or randomness inside.
 
 ### 12.4 Order lifecycle at a glance
 
@@ -2690,14 +3870,16 @@ A wallet service holds customer balances and moves money between users and the c
 - Terminal states must be absorbing; test the illegal cells.
 - Trade at the resting price; market orders never rest; remove empty levels.
 - Reconcile both ways; do not plug differences.
+- Print the seed of every random test; never regenerate a golden value automatically.
+- Keep timings out of compared output; benchmark optimised builds, repeat, use the median.
 
 ---
 
 ## 13. Further Reading and Knowledge Connections
 
-**Prerequisites and connections.** This topic ties together classes and invariants (topic 2), `std::variant` and `std::optional` (topics 4 and 6), the containers (topic 7) and the data structures of topic 9 (ordered maps and queues as the order book), and it uses the layout arguments of topic 10 for the performance of a real engine. It leads toward concurrency (single-writer cores, lock-free queues), distributed systems (replicated logs and consensus), databases (write-ahead logging, transactions) and software testing (property-based and replay testing). In finance it is the foundation for execution systems, risk, clearing and settlement, and market simulation.
+**Prerequisites and connections.** This topic ties together classes and invariants (topic 2), `std::variant` and `std::optional` (topics 4 and 6), the containers (topic 7) and the data structures of topic 9 (ordered maps and queues as the order book), and it uses the layout arguments of topic 10 for the performance of a real engine. It leads toward concurrency (single-writer cores, lock-free queues), distributed systems (replicated logs and consensus), databases (write-ahead logging, transactions) and software testing (property-based and replay testing). Topic 5 introduced the test frameworks (GoogleTest, Catch2) in which the tests of this note would live; topic 10 gave the benchmarking discipline applied in Section 2.20, and topic 28 on profiling and benchmarking extends it with profilers and latency histograms. In finance it is the foundation for execution systems, risk, clearing and settlement, and market simulation.
 
-**Established references.** Harel, "Statecharts: A Visual Formalism for Complex Systems" (1987); Fowler, "Event Sourcing" and "Patterns of Enterprise Application Architecture"; Vernon, *Implementing Domain-Driven Design*; Harris, *Trading and Exchanges: Market Microstructure for Practitioners*; Gould et al., "Limit order books" (2013 survey); Kleppmann, *Designing Data-Intensive Applications* (logs, replication, idempotence); Meyer, *Object-Oriented Software Construction* (invariants and contracts); the documentation of `std::variant` and `std::optional` in the C++ standard. *(Established knowledge.)*
+**Established references.** Harel, "Statecharts: A Visual Formalism for Complex Systems" (1987); Fowler, "Event Sourcing" and "Patterns of Enterprise Application Architecture"; Vernon, *Implementing Domain-Driven Design*; Harris, *Trading and Exchanges: Market Microstructure for Practitioners*; Gould et al., "Limit order books" (2013 survey); Kleppmann, *Designing Data-Intensive Applications* (logs, replication, idempotence); Claessen and Hughes, "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs" (2000); Zeller and Hildebrandt, "Simplifying and Isolating Failure-Inducing Input" (2002, delta debugging); Fleming and Wallace, "How not to lie with statistics: the correct way to summarize benchmark results" (1986); Meyer, *Object-Oriented Software Construction* (invariants and contracts); the documentation of `std::variant` and `std::optional` in the C++ standard. *(Established knowledge.)*
 
 **Optional advanced material *(supplementary)*.** Persistent data structures; CQRS; exactly-once delivery and outbox patterns; call auctions, stop and iceberg orders, time-in-force rules; market-data protocols (FIX, ITCH); lock-free order-book implementations; clearing, settlement and netting; property-based testing; formal verification of state machines (TLA+).
 
