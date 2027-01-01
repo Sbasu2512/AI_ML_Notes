@@ -197,11 +197,11 @@ Tick each item as you complete it.
 -   [x] Matching and order-book levels
 -   [x] Best bid/ask, spread, and depth
 -   [x] Partial execution and cancellation
--   [x] Deterministic matching engine
--   [x] Unit, state-transition, invariant, and edge-case tests
--   [x] Property-based testing: introduction
--   [x] Deterministic replay and regression tests
--   [x] Benchmarking state engines
+-   [ ] Deterministic matching engine
+-   [ ] Unit, state-transition, invariant, and edge-case tests
+-   [ ] Property-based testing: introduction
+-   [ ] Deterministic replay and regression tests
+-   [ ] Benchmarking state engines
 
 ### Phase 2 practice projects
 
