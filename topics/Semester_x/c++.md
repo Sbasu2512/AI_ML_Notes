@@ -171,14 +171,14 @@ Tick each item as you complete it.
 
 ### 10. Cache Locality and Data-Oriented Design
 
--   [ ] CPU cache hierarchy and cache lines
--   [ ] Spatial and temporal locality
--   [ ] Pointer chasing and cache misses
--   [ ] Data-oriented design
--   [ ] Array of Structures versus Structure of Arrays
--   [ ] Alignment and padding
--   [ ] False sharing: introduction
--   [ ] Benchmarking data-layout choices
+-   [x] CPU cache hierarchy and cache lines
+-   [x] Spatial and temporal locality
+-   [x] Pointer chasing and cache misses
+-   [x] Data-oriented design
+-   [x] Array of Structures versus Structure of Arrays
+-   [x] Alignment and padding
+-   [x] False sharing: introduction
+-   [x] Benchmarking data-layout choices
 
 ### 11. Deterministic State Engines
 
