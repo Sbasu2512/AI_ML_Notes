@@ -231,14 +231,14 @@ Tick each item as you complete it.
 
 ### 13. Networking Fundamentals
 
--   [ ] OSI and TCP/IP models
--   [ ] IP addresses, ports, and sockets
--   [ ] TCP and UDP
--   [ ] DNS
--   [ ] TCP connection lifecycle
--   [ ] Blocking and non-blocking I/O
--   [ ] Network byte order
--   [ ] Network error handling
+-   [x] OSI and TCP/IP models
+-   [x] IP addresses, ports, and sockets
+-   [x] TCP and UDP
+-   [x] DNS
+-   [x] TCP connection lifecycle
+-   [x] Blocking and non-blocking I/O
+-   [x] Network byte order
+-   [x] Network error handling
 
 ### 14. Socket Programming in C++
 
