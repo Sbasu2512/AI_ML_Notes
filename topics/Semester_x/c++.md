@@ -216,18 +216,18 @@ Tick each item as you complete it.
 
 ### 12. Linux and Systems Programming
 
--   [ ] Linux process model
--   [ ] Processes and threads
--   [ ] File descriptors
--   [ ] Filesystem and permissions
--   [ ] Signals and environment variables
--   [ ] System calls and errno
--   [ ] Essential Linux tools
--   [ ] C++ file and binary operations
--   [ ] mmap: introduction
--   [ ] POSIX file operations
--   [ ] RAII wrappers for system resources
--   [ ] Process management and IPC: introduction
+-   [x] Linux process model
+-   [x] Processes and threads
+-   [x] File descriptors
+-   [x] Filesystem and permissions
+-   [x] Signals and environment variables
+-   [x] System calls and errno
+-   [x] Essential Linux tools
+-   [x] C++ file and binary operations
+-   [x] mmap: introduction
+-   [x] POSIX file operations
+-   [x] RAII wrappers for system resources
+-   [x] Process management and IPC: introduction
 
 ### 13. Networking Fundamentals
 
